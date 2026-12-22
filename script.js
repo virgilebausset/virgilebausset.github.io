@@ -24,7 +24,7 @@ const TRANSLATIONS = {
     'facts.waterVal': '10+ yrs racing · Nacra 15 & Wing',
 
     'projects.title': 'Selected Projects',
-    'projects.intro': 'Coursework from EPFL and personal builds. Each card opens the full technical summary and visuals.',
+    'projects.intro': 'Engineering coursework from EPFL and personal builds.',
     'projects.readMore': 'Details →',
 
     'p1.title': 'Spiral-Spring Powered Vehicle',
@@ -114,7 +114,7 @@ const TRANSLATIONS = {
     'facts.waterVal': '10+ ans de régate · Nacra 15 & Wing',
 
     'projects.title': 'Projets sélectionnés',
-    'projects.intro': 'Projets académiques à l’EPFL et réalisations personnelles. Cliquez sur une carte pour voir les détails et visuels.',
+    'projects.intro': 'Projets académiques à l’EPFL et réalisations personnelles.',
     'projects.readMore': 'Détails →',
 
     'p1.title': 'Véhicule à ressort spiral',
