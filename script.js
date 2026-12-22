@@ -1,5 +1,5 @@
 /* =========================================================
-   VIRGILE BAUSSET — INTERACTIONS, DOSSIERS & I18N (EN / FR)
+   VIRGILE BAUSSET — SCROLL-SCRUBBED FBD, DOSSIERS & I18N
    ========================================================= */
 
 const TRANSLATIONS = {
@@ -11,17 +11,17 @@ const TRANSLATIONS = {
 
     'hero.kicker': 'Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)',
     'hero.lead': 'Mechanical engineering student at EPFL, working toward naval architecture and hydrofoil design.',
-    'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from 15 years of racing boats and flying wingfoils. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
+    'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from over 10 years of competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
     'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
-    'hero.captionMain': 'Engadinwing · Lake Silvaplana',
-    'hero.captionSub': 'Wingfoil freestyle — on-water feel before CFD',
+    'hero.captionMain': 'Lake Silvaplana · Steady Wingfoil Flight',
+    'hero.captionSub': 'Scroll to draw the steady-flight Free-Body Diagram',
 
     'facts.gpaLabel': 'EPFL 1st year',
     'facts.exchangeLabel': 'Planned exchange',
     'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
     'facts.waterLabel': 'On the water',
-    'facts.waterVal': '15 yrs sailing · Nacra 15 & Wingfoil',
+    'facts.waterVal': '10+ yrs racing · Nacra 15 & Wing',
 
     'projects.title': 'Selected Projects',
     'projects.intro': 'Coursework from EPFL and personal builds. Each card opens the full technical summary and visuals.',
@@ -67,20 +67,20 @@ const TRANSLATIONS = {
     'stack.aiTag1': 'AI Coding Agents',
     'stack.aiTag2': 'Rapid Prototyping',
     'stack.seaTitle': 'Maritime & Seamanship',
-    'stack.seaNote': 'Practical boat-handling and maintenance built over 15 years on the water.',
+    'stack.seaNote': 'Practical boat-handling and maintenance built over more than 10 years of sailing.',
     'stack.license': 'French Coastal License',
     'stack.sails': 'Sail Trim & Repair',
     'stack.rigging': 'Splicing & Rigging',
     'stack.weather': 'Marine Weather',
     'stack.langTitle': 'Languages',
     'stack.fr': 'French (Native)',
-    'stack.en': 'English (Fluent)',
+    'stack.en': 'English (Working / B2)',
 
     'water.title': 'Sailing & Endurance',
     'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
-    'water.sailMeta': 'CN Sainte-Maxime · 15 years',
+    'water.sailMeta': 'CN Sainte-Maxime · 10+ years racing',
     'water.sailTitle': 'Competitive Sailing & Wingfoil',
-    'water.sailText': 'I grew up racing out of Sainte-Maxime — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at Engadinwing Silvaplana). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
+    'water.sailText': 'Started sailing at 5 and competing at 8 out of Sainte-Maxime — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at Engadinwing Silvaplana). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
     'water.endMeta': 'Lausanne · Cannes',
     'water.endTitle': 'Endurance Training',
     'water.endText': 'Started running seriously in late 2025, finished the 20 km de Lausanne and the <strong>Lausanne Marathon in 3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <strong>Cannes L-Distance Triathlon</strong> in April 2027.',
@@ -98,17 +98,17 @@ const TRANSLATIONS = {
 
     'hero.kicker': 'Lausanne, Suisse · Bachelor Génie Mécanique (2e année)',
     'hero.lead': 'Étudiant en génie mécanique à l’EPFL, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
-    'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de 15 ans de régate et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
+    'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de plus de 10 ans de voile en compétition et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
     'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
-    'hero.captionMain': 'Engadinwing · Lac de Silvaplana',
-    'hero.captionSub': 'Wingfoil freestyle — le ressenti sur l’eau avant la CFD',
+    'hero.captionMain': 'Lac de Silvaplana · Vol stabilisé en Wingfoil',
+    'hero.captionSub': 'Scrollez pour tracer le bilan des forces en vol stabilisé',
 
     'facts.gpaLabel': 'Propédeutique EPFL',
     'facts.exchangeLabel': 'Échange prévu',
     'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
     'facts.waterLabel': 'Sur l’eau',
-    'facts.waterVal': '15 ans de voile · Nacra 15 & Wingfoil',
+    'facts.waterVal': '10+ ans de régate · Nacra 15 & Wing',
 
     'projects.title': 'Projets sélectionnés',
     'projects.intro': 'Projets académiques à l’EPFL et réalisations personnelles. Cliquez sur une carte pour voir les détails et visuels.',
@@ -154,20 +154,20 @@ const TRANSLATIONS = {
     'stack.aiTag1': 'Agents de code IA',
     'stack.aiTag2': 'Prototypage rapide',
     'stack.seaTitle': 'Milieu marin & Matelotage',
-    'stack.seaNote': 'Pratique concrète du bateau et de son entretien accumulée sur 15 ans de navigation.',
+    'stack.seaNote': 'Pratique concrète du bateau et de son entretien accumulée sur plus de 10 ans de voile.',
     'stack.license': 'Permis mer côtier',
     'stack.sails': 'Réglage & entretien voiles',
     'stack.rigging': 'Épissures & matelotage',
     'stack.weather': 'Météo marine',
     'stack.langTitle': 'Langues',
     'stack.fr': 'Français (Langue maternelle)',
-    'stack.en': 'Anglais (Courant)',
+    'stack.en': 'Anglais (Opérationnel / B2)',
 
     'water.title': 'Voile & Endurance',
     'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
-    'water.sailMeta': 'CN Sainte-Maxime · 15 ans',
+    'water.sailMeta': 'CN Sainte-Maxime · 10+ ans de régate',
     'water.sailTitle': 'Voile de compétition & Wingfoil',
-    'water.sailText': 'J’ai grandi en régate à Sainte-Maxime — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’Engadinwing de Silvaplana). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
+    'water.sailText': 'Voile dès 5 ans et compétition dès 8 ans au CN Sainte-Maxime — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’Engadinwing de Silvaplana). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
     'water.endMeta': 'Lausanne · Cannes',
     'water.endTitle': 'Sports d’endurance',
     'water.endText': 'Mis à la course à pied fin 2025, finisher des 20 km de Lausanne puis du <strong>Marathon de Lausanne en 3h53</strong> (oct. 2026). Je m’entraîne aujourd’hui autour de 7 séances par semaine — natation, vélo au bord du Léman et course à pied — pour le <strong>Triathlon L de Cannes</strong> en avril 2027.',
@@ -344,6 +344,94 @@ const PROJECT_DOSSIERS = {
     }
   }
 };
+
+/* =========================================================
+   SCROLL-SCRUBBED WINGFOIL FREE-BODY DIAGRAM
+   Draws smoothly on scroll down, retracts smoothly on scroll up
+   ========================================================= */
+function initScrollFBD() {
+  const svg = document.getElementById('fbdSvg');
+  const scrim = document.getElementById('fbdScrim');
+  const meter = document.getElementById('fbdMeter');
+  if (!svg) return;
+
+  const layers = Array.from(svg.querySelectorAll('.fbd-layer')).map((group) => {
+    const start = parseFloat(group.dataset.start || '0');
+    const end = parseFloat(group.dataset.end || '1');
+    const paths = Array.from(group.querySelectorAll('.fbd-draw')).map((el) => {
+      let len = 0;
+      try {
+        len = el.getTotalLength();
+      } catch {
+        len = 220;
+      }
+      const origDash = el.getAttribute('stroke-dasharray');
+      // If element originally has a dash pattern, animate via opacity + clip/offset cleanly
+      if (!origDash) {
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+      } else {
+        el.style.opacity = '0';
+      }
+      return { el, len, hasDash: Boolean(origDash), origOpacity: parseFloat(el.getAttribute('opacity') || '1') };
+    });
+    return { start, end, paths };
+  });
+
+  const labels = Array.from(svg.querySelectorAll('.fbd-label')).map((el) => ({
+    el,
+    start: parseFloat(el.dataset.start || '0'),
+    end: parseFloat(el.dataset.end || '1')
+  }));
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    // Map window.scrollY from 0..340px -> 0..1 (reaches 100% while Hero photo is still framed in view!)
+    const scrollRange = Math.max(240, Math.min(380, window.innerHeight * 0.45));
+    const progress = clamp01(window.scrollY / scrollRange);
+
+    if (scrim) {
+      scrim.setAttribute('opacity', (progress * 0.34).toFixed(3));
+    }
+    if (meter) {
+      meter.textContent = `${Math.round(progress * 100)}%`;
+    }
+
+    layers.forEach(({ start, end, paths }) => {
+      const local = clamp01((progress - start) / Math.max(0.01, end - start));
+      // Smooth ease-out curve for crisp mechanical drafting feel
+      const eased = 1 - Math.pow(1 - local, 2);
+      paths.forEach(({ el, len, hasDash, origOpacity }) => {
+        if (hasDash) {
+          el.style.opacity = (eased * origOpacity).toFixed(3);
+        } else {
+          el.style.strokeDashoffset = ((1 - eased) * len).toFixed(2);
+        }
+      });
+    });
+
+    labels.forEach(({ el, start, end }) => {
+      const local = clamp01((progress - start) / Math.max(0.01, end - start));
+      el.style.opacity = local.toFixed(3);
+    });
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
 
 /* =========================================================
    I18N
@@ -548,6 +636,7 @@ function initUtilities() {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
+  initScrollFBD();
   initModal();
   initLightbox();
   initReveal();
