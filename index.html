@@ -1,519 +1,268 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Virgile Bausset — Mechanical Engineering student at EPFL (Lausanne), focusing on fluid dynamics, structural design, and hydrofoils for competitive naval architecture." />
+  <meta name="description" content="Virgile Bausset — Mechanical Engineering student at EPFL (Lausanne). CAD, engineering projects, AI-assisted prototyping, competitive sailing & wingfoil." />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Virgile Bausset — Mechanical Engineering &amp; Hydrofoils</title>
+  <title>Virgile Bausset</title>
 
-  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <!-- Minimalist inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0B0D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23EDEDEF'%3EVB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle technical blueprint grid overlay -->
-  <div class="bg-grid" aria-hidden="true"></div>
-
   <!-- =========================================================
-       NAVIGATION (Sticky, minimalist)
+       NAVIGATION
        ========================================================= -->
   <header class="navbar" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Virgile Bausset Home">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="brand-name">VIRGILE BAUSSET</span>
-        <span class="brand-tag">EPFL // GM</span>
+      <a href="#top" class="brand" aria-label="Virgile Bausset">
+        <span class="brand-name">Virgile Bausset</span>
+        <span class="brand-sub mono">EPFL · GM</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
         <a href="#background" class="nav-link" data-i18n="nav.background">Background</a>
-        <a href="#performance" class="nav-link" data-i18n="nav.performance">Performance</a>
+        <a href="#water" class="nav-link" data-i18n="nav.water">Sailing &amp; Sport</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
 
-        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <button class="lang-toggle mono" id="langToggle" type="button" aria-label="Switch language">
           <span class="lang-opt active" data-lang="en">EN</span>
           <span class="lang-sep">/</span>
           <span class="lang-opt" data-lang="fr">FR</span>
         </button>
 
-        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
+        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv mono">
+          <span>CV</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
           </svg>
-          <span>CV (PDF)</span>
         </a>
       </nav>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
     </div>
 
-    <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <a href="#projects" class="mobile-link" data-i18n="nav.projects">Projects</a>
       <a href="#background" class="mobile-link" data-i18n="nav.background">Background</a>
-      <a href="#performance" class="mobile-link" data-i18n="nav.performance">Performance</a>
+      <a href="#water" class="mobile-link" data-i18n="nav.water">Sailing &amp; Sport</a>
       <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
       <div class="mobile-actions">
-        <button class="lang-toggle" id="langToggleMobile" type="button">
+        <button class="lang-toggle mono" id="langToggleMobile" type="button">
           <span class="lang-opt active" data-lang="en">EN</span>
           <span class="lang-sep">/</span>
           <span class="lang-opt" data-lang="fr">FR</span>
         </button>
-        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv">CV (PDF)</a>
+        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv mono">CV (PDF)</a>
       </div>
     </div>
   </header>
 
   <main>
     <!-- =========================================================
-         HERO SECTION
+         HERO — Editorial Split
          ========================================================= -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="mono" data-i18n="hero.eyebrow">EPFL MECHANICAL ENGINEERING · LAUSANNE, CH</span>
-          </div>
-
-          <h1 class="hero-title">Virgile Bausset</h1>
-
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Mechanical Engineering Student at EPFL — Focus on Fluid Dynamics, Structural Design &amp; Hydrofoils.
-          </p>
-
-          <p class="hero-intro" data-i18n="hero.intro">
-            Second-year BSc Mechanical Engineering student at EPFL, combining rigorous first-principles analytical modeling with hands-on mechanical design and 15 years of competitive sailing.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <span data-i18n="hero.ctaProjects">View Projects</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-
-            <a href="assets/CV_Virgile_Bausset.pdf" download class="btn btn-secondary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span data-i18n="hero.ctaCv">Download CV</span>
-            </a>
-
-            <div class="social-links">
-              <a href="https://github.com/virgilebausset" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/in/virgile-bausset" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-                </svg>
-              </a>
-              <a href="https://www.instagram.com/virgile.bausset" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram" title="Instagram">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Technical Hydrofoil Blueprint Panel -->
-        <aside class="hero-schematic" aria-label="Hydrofoil section schematic">
-          <div class="schematic-header mono">
-            <span>FIG. 00 // HYDROFOIL SECTION</span>
-            <span class="accent" id="foilReadout">α = 4.0° · L/D 28.4</span>
-          </div>
-
-          <div class="schematic-viewport" id="foilViewport">
-            <!-- Interactive NACA-style Hydrofoil Blueprint SVG -->
-            <svg viewBox="0 0 420 230" class="foil-svg" role="img" aria-label="Parametric hydrofoil cross-section and laminar streamlines">
-              <defs>
-                <pattern id="minorGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#27272A" stroke-width="0.5" opacity="0.55" />
-                </pattern>
-                <linearGradient id="foilFill" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.04" />
-                </linearGradient>
-              </defs>
-
-              <rect width="420" height="230" fill="url(#minorGrid)" />
-
-              <!-- Reference axes -->
-              <line x1="20" y1="120" x2="400" y2="120" stroke="#3F3F46" stroke-width="0.75" stroke-dasharray="4 4" />
-              <line x1="110" y1="20" x2="110" y2="210" stroke="#3F3F46" stroke-width="0.75" stroke-dasharray="4 4" />
-
-              <!-- Laminar streamlines -->
-              <g class="streamlines" fill="none" stroke="#38BDF8" stroke-width="0.9" opacity="0.32">
-                <path d="M 15 62 C 100 60, 165 44, 240 50 C 310 56, 360 66, 405 68" />
-                <path d="M 15 86 C 95 84, 155 64, 235 72 C 305 80, 358 92, 405 94" />
-                <path d="M 15 152 C 105 154, 175 160, 250 154 C 320 148, 365 144, 405 145" />
-                <path d="M 15 178 C 110 178, 190 182, 275 178 C 335 175, 370 173, 405 173" />
-              </g>
-
-              <!-- Rotating hydrofoil group -->
-              <g id="foilGroup" transform="rotate(-4 210 120)">
-                <!-- Chord line -->
-                <line x1="78" y1="120" x2="345" y2="120" stroke="#71717A" stroke-width="0.8" stroke-dasharray="3 3" />
-                <!-- Cambered hydrofoil section -->
-                <path
-                  d="M 88 120
-                     C 88 104, 128 88, 188 92
-                     C 250 96, 302 108, 336 120
-                     C 296 127, 236 132, 178 131
-                     C 126 130, 88 129, 88 120 Z"
-                  fill="url(#foilFill)"
-                  stroke="#38BDF8"
-                  stroke-width="1.6"
-                />
-                <!-- Quarter-chord aerodynamic center -->
-                <circle cx="150" cy="116" r="3" fill="#0A0A0C" stroke="#38BDF8" stroke-width="1.5" />
-                <!-- Lift vector -->
-                <line x1="150" y1="116" x2="150" y2="48" stroke="#F4F4F5" stroke-width="1.2" />
-                <polygon points="150,42 146,51 154,51" fill="#F4F4F5" />
-                <text x="158" y="54" fill="#F4F4F5" font-family="JetBrains Mono, monospace" font-size="9.5">L</text>
-                <!-- Drag vector -->
-                <line x1="150" y1="116" x2="196" y2="116" stroke="#A1A1AA" stroke-width="1.1" />
-                <polygon points="202,116 193,112 193,120" fill="#A1A1AA" />
-                <text x="195" y="109" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="9">D</text>
-              </g>
-
-              <!-- Technical labels -->
-              <text x="26" y="214" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">RE ≈ 2.4 × 10⁶</text>
-              <text x="295" y="214" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">46.5197° N, 6.5668° E</text>
-            </svg>
-          </div>
-
-          <!-- Profile photo / identity strip -->
-          <div class="schematic-footer">
-            <img src="assets/profile.jpg" alt="Virgile Bausset" class="avatar-img" />
-            <div class="schematic-meta">
-              <div class="mono meta-line">TARGET // COMPETITIVE NAVAL ARCHITECTURE</div>
-              <div class="meta-sub" data-i18n="hero.schematicSub">Move cursor over section to inspect AoA telemetry</div>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Telemetry Key-Value Strip -->
       <div class="container">
-        <div class="telemetry-bar">
-          <div class="telemetry-item">
-            <span class="telemetry-label mono" data-i18n="telemetry.gpaLabel">EPFL PROPAEDEUTIC</span>
-            <span class="telemetry-val mono">5.10 / 6.00</span>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker mono" data-i18n="hero.kicker">Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)</p>
+
+            <h1 class="hero-title">Virgile Bausset</h1>
+
+            <p class="hero-lead" data-i18n="hero.lead">
+              Mechanical engineering student at EPFL, working toward naval architecture and hydrofoil design.
+            </p>
+
+            <p class="hero-body" data-i18n="hero.body">
+              I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from 15 years of racing boats and flying wingfoils. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Selected Projects</a>
+              <a href="assets/CV_Virgile_Bausset.pdf" download class="btn btn-secondary" data-i18n="hero.ctaCv">Download CV</a>
+            </div>
+
+            <!-- Quiet editorial facts strip -->
+            <dl class="hero-facts">
+              <div>
+                <dt class="mono" data-i18n="facts.gpaLabel">EPFL 1st year</dt>
+                <dd>5.10 / 6.00</dd>
+              </div>
+              <div>
+                <dt class="mono" data-i18n="facts.exchangeLabel">Planned exchange</dt>
+                <dd data-i18n="facts.exchangeVal">Polytechnique Montréal (2027–28)</dd>
+              </div>
+              <div>
+                <dt class="mono" data-i18n="facts.waterLabel">On the water</dt>
+                <dd data-i18n="facts.waterVal">15 yrs sailing · Nacra 15 &amp; Wingfoil</dd>
+              </div>
+            </dl>
           </div>
-          <div class="telemetry-item">
-            <span class="telemetry-label mono" data-i18n="telemetry.sailingLabel">COMPETITIVE SAILING</span>
-            <span class="telemetry-val mono" data-i18n="telemetry.sailingVal">15 YRS · NACRA 15 / WING</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="telemetry-label mono" data-i18n="telemetry.exchangeLabel">PLANNED EXCHANGE</span>
-            <span class="telemetry-val mono">POLYTECHNIQUE MTL '27</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="telemetry-label mono" data-i18n="telemetry.focusLabel">CAREER TRACK</span>
-            <span class="telemetry-val mono accent">HYDROFOILS &amp; CFD</span>
-          </div>
+
+          <figure class="hero-media">
+            <div class="hero-frame lightbox-trigger" data-src="assets/wingfoil-action.jpg" data-caption="Engadinwing Silvaplana — Wingfoil freestyle">
+              <img
+                src="assets/wingfoil-action.jpg"
+                alt="Virgile Bausset wingfoiling in Silvaplana"
+                class="hero-photo"
+              />
+            </div>
+            <figcaption class="hero-caption">
+              <img src="assets/profile.jpg" alt="Virgile Bausset portrait" class="hero-avatar" />
+              <div class="hero-caption-text">
+                <span class="caption-main" data-i18n="hero.captionMain">Engadinwing · Lake Silvaplana</span>
+                <span class="caption-sub mono" data-i18n="hero.captionSub">Wingfoil freestyle — on-water feel before CFD</span>
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 01 — ENGINEERING PROJECTS
+         01 — PROJECTS (4 Real Projects, Balanced 2×2 Grid)
          ========================================================= -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">01 // PROJECTS</span>
-          <h2 class="section-title" data-i18n="projects.title">Engineering Projects</h2>
-          <p class="section-desc" data-i18n="projects.desc">
-            Selected academic and personal engineering builds across mechanical CAD, numerical computing, energy systems, and performance telemetry. Click any card for the full technical dossier.
-          </p>
+        <div class="section-head">
+          <span class="section-num mono">01</span>
+          <div>
+            <h2 class="section-title" data-i18n="projects.title">Selected Projects</h2>
+            <p class="section-intro" data-i18n="projects.intro">
+              Coursework from EPFL and personal builds. Each card opens the full technical summary and visuals.
+            </p>
+          </div>
         </div>
 
         <div class="projects-grid">
-          <!-- PROJECT 1: Spiral-Spring Powered Vehicle -->
-          <article class="project-card" data-project="spring-vehicle" tabindex="0" role="button" aria-label="Open Spiral-Spring Powered Vehicle case study">
-            <div class="project-media">
+          <!-- 01: Spiral-Spring Vehicle -->
+          <article class="project-card reveal" data-project="spring-vehicle" tabindex="0" role="button" aria-label="Open Spiral-Spring Powered Vehicle details">
+            <div class="card-media">
               <img
                 src="assets/catia-spring-vehicle.jpg"
-                alt="Spiral-Spring Powered Vehicle 3D CATIA V5 assembly render (EPFL ME-102)"
-                class="project-img"
+                alt="CATIA V5 3D assembly of the spiral-spring powered vehicle"
                 loading="lazy"
               />
-              <span class="media-badge mono">ME-102 // CATIA V5</span>
             </div>
-
-            <div class="project-body">
-              <div class="tag-row">
-                <span class="tag">CATIA V5</span>
-                <span class="tag">Mechanical Design</span>
-                <span class="tag">Kinematics</span>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>EPFL ME-102</span>
+                <span>2026</span>
               </div>
-
-              <h3 class="project-title" data-i18n="p1.title">Spiral-Spring Powered Vehicle</h3>
-
-              <div class="metrics-line mono">
-                <span>4.7 kg Mass</span>
-                <span class="sep">|</span>
-                <span>22 km/h Theoretical Speed</span>
-              </div>
-
-              <p class="project-summary" data-i18n="p1.summary">
-                Full 3D CAD modeling and mechanical architecture of an autonomous spiral-spring vehicle. Focus on mass optimization, freewheel drivetrain efficiency, and energy-transfer trade-offs.
+              <h3 class="card-title" data-i18n="p1.title">Spiral-Spring Powered Vehicle</h3>
+              <p class="card-desc" data-i18n="p1.desc">
+                Full 3D CAD assembly in CATIA V5 for a 4-person mechanical design project: a 4.7 kg vehicle driven solely by a spiral torsion spring (~22 km/h theoretical top speed), using standard bearings and a freewheel clutch.
               </p>
-
-              <div class="card-cta mono">
-                <span data-i18n="projects.openDossier">Inspect Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
+              <div class="card-footer">
+                <div class="tag-list mono">
+                  <span>CATIA V5</span>
+                  <span>Kinematics</span>
+                  <span>Team of 4</span>
+                </div>
+                <span class="card-open mono" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- PROJECT 2: Automated Binairo OCR & Solver -->
-          <article class="project-card" data-project="binairo-ocr" tabindex="0" role="button" aria-label="Open Automated Binairo OCR and Solver case study">
-            <div class="project-media project-media-svg">
-              <!-- REPLACE WITH YOUR LABVIEW / MATLAB SCREENSHOT -->
-              <svg viewBox="0 0 480 270" class="placeholder-svg" role="img" aria-label="Binairo LabVIEW to C OCR to MATLAB pipeline schematic">
-                <rect width="480" height="270" fill="#0D0D11" />
-                <g stroke="#27272A" stroke-width="1">
-                  <rect x="28" y="88" width="104" height="74" rx="4" fill="#141419" />
-                  <rect x="188" y="88" width="104" height="74" rx="4" fill="#141419" stroke="#38BDF8" stroke-opacity="0.6" />
-                  <rect x="348" y="88" width="104" height="74" rx="4" fill="#141419" />
-                </g>
-                <g stroke="#38BDF8" stroke-width="1.4" fill="none">
-                  <line x1="132" y1="125" x2="182" y2="125" />
-                  <polygon points="187,125 179,121 179,129" fill="#38BDF8" />
-                  <line x1="292" y1="125" x2="342" y2="125" />
-                  <polygon points="347,125 339,121 339,129" fill="#38BDF8" />
-                </g>
-                <g font-family="JetBrains Mono, monospace" text-anchor="middle">
-                  <text x="80" y="118" fill="#F4F4F5" font-size="11" font-weight="600">LabVIEW</text>
-                  <text x="80" y="136" fill="#A1A1AA" font-size="9">Grid Detection</text>
-                  <text x="80" y="150" fill="#71717A" font-size="8.5">Cell.bin</text>
-
-                  <text x="240" y="118" fill="#38BDF8" font-size="11" font-weight="600">C (OCR.c)</text>
-                  <text x="240" y="136" fill="#A1A1AA" font-size="9">2D Convolution</text>
-                  <text x="240" y="150" fill="#71717A" font-size="8.5">32×32 Bitmaps</text>
-
-                  <text x="400" y="118" fill="#F4F4F5" font-size="11" font-weight="600">MATLAB</text>
-                  <text x="400" y="136" fill="#A1A1AA" font-size="9">Backtracking</text>
-                  <text x="400" y="150" fill="#71717A" font-size="8.5">Vector PDF</text>
-
-                  <text x="240" y="218" fill="#52525B" font-size="9">MULTI-LANGUAGE PIPELINE · APPLE SILICON ARM64</text>
-                </g>
-              </svg>
-              <span class="media-badge mono">ME-213 // PIPELINE</span>
+          <!-- 02: Binairo OCR & Solver -->
+          <article class="project-card reveal" data-project="binairo-ocr" tabindex="0" role="button" aria-label="Open Binairo OCR and Solver details">
+            <div class="card-media">
+              <img
+                src="assets/binairo-preview.jpg"
+                alt="OCR.c 2D convolution snippet and solved Binairo 8x8 PDF grid"
+                loading="lazy"
+              />
             </div>
-
-            <div class="project-body">
-              <div class="tag-row">
-                <span class="tag">C</span>
-                <span class="tag">LabVIEW</span>
-                <span class="tag">MATLAB</span>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>EPFL ME-213</span>
+                <span>2026</span>
               </div>
-
-              <h3 class="project-title" data-i18n="p2.title">Automated Binairo OCR &amp; Solver</h3>
-
-              <div class="metrics-line mono">
-                <span>3-Language Pipeline</span>
-                <span class="sep">|</span>
-                <span>2D Convolution OCR</span>
-              </div>
-
-              <p class="project-summary" data-i18n="p2.summary">
-                End-to-end engineering software pipeline combining LabVIEW image segmentation, a custom C bitmap-convolution OCR engine, and a recursive MATLAB constraint solver with vector PDF export.
+              <h3 class="card-title" data-i18n="p2.title">Automated Binairo OCR &amp; Solver</h3>
+              <p class="card-desc" data-i18n="p2.desc">
+                Multi-language engineering programming project (team of 4): LabVIEW segments grid images into binary cells, a C program runs 32×32 bitmap convolution OCR, and MATLAB solves the puzzle and exports a clean PDF.
               </p>
-
-              <div class="card-cta mono">
-                <span data-i18n="projects.openDossier">Inspect Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
+              <div class="card-footer">
+                <div class="tag-list mono">
+                  <span>C</span>
+                  <span>LabVIEW</span>
+                  <span>MATLAB</span>
+                </div>
+                <span class="card-open mono" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- PROJECT 3: Renewable-Powered Desalination & Water Geopolitics -->
-          <article class="project-card" data-project="desalination-shs" tabindex="0" role="button" aria-label="Open Renewable-Powered Desalination case study">
-            <div class="project-media">
+          <!-- 03: Desalination & Water Geopolitics -->
+          <article class="project-card reveal" data-project="desalination-shs" tabindex="0" role="button" aria-label="Open Renewable Desalination details">
+            <div class="card-media card-media-contain">
               <img
                 src="assets/shs-desalination-infographic.jpg"
-                alt="Renewable-powered desalination and water geopolitics infographic (EPFL SHS)"
-                class="project-img"
+                alt="EPFL SHS infographic on solar-powered desalination in the Middle East"
                 loading="lazy"
               />
-              <span class="media-badge mono">HUM-293 // SHS</span>
             </div>
-
-            <div class="project-body">
-              <div class="tag-row">
-                <span class="tag">Energy Systems</span>
-                <span class="tag">LaTeX</span>
-                <span class="tag">Data Viz</span>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>EPFL SHS HUM-293</span>
+                <span>2026</span>
               </div>
-
-              <h3 class="project-title" data-i18n="p3.title">Renewable Desalination &amp; Water Geopolitics</h3>
-
-              <div class="metrics-line mono">
-                <span>−90% CO₂ Footprint</span>
-                <span class="sep">|</span>
-                <span>0.45–0.60 $/m³</span>
-              </div>
-
-              <p class="project-summary" data-i18n="p3.summary">
-                Interdisciplinary systems study on solar PV-coupled SWRO desalination, hybrid storage, and decentralized geopolitical resilience in the Middle East, delivered with a LaTeX report and infographic.
+              <h3 class="card-title" data-i18n="p3.title">Solar Desalination &amp; Water Geopolitics</h3>
+              <p class="card-desc" data-i18n="p3.desc">
+                Interdisciplinary study on transitioning Middle Eastern desalination from thermal fossil plants to solar-powered reverse osmosis (SWRO), comparing energy consumption, brine management, and regional resilience.
               </p>
-
-              <div class="card-cta mono">
-                <span data-i18n="projects.openDossier">Inspect Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
+              <div class="card-footer">
+                <div class="tag-list mono">
+                  <span>Energy Systems</span>
+                  <span>LaTeX</span>
+                  <span>Infographic</span>
+                </div>
+                <span class="card-open mono" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- PROJECT 4: ATHLETIC.OS -->
-          <article class="project-card" data-project="athletic-os" tabindex="0" role="button" aria-label="Open ATHLETIC.OS case study">
-            <div class="project-media project-media-svg">
-              <!-- REPLACE WITH YOUR ATHLETIC.OS SCREENSHOT -->
-              <svg viewBox="0 0 480 270" class="placeholder-svg" role="img" aria-label="ATHLETIC.OS telemetry dashboard schematic">
-                <rect width="480" height="270" fill="#0C0C10" />
-                <rect x="24" y="24" width="432" height="222" rx="6" fill="#111116" stroke="#27272A" />
-                <line x1="24" y1="58" x2="456" y2="58" stroke="#27272A" />
-                <circle cx="42" cy="41" r="4" fill="#38BDF8" />
-                <text x="56" y="45" fill="#F4F4F5" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">ATHLETIC.OS // TELEMETRY HUB</text>
-                <text x="366" y="45" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">CANNES L '27</text>
-
-                <!-- Metric cards inside schematic -->
-                <rect x="40" y="74" width="124" height="54" rx="4" fill="#0A0A0D" stroke="#27272A" />
-                <text x="52" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">READINESS</text>
-                <text x="52" y="116" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">84 / 100</text>
-
-                <rect x="178" y="74" width="124" height="54" rx="4" fill="#0A0A0D" stroke="#27272A" />
-                <text x="190" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">HRV STATUS</text>
-                <text x="190" y="116" fill="#F4F4F5" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">BALANCED</text>
-
-                <rect x="316" y="74" width="124" height="54" rx="4" fill="#0A0A0D" stroke="#27272A" />
-                <text x="328" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">FIT LAPS</text>
-                <text x="328" y="116" fill="#F4F4F5" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">AUTO-SYNC</text>
-
-                <!-- Load curve -->
-                <polyline
-                  points="44,218 92,202 140,208 188,184 236,190 284,168 332,174 380,154 434,148"
-                  fill="none"
-                  stroke="#38BDF8"
-                  stroke-width="2"
-                />
-                <line x1="40" y1="226" x2="440" y2="226" stroke="#27272A" />
-              </svg>
-              <span class="media-badge mono">PERSONAL // SOFTWARE</span>
+          <!-- 04: ATHLETIC.OS -->
+          <article class="project-card reveal" data-project="athletic-os" tabindex="0" role="button" aria-label="Open ATHLETIC.OS details">
+            <div class="card-media">
+              <img
+                src="assets/athletic-os-preview.jpg"
+                alt="ATHLETIC.OS live triathlon dashboard syncing Garmin metrics and GPS tracks"
+                loading="lazy"
+              />
             </div>
-
-            <div class="project-body">
-              <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">Garmin .FIT</span>
-                <span class="tag">PWA</span>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span data-i18n="p4.meta">Personal · AI-Assisted Build</span>
+                <span>2026</span>
               </div>
-
-              <h3 class="project-title" data-i18n="p4.title">ATHLETIC.OS — Endurance Telemetry Hub</h3>
-
-              <div class="metrics-line mono">
-                <span>Garmin API Sync</span>
-                <span class="sep">|</span>
-                <span>Adaptive Planning</span>
-              </div>
-
-              <p class="project-summary" data-i18n="p4.summary">
-                Custom carbon-styled web &amp; mobile PWA syncing Garmin biometrics (HRV, sleep, .FIT swim laps, GPS tracks) with an automated adaptive training engine for triathlon preparation.
+              <h3 class="card-title" data-i18n="p4.title">ATHLETIC.OS — Triathlon Dashboard</h3>
+              <p class="card-desc" data-i18n="p4.desc">
+                Personal web &amp; mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.
               </p>
-
-              <div class="card-cta mono">
-                <span data-i18n="projects.openDossier">Inspect Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 5: Hydrofoil Profile & Fluid Analysis (Template / Upcoming) -->
-          <article class="project-card project-card-template" data-project="hydrofoil-study" tabindex="0" role="button" aria-label="Open Hydrofoil Profile and Fluid Analysis template">
-            <div class="project-media project-media-svg">
-              <!-- REPLACE WITH YOUR MATLAB / CFD HYDROFOIL POLAR PLOT -->
-              <svg viewBox="0 0 480 270" class="placeholder-svg" role="img" aria-label="Hydrofoil Cp distribution and polar plot template">
-                <rect width="480" height="270" fill="#0B0B0F" />
-                <!-- Polar curve axes -->
-                <g stroke="#27272A" stroke-width="1">
-                  <line x1="60" y1="220" x2="430" y2="220" />
-                  <line x1="60" y1="45" x2="60" y2="220" />
-                  <line x1="60" y1="162" x2="430" y2="162" stroke-dasharray="3 4" />
-                  <line x1="60" y1="104" x2="430" y2="104" stroke-dasharray="3 4" />
-                </g>
-                <!-- Cl vs alpha curve -->
-                <path d="M 80 205 C 160 165, 255 110, 345 78 C 378 68, 398 76, 415 112" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4" />
-                <circle cx="345" cy="78" r="4" fill="#38BDF8" />
-                <g font-family="JetBrains Mono, monospace">
-                  <text x="72" y="60" fill="#A1A1AA" font-size="9.5">C_L / C_D POLAR TEMPLATE</text>
-                  <text x="355" y="72" fill="#38BDF8" font-size="9">STALL MARGIN</text>
-                  <text x="356" y="238" fill="#71717A" font-size="9">α (deg)</text>
-                  <text x="20" y="135" fill="#71717A" font-size="9">C_L</text>
-                </g>
-              </svg>
-              <span class="media-badge mono">UPCOMING // CFD</span>
-            </div>
-
-            <div class="project-body">
-              <div class="tag-row">
-                <span class="tag">MATLAB</span>
-                <span class="tag">Fluid Dynamics</span>
-                <span class="tag">Hydrofoils</span>
-              </div>
-
-              <h3 class="project-title" data-i18n="p5.title">Hydrofoil Profile &amp; Fluid Analysis</h3>
-
-              <div class="metrics-line mono">
-                <span>Numerical Modeling</span>
-                <span class="sep">|</span>
-                <span>Wingfoil / AC75</span>
-              </div>
-
-              <p class="project-summary" data-i18n="p5.summary">
-                Dedicated research slot for upcoming MATLAB panel-method simulations, lift/drag polar analysis, and cavitation margin studies on high-aspect-ratio wingfoil and racing hydrofoil sections.
-              </p>
-
-              <div class="card-cta mono">
-                <span data-i18n="projects.openTemplate">View Research Scope</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
+              <div class="card-footer">
+                <div class="tag-list mono">
+                  <span class="tag-highlight" data-i18n="p4.aiTag">AI-Assisted</span>
+                  <span>Garmin .FIT</span>
+                  <span>Python / PWA</span>
+                </div>
+                <span class="card-open mono" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
@@ -522,115 +271,125 @@
     </section>
 
     <!-- =========================================================
-         SECTION 02 — EDUCATION & TECHNICAL STACK
+         02 — BACKGROUND, HONEST SKILLS & AI WORKFLOW
          ========================================================= -->
-    <section class="section section-alt" id="background">
+    <section class="section" id="background">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">02 // BACKGROUND</span>
-          <h2 class="section-title" data-i18n="background.title">Education &amp; Technical Stack</h2>
+        <div class="section-head">
+          <span class="section-num mono">02</span>
+          <div>
+            <h2 class="section-title" data-i18n="bg.title">Background &amp; Tools</h2>
+            <p class="section-intro" data-i18n="bg.intro">
+              Where I’m at academically, what I practice hands-on, and a clear distinction between my core coursework and what I build with AI.
+            </p>
+          </div>
         </div>
 
-        <div class="two-col">
-          <!-- Left Column: Education & Experience -->
-          <div class="col-block">
-            <h3 class="col-heading mono" data-i18n="background.eduHeading">ACADEMIC PATH</h3>
+        <div class="bg-grid">
+          <!-- Left: Education & Experience -->
+          <div class="bg-column">
+            <h3 class="subhead mono" data-i18n="bg.eduHead">Education</h3>
 
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-meta mono">2025 — 2028 (EXPECTED)</div>
-                <h4 class="timeline-title">EPFL — École Polytechnique Fédérale de Lausanne</h4>
-                <p class="timeline-sub" data-i18n="edu.epflDegree">BSc in Mechanical Engineering (Section GM)</p>
-                <p class="timeline-detail" data-i18n="edu.epflDetail">
-                  Propaedeutic year completed with <strong class="mono accent">5.10 / 6.00 GPA</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, Mechanics: 5.25, Mechanical Construction I: 5.25). Currently in BA3: Thermodynamics &amp; Energetics, Structural Mechanics, Electromagnetism, Materials, Engineering Programming.
-                </p>
-                <div class="timeline-note mono" data-i18n="edu.exchange">
-                  → Planned 3rd-year exchange: Polytechnique Montréal (2027–2028)
+            <div class="entry-list">
+              <div class="entry">
+                <div class="entry-date mono">2025 — 2028</div>
+                <div class="entry-content">
+                  <h4>EPFL — École Polytechnique Fédérale de Lausanne</h4>
+                  <p class="entry-role" data-i18n="edu.epflRole">BSc in Mechanical Engineering (currently BA3)</p>
+                  <p class="entry-text" data-i18n="edu.epflText">
+                    Propaedeutic year completed with <strong>5.10 / 6.00</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, General Mechanics: 5.25, Mechanical Construction I: 5.25). Current BA3 courses cover Thermodynamics &amp; Energetics, Structural Mechanics, Electromagnetism, Materials, and Engineering Programming. Fluid mechanics courses come next.
+                  </p>
+                  <p class="entry-note" data-i18n="edu.exchange">
+                    Planned 3rd-year exchange at Polytechnique Montréal (2027–2028).
+                  </p>
                 </div>
               </div>
 
-              <div class="timeline-item">
-                <div class="timeline-meta mono">2022 — 2025</div>
-                <h4 class="timeline-title">Lycée Institut Stanislas — Saint-Raphaël, France</h4>
-                <p class="timeline-sub" data-i18n="edu.bacDegree">French Baccalauréat — Mention Très Bien</p>
-                <p class="timeline-detail" data-i18n="edu.bacDetail">
-                  Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at age 16 following two grade skips.
-                </p>
+              <div class="entry">
+                <div class="entry-date mono">2022 — 2025</div>
+                <div class="entry-content">
+                  <h4>Lycée Institut Stanislas — Saint-Raphaël</h4>
+                  <p class="entry-role" data-i18n="edu.bacRole">French Baccalauréat, Mention Très Bien</p>
+                  <p class="entry-text" data-i18n="edu.bacText">
+                    Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at 16 after two grade skips.
+                  </p>
+                </div>
               </div>
             </div>
 
-            <h3 class="col-heading mono mt-lg" data-i18n="background.expHeading">FIELD EXPERIENCE</h3>
+            <h3 class="subhead mono mt-space" data-i18n="bg.expHead">Experience</h3>
 
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-meta mono">JUL — AUG 2024</div>
-                <h4 class="timeline-title" data-i18n="exp.cnsmTitle">Club Nautique de Sainte-Maxime — Assistant Sailing Instructor</h4>
-                <p class="timeline-detail" data-i18n="exp.cnsmDetail">
-                  Supported summer sailing camps, on-water safety, fleet rigging, and coaching young sailors in Mediterranean conditions.
-                </p>
+            <div class="entry-list">
+              <div class="entry">
+                <div class="entry-date mono" data-i18n="exp.cnsmDate">Jul–Aug 2024</div>
+                <div class="entry-content">
+                  <h4>Club Nautique de Sainte-Maxime</h4>
+                  <p class="entry-role" data-i18n="exp.cnsmRole">Assistant Sailing Instructor</p>
+                  <p class="entry-text" data-i18n="exp.cnsmText">
+                    Helped run summer sailing camps, fleet rigging, on-water safety, and coaching younger sailors.
+                  </p>
+                </div>
               </div>
 
-              <div class="timeline-item">
-                <div class="timeline-meta mono">OCT 2021</div>
-                <h4 class="timeline-title" data-i18n="exp.thalesTitle">Thales Alenia Space (Cannes) — Observation Intern</h4>
-                <p class="timeline-detail" data-i18n="exp.thalesDetail">
-                  Immersion across satellite control centers, cleanrooms, and aerospace assembly zones, followed by a formal technical internship report.
-                </p>
+              <div class="entry">
+                <div class="entry-date mono" data-i18n="exp.thalesDate">Oct 2021</div>
+                <div class="entry-content">
+                  <h4>Thales Alenia Space — Cannes</h4>
+                  <p class="entry-role" data-i18n="exp.thalesRole">Observation Intern</p>
+                  <p class="entry-text" data-i18n="exp.thalesText">
+                    One-week observation across satellite control centers, cleanrooms, and assembly zones, followed by a written report.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Technical Stack & Maritime Skills -->
-          <div class="col-block">
-            <h3 class="col-heading mono" data-i18n="background.stackHeading">TECHNICAL STACK</h3>
+          <!-- Right: Honest Technical & AI Breakdown -->
+          <div class="bg-column">
+            <h3 class="subhead mono" data-i18n="bg.toolsHead">Tools &amp; How I Work</h3>
 
-            <div class="stack-panel">
-              <div class="stack-group">
-                <div class="stack-label mono" data-i18n="stack.cad">CAD &amp; MECHANICAL DESIGN</div>
-                <div class="tag-row">
-                  <span class="tag tag-solid">CATIA V5</span>
-                  <span class="tag">3D Assembly</span>
-                  <span class="tag">Kinematics</span>
-                  <span class="tag">Structural Mechanics</span>
+            <div class="stack-list">
+              <div class="stack-row">
+                <h4 data-i18n="stack.epflTitle">Core EPFL Tools</h4>
+                <p class="stack-note" data-i18n="stack.epflNote">Tools I actually use in courses, labs, and graded projects.</p>
+                <div class="pill-row mono">
+                  <span>CATIA V5</span>
+                  <span>MATLAB</span>
+                  <span>C</span>
+                  <span>LabVIEW</span>
+                  <span>LaTeX</span>
                 </div>
               </div>
 
-              <div class="stack-group">
-                <div class="stack-label mono" data-i18n="stack.code">COMPUTATION &amp; CODE</div>
-                <div class="tag-row">
-                  <span class="tag tag-solid">MATLAB</span>
-                  <span class="tag tag-solid">C</span>
-                  <span class="tag tag-solid">LabVIEW</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">Swift</span>
+              <div class="stack-row stack-row-ai">
+                <h4 data-i18n="stack.aiTitle">AI-Assisted Development &amp; Prototyping</h4>
+                <p class="stack-note" data-i18n="stack.aiNote">
+                  I work a lot with AI agents and LLMs (including local models on Apple Silicon) to build functional personal tools — like ATHLETIC.OS, macOS utilities, and calculation scripts — in Python, JavaScript, and Swift. I am not a full-time software developer; I use AI as a force multiplier to design, iterate, and test ideas quickly while keeping engineering checks manual.
+                </p>
+                <div class="pill-row mono">
+                  <span class="pill-accent" data-i18n="stack.aiTag1">AI Coding Agents</span>
+                  <span data-i18n="stack.aiTag2">Rapid Prototyping</span>
+                  <span>Python / JS / Swift (via AI)</span>
+                  <span>Git</span>
                 </div>
               </div>
 
-              <div class="stack-group">
-                <div class="stack-label mono" data-i18n="stack.docs">DOCUMENTATION &amp; WORKFLOW</div>
-                <div class="tag-row">
-                  <span class="tag tag-solid">LaTeX / Overleaf</span>
-                  <span class="tag">Git</span>
-                  <span class="tag">First-Principles Modeling</span>
+              <div class="stack-row">
+                <h4 data-i18n="stack.seaTitle">Maritime &amp; Seamanship</h4>
+                <p class="stack-note" data-i18n="stack.seaNote">Practical boat-handling and maintenance built over 15 years on the water.</p>
+                <div class="pill-row mono">
+                  <span data-i18n="stack.license">French Coastal License</span>
+                  <span data-i18n="stack.sails">Sail Trim &amp; Repair</span>
+                  <span data-i18n="stack.rigging">Splicing &amp; Rigging</span>
+                  <span data-i18n="stack.weather">Marine Weather</span>
                 </div>
               </div>
 
-              <div class="stack-group">
-                <div class="stack-label mono" data-i18n="stack.maritime">MARITIME &amp; SEAMANSHIP</div>
-                <div class="tag-row">
-                  <span class="tag tag-accent" data-i18n="stack.license">French Coastal Boating License</span>
-                  <span class="tag" data-i18n="stack.sails">Sail Trim &amp; Maintenance</span>
-                  <span class="tag" data-i18n="stack.rigging">Rigging &amp; Splicing</span>
-                  <span class="tag" data-i18n="stack.weather">Marine Meteorology</span>
-                </div>
-              </div>
-
-              <div class="stack-group">
-                <div class="stack-label mono" data-i18n="stack.languages">LANGUAGES</div>
-                <div class="tag-row">
-                  <span class="tag" data-i18n="stack.fr">French — Native</span>
-                  <span class="tag" data-i18n="stack.en">English — Fluent (Academic)</span>
+              <div class="stack-row">
+                <h4 data-i18n="stack.langTitle">Languages</h4>
+                <div class="pill-row mono">
+                  <span data-i18n="stack.fr">French (Native)</span>
+                  <span data-i18n="stack.en">English (Fluent)</span>
                 </div>
               </div>
             </div>
@@ -640,73 +399,69 @@
     </section>
 
     <!-- =========================================================
-         SECTION 03 — BEYOND ENGINEERING (SAILING & ENDURANCE)
+         03 — SAILING, WINGFOIL & ENDURANCE
          ========================================================= -->
-    <section class="section" id="performance">
+    <section class="section" id="water">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">03 // PERFORMANCE</span>
-          <h2 class="section-title" data-i18n="perf.title">Beyond Engineering</h2>
-          <p class="section-desc" data-i18n="perf.desc">
-            Engineering intuition forged on the water and tested through long-distance endurance.
-          </p>
+        <div class="section-head">
+          <span class="section-num mono">03</span>
+          <div>
+            <h2 class="section-title" data-i18n="water.title">Sailing &amp; Endurance</h2>
+            <p class="section-intro" data-i18n="water.intro">
+              Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.
+            </p>
+          </div>
         </div>
 
-        <div class="bento-grid">
-          <!-- Card 1: Competitive Sailing & Wingfoil -->
-          <article class="bento-card">
-            <div class="bento-media">
-              <img src="assets/wingfoil-action.jpg" alt="Virgile Bausset aerial wingfoil freestyle at Engadinwing Silvaplana" class="project-img" loading="lazy" />
+        <div class="story-grid">
+          <!-- Sailing & Wingfoil -->
+          <article class="story-card reveal">
+            <div class="story-media lightbox-trigger" data-src="assets/wingfoil-foil.jpg" data-caption="Lake Silvaplana — Wingfoil hydrofoil flight">
+              <img src="assets/wingfoil-foil.jpg" alt="Wingfoil flying on hydrofoil at Lake Silvaplana" loading="lazy" />
             </div>
-
-            <div class="bento-body">
-              <div class="bento-kicker mono">03.A // HYDROFOILS &amp; REGATTAS</div>
-              <h3 class="bento-title" data-i18n="perf.sailingTitle">Competitive Sailing &amp; Wingfoil</h3>
-              <p class="bento-text" data-i18n="perf.sailingText">
-                15 years of competitive sailing (Club Nautique de Sainte-Maxime) across Optimist and <strong>Nacra 15</strong> (French Youth &amp; World Championships), plus an entire school year spent living and studying at sea aboard a family sailboat. Today, advanced <strong>wingfoil freestyle</strong> (Engadinwing Silvaplana podium, backflips, backloops) provides direct, tactile feedback on foil lift, pitch stability, and ventilation on the water.
-              </p>
-              <div class="bento-stats mono">
-                <span>15 YRS RACING</span>
-                <span>NACRA 15 WORLDS</span>
-                <span>ENGADINWING PODIUM</span>
+            <div class="story-body">
+              <div class="card-meta mono">
+                <span data-i18n="water.sailMeta">CN Sainte-Maxime · 15 years</span>
+                <span>Nacra 15 · Wingfoil</span>
               </div>
+              <h3 data-i18n="water.sailTitle">Competitive Sailing &amp; Wingfoil</h3>
+              <p data-i18n="water.sailText">
+                I grew up racing out of Sainte-Maxime — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at Engadinwing Silvaplana). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.
+              </p>
             </div>
           </article>
 
-          <!-- Card 2: Endurance Sports -->
-          <article class="bento-card">
-            <div class="bento-media">
-              <img src="assets/endurance-lausanne.jpg" alt="Road cycling at sunset by Lake Geneva Olympic Rings in Lausanne" class="project-img" loading="lazy" />
+          <!-- Endurance -->
+          <article class="story-card reveal">
+            <div class="story-media lightbox-trigger" data-src="assets/endurance-lausanne.jpg" data-caption="Sunset ride by the Olympic Rings, Lake Geneva (Lausanne)">
+              <img src="assets/endurance-lausanne.jpg" alt="Road bike at sunset in front of Olympic Rings on Lake Geneva" loading="lazy" />
             </div>
-
-            <div class="bento-body">
-              <div class="bento-kicker mono">03.B // ENDURANCE &amp; DISCIPLINE</div>
-              <h3 class="bento-title" data-i18n="perf.enduranceTitle">Endurance Sports</h3>
-              <p class="bento-text" data-i18n="perf.enduranceText">
-                <strong>Lausanne Marathon</strong> finisher in <strong>3h53</strong> (23rd in age category, Oct 2026) and 20 km de Lausanne finisher. Currently executing a structured 7-session/week training block toward the <strong>Cannes L-Distance Triathlon</strong> (April 2027), backed by custom biometric tracking via ATHLETIC.OS.
-              </p>
-              <div class="bento-stats mono">
-                <span>MARATHON 3H53</span>
-                <span>CANNES L TRIATHLON '27</span>
-                <span>7 SESSIONS / WK</span>
+            <div class="story-body">
+              <div class="card-meta mono">
+                <span data-i18n="water.endMeta">Lausanne · Cannes</span>
+                <span>Marathon · Triathlon L</span>
               </div>
+              <h3 data-i18n="water.endTitle">Endurance Training</h3>
+              <p data-i18n="water.endText">
+                Started running seriously in late 2025, finished the 20 km de Lausanne and the <strong>Lausanne Marathon in 3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <strong>Cannes L-Distance Triathlon</strong> in April 2027.
+              </p>
             </div>
           </article>
         </div>
 
-        <!-- Subtle 3-photo Field Archive Strip -->
-        <div class="gallery-strip">
-          <figure class="gallery-item">
-            <img src="assets/wingfoil-foil.jpg" alt="Wingfoil hydrofoil flight on Lake Silvaplana" loading="lazy" />
-            <figcaption class="mono">SILVAPLANA // HYDROFOIL FLIGHT</figcaption>
+        <!-- Clean clickable 3-photo strip -->
+        <div class="archive-strip">
+          <figure class="archive-item lightbox-trigger" data-src="assets/nacra15-race.jpg" data-caption="Nacra 15 (FRA 337) — Photo: Olivier Lhopez / FFVoile">
+            <img src="assets/nacra15-race.jpg" alt="Nacra 15 FRA 337 racing" loading="lazy" />
+            <figcaption class="mono">Nacra 15 · FRA 337</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <img src="assets/nacra15-race.jpg" alt="Nacra 15 FRA 337 competitive sailing regatta" loading="lazy" />
-            <figcaption class="mono">NACRA 15 // FRA 337 REGATTA</figcaption>
-          </figure>
-          <figure class="gallery-item">
+          <figure class="archive-item lightbox-trigger" data-src="assets/silvaplana-podium.jpg" data-caption="Engadinwing Silvaplana — Podium">
             <img src="assets/silvaplana-podium.jpg" alt="Engadinwing Silvaplana podium" loading="lazy" />
-            <figcaption class="mono">ENGADINWING // PODIUM</figcaption>
+            <figcaption class="mono">Engadinwing · Silvaplana</figcaption>
+          </figure>
+          <figure class="archive-item lightbox-trigger" data-src="assets/catia-spring-exploded.jpg" data-caption="EPFL ME-102 — CATIA V5 exploded assembly view">
+            <img src="assets/catia-spring-exploded.jpg" alt="CATIA V5 exploded view of spiral spring vehicle" loading="lazy" />
+            <figcaption class="mono">CATIA V5 · Exploded View</figcaption>
           </figure>
         </div>
       </div>
@@ -714,62 +469,83 @@
   </main>
 
   <!-- =========================================================
-       FOOTER / CONTACT
+       04 — CONTACT & FOOTER
        ========================================================= -->
   <footer class="footer" id="contact">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div>
-          <span class="section-index mono">04 // CONTACT</span>
-          <h2 class="footer-title" data-i18n="contact.title">Get in touch</h2>
-          <p class="footer-sub" data-i18n="contact.sub">
-            Open to discussions around competitive naval architecture, hydrofoil R&amp;D, fluid dynamics, and engineering internships.
+          <span class="section-num mono">04</span>
+          <h2 class="footer-title" data-i18n="contact.title">Contact</h2>
+          <p class="footer-text" data-i18n="contact.text">
+            Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.
           </p>
         </div>
 
-        <div class="contact-actions">
-          <a href="mailto:virgile.bausset@gmail.com" class="email-link mono">virgile.bausset@gmail.com</a>
-          <button type="button" class="copy-btn mono" id="copyEmailBtn" data-email="virgile.bausset@gmail.com">
-            <span data-i18n="contact.copy">COPY</span>
-          </button>
+        <div class="contact-block">
+          <div class="email-row">
+            <a href="mailto:virgile.bausset@gmail.com" class="email-link mono">virgile.bausset@gmail.com</a>
+            <button type="button" class="copy-btn mono" id="copyEmailBtn" data-email="virgile.bausset@gmail.com">
+              <span data-i18n="contact.copy">Copy</span>
+            </button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/virgile-bausset" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span>LinkedIn</span>
+              <span class="arrow mono">↗</span>
+            </a>
+            <!-- Update href below if your Instagram @handle is different -->
+            <a href="https://www.instagram.com/virgile.bausset/" target="_blank" rel="noopener noreferrer" class="social-link" id="instagramLink">
+              <span>Instagram</span>
+              <span class="arrow mono">↗</span>
+            </a>
+            <a href="https://github.com/virgilebausset" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span>GitHub</span>
+              <span class="arrow mono">↗</span>
+            </a>
+            <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span>CV (PDF)</span>
+              <span class="arrow mono">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="footer-bottom mono">
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/virgile-bausset" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-          <a href="https://www.instagram.com/virgile.bausset" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-          <a href="https://github.com/virgilebausset" target="_blank" rel="noopener noreferrer">GITHUB</a>
-          <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
-        </div>
-        <div class="footer-meta">
-          <span>LAUSANNE, CH · 46.5197° N, 6.5668° E</span>
-          <span class="sep">|</span>
-          <span>BUILT FOR GITHUB PAGES · © 2026 VIRGILE BAUSSET</span>
-        </div>
+      <div class="footer-base mono">
+        <span>Virgile Bausset · Lausanne</span>
+        <span>© 2026</span>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       PROJECT CASE-STUDY MODAL
+       PROJECT DOSSIER MODAL
        ========================================================= -->
   <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
-      <div class="modal-header">
-        <span class="mono modal-code" id="modalCode">PROJECT // DOSSIER</span>
-        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="modal-bar">
+        <span class="mono modal-kicker" id="modalKicker">Project</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
-
-      <div class="modal-content" id="modalContent">
-        <!-- Populated dynamically by script.js -->
-      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX
+       ========================================================= -->
+  <div class="lightbox-backdrop" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption" class="mono"></figcaption>
+    </figure>
   </div>
 
   <script src="script.js"></script>

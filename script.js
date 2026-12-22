@@ -1,352 +1,346 @@
 /* =========================================================
-   VIRGILE BAUSSET — PORTFOLIO INTERACTIONS & I18N (EN / FR)
+   VIRGILE BAUSSET — INTERACTIONS, DOSSIERS & I18N (EN / FR)
    ========================================================= */
 
 const TRANSLATIONS = {
   en: {
     'nav.projects': 'Projects',
     'nav.background': 'Background',
-    'nav.performance': 'Performance',
+    'nav.water': 'Sailing & Sport',
     'nav.contact': 'Contact',
 
-    'hero.eyebrow': 'EPFL MECHANICAL ENGINEERING · LAUSANNE, CH',
-    'hero.subtitle': 'Mechanical Engineering Student at EPFL — Focus on Fluid Dynamics, Structural Design & Hydrofoils.',
-    'hero.intro': 'Second-year BSc Mechanical Engineering student at EPFL, combining rigorous first-principles analytical modeling with hands-on mechanical design and 15 years of competitive sailing.',
-    'hero.ctaProjects': 'View Projects',
+    'hero.kicker': 'Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)',
+    'hero.lead': 'Mechanical engineering student at EPFL, working toward naval architecture and hydrofoil design.',
+    'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from 15 years of racing boats and flying wingfoils. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
+    'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
-    'hero.schematicSub': 'Move cursor over section to inspect AoA telemetry',
+    'hero.captionMain': 'Engadinwing · Lake Silvaplana',
+    'hero.captionSub': 'Wingfoil freestyle — on-water feel before CFD',
 
-    'telemetry.gpaLabel': 'EPFL PROPAEDEUTIC',
-    'telemetry.sailingLabel': 'COMPETITIVE SAILING',
-    'telemetry.sailingVal': '15 YRS · NACRA 15 / WING',
-    'telemetry.exchangeLabel': 'PLANNED EXCHANGE',
-    'telemetry.focusLabel': 'CAREER TRACK',
+    'facts.gpaLabel': 'EPFL 1st year',
+    'facts.exchangeLabel': 'Planned exchange',
+    'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
+    'facts.waterLabel': 'On the water',
+    'facts.waterVal': '15 yrs sailing · Nacra 15 & Wingfoil',
 
-    'projects.title': 'Engineering Projects',
-    'projects.desc': 'Selected academic and personal engineering builds across mechanical CAD, numerical computing, energy systems, and performance telemetry. Click any card for the full technical dossier.',
-    'projects.openDossier': 'Inspect Case Study',
-    'projects.openTemplate': 'View Research Scope',
+    'projects.title': 'Selected Projects',
+    'projects.intro': 'Coursework from EPFL and personal builds. Each card opens the full technical summary and visuals.',
+    'projects.readMore': 'Details →',
 
     'p1.title': 'Spiral-Spring Powered Vehicle',
-    'p1.summary': 'Full 3D CAD modeling and mechanical architecture of an autonomous spiral-spring vehicle. Focus on mass optimization, freewheel drivetrain efficiency, and energy-transfer trade-offs.',
+    'p1.desc': 'Full 3D CAD assembly in CATIA V5 for a 4-person mechanical design project: a 4.7 kg vehicle driven solely by a spiral torsion spring (~22 km/h theoretical top speed), using standard bearings and a freewheel clutch.',
 
     'p2.title': 'Automated Binairo OCR & Solver',
-    'p2.summary': 'End-to-end engineering software pipeline combining LabVIEW image segmentation, a custom C bitmap-convolution OCR engine, and a recursive MATLAB constraint solver with vector PDF export.',
+    'p2.desc': 'Multi-language engineering programming project (team of 4): LabVIEW segments grid images into binary cells, a C program runs 32×32 bitmap convolution OCR, and MATLAB solves the puzzle and exports a clean PDF.',
 
-    'p3.title': 'Renewable Desalination & Water Geopolitics',
-    'p3.summary': 'Interdisciplinary systems study on solar PV-coupled SWRO desalination, hybrid storage, and decentralized geopolitical resilience in the Middle East, delivered with a LaTeX report and infographic.',
+    'p3.title': 'Solar Desalination & Water Geopolitics',
+    'p3.desc': 'Interdisciplinary study on transitioning Middle Eastern desalination from thermal fossil plants to solar-powered reverse osmosis (SWRO), comparing energy consumption, brine management, and regional resilience.',
 
-    'p4.title': 'ATHLETIC.OS — Endurance Telemetry Hub',
-    'p4.summary': 'Custom carbon-styled web & mobile PWA syncing Garmin biometrics (HRV, sleep, .FIT swim laps, GPS tracks) with an automated adaptive training engine for triathlon preparation.',
+    'p4.meta': 'Personal · AI-Assisted Build',
+    'p4.title': 'ATHLETIC.OS — Triathlon Dashboard',
+    'p4.desc': 'Personal web & mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.',
+    'p4.aiTag': 'AI-Assisted',
 
-    'p5.title': 'Hydrofoil Profile & Fluid Analysis',
-    'p5.summary': 'Dedicated research slot for upcoming MATLAB panel-method simulations, lift/drag polar analysis, and cavitation margin studies on high-aspect-ratio wingfoil and racing hydrofoil sections.',
+    'bg.title': 'Background & Tools',
+    'bg.intro': 'Where I’m at academically, what I practice hands-on, and a clear distinction between my core coursework and what I build with AI.',
+    'bg.eduHead': 'Education',
+    'bg.expHead': 'Experience',
+    'bg.toolsHead': 'Tools & How I Work',
 
-    'background.title': 'Education & Technical Stack',
-    'background.eduHeading': 'ACADEMIC PATH',
-    'background.expHeading': 'FIELD EXPERIENCE',
-    'background.stackHeading': 'TECHNICAL STACK',
+    'edu.epflRole': 'BSc in Mechanical Engineering (currently BA3)',
+    'edu.epflText': 'Propaedeutic year completed with <strong>5.10 / 6.00</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, General Mechanics: 5.25, Mechanical Construction I: 5.25). Current BA3 courses cover Thermodynamics &amp; Energetics, Structural Mechanics, Electromagnetism, Materials, and Engineering Programming. Fluid mechanics courses come next.',
+    'edu.exchange': 'Planned 3rd-year exchange at Polytechnique Montréal (2027–2028).',
+    'edu.bacRole': 'French Baccalauréat, Mention Très Bien',
+    'edu.bacText': 'Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at 16 after two grade skips.',
 
-    'edu.epflDegree': 'BSc in Mechanical Engineering (Section GM)',
-    'edu.epflDetail': 'Propaedeutic year completed with <strong class="mono accent">5.10 / 6.00 GPA</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, Mechanics: 5.25, Mechanical Construction I: 5.25). Currently in BA3: Thermodynamics & Energetics, Structural Mechanics, Electromagnetism, Materials, Engineering Programming.',
-    'edu.exchange': '→ Planned 3rd-year exchange: Polytechnique Montréal (2027–2028)',
-    'edu.bacDegree': 'French Baccalauréat — Mention Très Bien',
-    'edu.bacDetail': 'Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at age 16 following two grade skips.',
+    'exp.cnsmDate': 'Jul–Aug 2024',
+    'exp.cnsmRole': 'Assistant Sailing Instructor',
+    'exp.cnsmText': 'Helped run summer sailing camps, fleet rigging, on-water safety, and coaching younger sailors.',
+    'exp.thalesDate': 'Oct 2021',
+    'exp.thalesRole': 'Observation Intern',
+    'exp.thalesText': 'One-week observation across satellite control centers, cleanrooms, and assembly zones, followed by a written report.',
 
-    'exp.cnsmTitle': 'Club Nautique de Sainte-Maxime — Assistant Sailing Instructor',
-    'exp.cnsmDetail': 'Supported summer sailing camps, on-water safety, fleet rigging, and coaching young sailors in Mediterranean conditions.',
-    'exp.thalesTitle': 'Thales Alenia Space (Cannes) — Observation Intern',
-    'exp.thalesDetail': 'Immersion across satellite control centers, cleanrooms, and aerospace assembly zones, followed by a formal technical internship report.',
+    'stack.epflTitle': 'Core EPFL Tools',
+    'stack.epflNote': 'Tools I actually use in courses, labs, and graded projects.',
+    'stack.aiTitle': 'AI-Assisted Development & Prototyping',
+    'stack.aiNote': 'I work a lot with AI agents and LLMs (including local models on Apple Silicon) to build functional personal tools — like ATHLETIC.OS, macOS utilities, and calculation scripts — in Python, JavaScript, and Swift. I am not a full-time software developer; I use AI as a force multiplier to design, iterate, and test ideas quickly while keeping engineering checks manual.',
+    'stack.aiTag1': 'AI Coding Agents',
+    'stack.aiTag2': 'Rapid Prototyping',
+    'stack.seaTitle': 'Maritime & Seamanship',
+    'stack.seaNote': 'Practical boat-handling and maintenance built over 15 years on the water.',
+    'stack.license': 'French Coastal License',
+    'stack.sails': 'Sail Trim & Repair',
+    'stack.rigging': 'Splicing & Rigging',
+    'stack.weather': 'Marine Weather',
+    'stack.langTitle': 'Languages',
+    'stack.fr': 'French (Native)',
+    'stack.en': 'English (Fluent)',
 
-    'stack.cad': 'CAD & MECHANICAL DESIGN',
-    'stack.code': 'COMPUTATION & CODE',
-    'stack.docs': 'DOCUMENTATION & WORKFLOW',
-    'stack.maritime': 'MARITIME & SEAMANSHIP',
-    'stack.license': 'French Coastal Boating License',
-    'stack.sails': 'Sail Trim & Maintenance',
-    'stack.rigging': 'Rigging & Splicing',
-    'stack.weather': 'Marine Meteorology',
-    'stack.languages': 'LANGUAGES',
-    'stack.fr': 'French — Native',
-    'stack.en': 'English — Fluent (Academic)',
+    'water.title': 'Sailing & Endurance',
+    'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
+    'water.sailMeta': 'CN Sainte-Maxime · 15 years',
+    'water.sailTitle': 'Competitive Sailing & Wingfoil',
+    'water.sailText': 'I grew up racing out of Sainte-Maxime — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at Engadinwing Silvaplana). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
+    'water.endMeta': 'Lausanne · Cannes',
+    'water.endTitle': 'Endurance Training',
+    'water.endText': 'Started running seriously in late 2025, finished the 20 km de Lausanne and the <strong>Lausanne Marathon in 3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <strong>Cannes L-Distance Triathlon</strong> in April 2027.',
 
-    'perf.title': 'Beyond Engineering',
-    'perf.desc': 'Engineering intuition forged on the water and tested through long-distance endurance.',
-    'perf.sailingTitle': 'Competitive Sailing & Wingfoil',
-    'perf.sailingText': '15 years of competitive sailing (Club Nautique de Sainte-Maxime) across Optimist and <strong>Nacra 15</strong> (French Youth & World Championships), plus an entire school year spent living and studying at sea aboard a family sailboat. Today, advanced <strong>wingfoil freestyle</strong> (backflips, backloops) provides direct, tactile feedback on foil lift, pitch stability, and ventilation on the water.',
-    'perf.enduranceTitle': 'Endurance Sports',
-    'perf.enduranceText': '<strong>Lausanne Marathon</strong> finisher in <strong>3h53</strong> (23rd in age category, Oct 2026) and 20 km de Lausanne finisher. Currently executing a structured 7-session/week training block toward the <strong>Cannes L-Distance Triathlon</strong> (April 2027), backed by custom biometric tracking via ATHLETIC.OS.',
-
-    'contact.title': 'Get in touch',
-    'contact.sub': 'Open to discussions around competitive naval architecture, hydrofoil R&D, fluid dynamics, and engineering internships.',
-    'contact.copy': 'COPY'
+    'contact.title': 'Contact',
+    'contact.text': 'Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.',
+    'contact.copy': 'Copy'
   },
 
   fr: {
     'nav.projects': 'Projets',
     'nav.background': 'Parcours',
-    'nav.performance': 'Performance',
+    'nav.water': 'Voile & Sport',
     'nav.contact': 'Contact',
 
-    'hero.eyebrow': 'GÉNIE MÉCANIQUE EPFL · LAUSANNE, CH',
-    'hero.subtitle': 'Étudiant en Génie Mécanique à l’EPFL — Dynamique des fluides, Conception structurelle & Hydrofoils.',
-    'hero.intro': 'Étudiant en 2e année de Bachelor en Génie Mécanique à l’EPFL, alliant modélisation analytique rigoureuse, conception mécanique CAO et 15 ans de voile de compétition.',
-    'hero.ctaProjects': 'Voir les Projets',
+    'hero.kicker': 'Lausanne, Suisse · Bachelor Génie Mécanique (2e année)',
+    'hero.lead': 'Étudiant en génie mécanique à l’EPFL, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
+    'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de 15 ans de régate et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
+    'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
-    'hero.schematicSub': 'Déplacez le curseur sur le profil pour inspecter l’incidence (AoA)',
+    'hero.captionMain': 'Engadinwing · Lac de Silvaplana',
+    'hero.captionSub': 'Wingfoil freestyle — le ressenti sur l’eau avant la CFD',
 
-    'telemetry.gpaLabel': 'PROPÉDEUTIQUE EPFL',
-    'telemetry.sailingLabel': 'VOILE DE COMPÉTITION',
-    'telemetry.sailingVal': '15 ANS · NACRA 15 / WING',
-    'telemetry.exchangeLabel': 'ÉCHANGE PRÉVU',
-    'telemetry.focusLabel': 'OBJECTIF CARRIÈRE',
+    'facts.gpaLabel': 'Propédeutique EPFL',
+    'facts.exchangeLabel': 'Échange prévu',
+    'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
+    'facts.waterLabel': 'Sur l’eau',
+    'facts.waterVal': '15 ans de voile · Nacra 15 & Wingfoil',
 
-    'projects.title': 'Projets d’Ingénierie',
-    'projects.desc': 'Sélection de projets académiques et personnels en CAO mécanique, calcul numérique, systèmes énergétiques et télémétrie sportive. Cliquez sur une carte pour ouvrir le dossier technique.',
-    'projects.openDossier': 'Ouvrir le dossier',
-    'projects.openTemplate': 'Voir le périmètre',
+    'projects.title': 'Projets sélectionnés',
+    'projects.intro': 'Projets académiques à l’EPFL et réalisations personnelles. Cliquez sur une carte pour voir les détails et visuels.',
+    'projects.readMore': 'Détails →',
 
-    'p1.title': 'Véhicule propulsé par ressort spiral',
-    'p1.summary': 'Conception et modélisation 3D complète sous CATIA V5 d’un véhicule autonome à énergie élastique. Optimisation de la masse, du rendement de transmission par roue libre et des compromis cinématiques.',
+    'p1.title': 'Véhicule à ressort spiral',
+    'p1.desc': 'Conception et assemblage 3D complet sous CATIA V5 dans un projet de construction mécanique en équipe de 4 : un véhicule de 4,7 kg propulsé uniquement par un ressort spiral (~22 km/h théorique), avec roulements standard et roue libre.',
 
     'p2.title': 'OCR & Solveur Binairo automatisé',
-    'p2.summary': 'Pipeline logiciel complet reliant segmentation d’image sous LabVIEW, moteur OCR en C par convolution 2D sur bitmaps 32×32, et solveur récursif MATLAB avec export PDF vectoriel.',
+    'p2.desc': 'Projet de programmation en équipe de 4 : LabVIEW découpe la grille en cases binaires, un exécutable C reconnaît les chiffres par convolution 2D (32×32), et MATLAB résout la grille puis exporte un PDF propre.',
 
-    'p3.title': 'Dessalement renouvelable & Géopolitique de l’eau',
-    'p3.summary': 'Étude systémique sur le dessalement membranaire SWRO couplé au solaire PV, le stockage hybride et la résilience géopolitique au Moyen-Orient, livrée avec rapport LaTeX et infographie.',
+    'p3.title': 'Dessalement solaire & Géopolitique de l’eau',
+    'p3.desc': 'Étude interdisciplinaire sur la transition du dessalement au Moyen-Orient vers l’osmose inverse alimentée par solaire PV (SWRO), comparant coût énergétique, gestion des saumures et résilience régionale.',
 
-    'p4.title': 'ATHLETIC.OS — Hub de Télémétrie Endurance',
-    'p4.summary': 'Application web/mobile PWA au design carbone synchronisant biométrie Garmin (VFC, sommeil, laps natation .FIT, traces GPS) avec un moteur d’adaptation automatique pour le triathlon.',
+    'p4.meta': 'Perso · Développé avec l’IA',
+    'p4.title': 'ATHLETIC.OS — Suivi Triathlon',
+    'p4.desc': 'Application web/mobile personnelle développée en grande partie avec des agents IA pour synchroniser mes données Garmin (VFC, sommeil, laps natation .FIT, traces GPS) et adapter ma prépa Triathlon L de Cannes autour des examens EPFL.',
+    'p4.aiTag': 'Assisté par IA',
 
-    'p5.title': 'Profil d’Hydrofoil & Analyse Fluide',
-    'p5.summary': 'Emplacement dédié aux prochaines simulations numériques MATLAB (méthode des panneaux, polaires portance/traînée et marges de cavitation) sur des profils de wingfoil et hydrofoils de course.',
+    'bg.title': 'Parcours & Outils',
+    'bg.intro': 'Où j’en suis dans mes études, ce que je pratique concrètement, et une séparation claire entre mes cours EPFL et ce que je développe avec l’IA.',
+    'bg.eduHead': 'Formation',
+    'bg.expHead': 'Expériences',
+    'bg.toolsHead': 'Outils & Méthode de travail',
 
-    'background.title': 'Formation & Compétences Techniques',
-    'background.eduHeading': 'PARCOURS ACADÉMIQUE',
-    'background.expHeading': 'EXPÉRIENCES DE TERRAIN',
-    'background.stackHeading': 'STACK TECHNIQUE',
+    'edu.epflRole': 'Bachelor en Génie Mécanique (actuellement en BA3)',
+    'edu.epflText': 'Année propédeutique validée à <strong>5,10 / 6,00</strong> (Analyse I : 5,5, Électricité : 5,75, Mécanique : 5,25, Construction mécanique I : 5,25). Les cours actuels de BA3 portent sur la thermodynamique, la mécanique des structures, l’électromagnétisme, les matériaux et la programmation. La mécanique des fluides arrive ensuite.',
+    'edu.exchange': 'Échange de 3e année prévu à Polytechnique Montréal (2027–2028).',
+    'edu.bacRole': 'Baccalauréat Général, Mention Très Bien',
+    'edu.bacText': 'Spécialités Mathématiques, Physique-Chimie et option Maths Expertes. Obtenu à 16 ans après deux sauts de classe.',
 
-    'edu.epflDegree': 'Bachelor en Génie Mécanique (Section GM)',
-    'edu.epflDetail': 'Année propédeutique validée avec <strong class="mono accent">5,10 / 6,00</strong> (Analyse I : 5,5, Électricité : 5,75, Mécanique : 5,25, Construction mécanique I : 5,25). Actuellement en BA3 : Thermodynamique & Énergétique, Mécanique des structures, Électromagnétisme, Matériaux, Programmation pour ingénieurs.',
-    'edu.exchange': '→ Échange 3e année prévu : Polytechnique Montréal (2027–2028)',
-    'edu.bacDegree': 'Baccalauréat Général — Mention Très Bien',
-    'edu.bacDetail': 'Spécialités Mathématiques, Physique-Chimie et option Maths Expertes. Obtenu à 16 ans après deux sauts de classe.',
+    'exp.cnsmDate': 'Juil–Août 2024',
+    'exp.cnsmRole': 'Aide-Moniteur de Voile',
+    'exp.cnsmText': 'Appui à l’encadrement des stages d’été, préparation de la flotte, sécurité sur l’eau et accompagnement des jeunes.',
+    'exp.thalesDate': 'Oct 2021',
+    'exp.thalesRole': 'Stagiaire d’observation',
+    'exp.thalesText': 'Semaine d’observation dans les centres de contrôle, salles blanches et zones d’assemblage, suivie d’un rapport.',
 
-    'exp.cnsmTitle': 'Club Nautique de Sainte-Maxime — Aide-Moniteur de Voile',
-    'exp.cnsmDetail': 'Encadrement de stages estivaux, sécurité sur l’eau, gréement de flotte et accompagnement de jeunes régatiers en Méditerranée.',
-    'exp.thalesTitle': 'Thales Alenia Space (Cannes) — Stagiaire d’observation',
-    'exp.thalesDetail': 'Immersion au centre de contrôle, en salles blanches et zones de production spatiale, sanctionnée par la rédaction d’un rapport technique.',
+    'stack.epflTitle': 'Outils cœur EPFL',
+    'stack.epflNote': 'Ce que j’utilise réellement en cours, en TP et en projets notés.',
+    'stack.aiTitle': 'Développement & Prototypage assistés par IA',
+    'stack.aiNote': 'Je travaille énormément avec des agents IA et des LLM (y compris en local sur Mac) pour créer des outils personnels fonctionnels — comme ATHLETIC.OS, des utilitaires macOS ou des scripts de calcul — en Python, JavaScript et Swift. Je ne suis pas développeur logiciel de métier : l’IA me sert de levier pour concevoir, itérer et tester vite, tout en gardant la vérification physique et technique à la main.',
+    'stack.aiTag1': 'Agents de code IA',
+    'stack.aiTag2': 'Prototypage rapide',
+    'stack.seaTitle': 'Milieu marin & Matelotage',
+    'stack.seaNote': 'Pratique concrète du bateau et de son entretien accumulée sur 15 ans de navigation.',
+    'stack.license': 'Permis mer côtier',
+    'stack.sails': 'Réglage & entretien voiles',
+    'stack.rigging': 'Épissures & matelotage',
+    'stack.weather': 'Météo marine',
+    'stack.langTitle': 'Langues',
+    'stack.fr': 'Français (Langue maternelle)',
+    'stack.en': 'Anglais (Courant)',
 
-    'stack.cad': 'CAO & CONCEPTION MÉCANIQUE',
-    'stack.code': 'CALCUL & PROGRAMMATION',
-    'stack.docs': 'DOCUMENTATION & MÉTHODOLOGIE',
-    'stack.maritime': 'MILIEU MARIN & MATELOTAGE',
-    'stack.license': 'Permis mer côtier français',
-    'stack.sails': 'Réglage & entretien de voiles',
-    'stack.rigging': 'Matelotage & épissures',
-    'stack.weather': 'Météorologie marine',
-    'stack.languages': 'LANGUES',
-    'stack.fr': 'Français — Langue maternelle',
-    'stack.en': 'Anglais — Courant (Académique)',
+    'water.title': 'Voile & Endurance',
+    'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
+    'water.sailMeta': 'CN Sainte-Maxime · 15 ans',
+    'water.sailTitle': 'Voile de compétition & Wingfoil',
+    'water.sailText': 'J’ai grandi en régate à Sainte-Maxime — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’Engadinwing de Silvaplana). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
+    'water.endMeta': 'Lausanne · Cannes',
+    'water.endTitle': 'Sports d’endurance',
+    'water.endText': 'Mis à la course à pied fin 2025, finisher des 20 km de Lausanne puis du <strong>Marathon de Lausanne en 3h53</strong> (oct. 2026). Je m’entraîne aujourd’hui autour de 7 séances par semaine — natation, vélo au bord du Léman et course à pied — pour le <strong>Triathlon L de Cannes</strong> en avril 2027.',
 
-    'perf.title': 'Au-delà de l’Ingénierie',
-    'perf.desc': 'Une intuition physique forgée sur l’eau et éprouvée par les sports d’endurance.',
-    'perf.sailingTitle': 'Voile de compétition & Wingfoil',
-    'perf.sailingText': '15 ans de voile de compétition (Club Nautique de Sainte-Maxime) en Optimist et <strong>Nacra 15</strong> (Championnats de France et du Monde), complétés par une année scolaire complète vécue en mer sur le voilier familial. Aujourd’hui, le <strong>wingfoil freestyle</strong> (backflips, backloops) offre un ressenti direct de la portance, de la stabilité longitudinale et de la ventilation des foils.',
-    'perf.enduranceTitle': 'Sports d’Endurance',
-    'perf.enduranceText': 'Finisher du <strong>Marathon de Lausanne</strong> en <strong>3h53</strong> (23e de catégorie, oct. 2026) et des 20 km de Lausanne. Actuellement en préparation structurée (~7 séances/semaine) pour le <strong>Triathlon L de Cannes</strong> (avril 2027), pilotée via ATHLETIC.OS.',
-
-    'contact.title': 'Me contacter',
-    'contact.sub': 'Disponible pour échanger autour de l’architecture navale de compétition, la R&D hydrofoils, la dynamique des fluides et les stages d’ingénierie.',
-    'contact.copy': 'COPIER'
+    'contact.title': 'Contact',
+    'contact.text': 'Toujours partant pour échanger autour de l’architecture navale, de projets mécaniques, de voile ou d’un futur stage.',
+    'contact.copy': 'Copier'
   }
 };
 
 /* =========================================================
-   PROJECT DOSSIERS (MODAL DATA)
+   PROJECT DOSSIERS
    ========================================================= */
 const PROJECT_DOSSIERS = {
   'spring-vehicle': {
-    code: 'ME-102 // EPFL CAD PROJECT',
+    kicker: 'EPFL ME-102 · Mechanical Construction II',
     en: {
       title: 'Spiral-Spring Powered Vehicle',
-      lead: 'Complete 3D mechanical design and kinematics modeling of an autonomous vehicle powered exclusively by a spiral torsion spring (Team of 4: V. Bausset, M. Kons, N. Javet, P. Simon).',
+      lead: 'Second-semester mechanical design project built in a team of four (V. Bausset, M. Kons, N. Javet, P. Simon): designing a complete autonomous vehicle powered solely by a spiral torsion spring.',
       specs: [
-        { label: 'TOTAL MASS', value: '4.7 kg' },
-        { label: 'THEORETICAL V_MAX', value: '22 km/h' },
-        { label: 'CAD SUITE', value: 'CATIA V5' }
+        { label: 'Total mass', value: '4.7 kg' },
+        { label: 'Theoretical v_max', value: '~22 km/h' },
+        { label: 'CAD software', value: 'CATIA V5' }
       ],
       bullets: [
-        'Full 3D assembly in CATIA V5 including chassis, spiral-spring energy storage housing, transmission shaft, and standard machine elements (6000-series bearings, CSK 15 PP freewheel clutch).',
-        'Analytical modeling of stored elastic energy, spring unwinding angle vs. distance, and rolling/aerodynamic resistance trade-offs.',
-        'Delivered with complete engineering drawings, technical dossier, and a 20-minute engineering review presentation.'
+        'Full 3D assembly modeled in CATIA V5: frame, spiral-spring housing, transmission shaft, standard 6000-series bearings, and a CSK 15 PP freewheel clutch so the vehicle coasts after the spring unwinds.',
+        'Analytical estimation of stored elastic energy, spring unwinding revolutions, and vehicle speed profile over time.',
+        'Delivered with technical drawings, written dossier, and a 20-minute presentation.'
       ],
-      figure: 'assets/catia-spring-exploded.jpg',
-      figureChart: false,
-      caption: 'FIG. 01 — CATIA V5 exploded view showing full mechanical assembly, spiral spring housing, shafts, bearings, and transmission gears.'
+      gallery: [
+        { src: 'assets/catia-spring-vehicle.jpg', caption: 'CATIA V5 isometric assembly (translucent housing showing spiral spring and drivetrain)' },
+        { src: 'assets/catia-spring-exploded.jpg', caption: 'CATIA V5 exploded view of all custom and standard parts' },
+        { src: 'assets/spring-vehicle-velocity.png', caption: 'Calculated vehicle velocity curve during spring release and freewheel phase', chart: true }
+      ]
     },
     fr: {
-      title: 'Véhicule propulsé par ressort spiral',
-      lead: 'Conception mécanique 3D complète et modélisation cinématique d’un véhicule autonome propulsé uniquement par un ressort spiral (équipe de 4 : V. Bausset, M. Kons, N. Javet, P. Simon).',
+      title: 'Véhicule à ressort spiral',
+      lead: 'Projet de Construction Mécanique II (BA2) réalisé en équipe de 4 (V. Bausset, M. Kons, N. Javet, P. Simon) : conception complète d’un véhicule autonome propulsé uniquement par un ressort spiral.',
       specs: [
-        { label: 'MASSE TOTALE', value: '4,7 kg' },
-        { label: 'VITESSE THÉORIQUE', value: '22 km/h' },
-        { label: 'LOGICIEL CAO', value: 'CATIA V5' }
+        { label: 'Masse totale', value: '4,7 kg' },
+        { label: 'Vitesse théorique', value: '~22 km/h' },
+        { label: 'CAO', value: 'CATIA V5' }
       ],
       bullets: [
-        'Assemblage 3D complet sous CATIA V5 : châssis, logement du ressort spiral, chaîne de transmission et composants normalisés (roulements série 6000, roue libre CSK 15 PP).',
-        'Modélisation analytique de l’énergie élastique stockée, de l’angle de déroulement du ressort et des pertes par frottement.',
-        'Livré avec plans techniques complets, dossier d’ingénierie et soutenance vidéo de 20 minutes.'
+        'Assemblage 3D complet sous CATIA V5 : châssis, carter du ressort spiral, chaîne de transmission, roulements série 6000 et roue libre CSK 15 PP pour laisser le véhicule rouler en roue libre après détente.',
+        'Modélisation analytique de l’énergie élastique stockée, du nombre de tours du ressort et de l’évolution de la vitesse.',
+        'Rendu accompagné des plans techniques, du dossier d’ingénierie et d’une soutenance vidéo de 20 minutes.'
       ],
-      figure: 'assets/catia-spring-exploded.jpg',
-      figureChart: false,
-      caption: 'FIG. 01 — Vue éclatée CATIA V5 présentant l’ensemble des composants mécaniques, le carter du ressort spiral, les arbres et la transmission.'
+      gallery: [
+        { src: 'assets/catia-spring-vehicle.jpg', caption: 'Assemblage isométrique CATIA V5 (châssis transparent laissant voir le ressort spiral et la transmission)' },
+        { src: 'assets/catia-spring-exploded.jpg', caption: 'Vue éclatée CATIA V5 de l’ensemble des pièces' },
+        { src: 'assets/spring-vehicle-velocity.png', caption: 'Courbe de vitesse calculée pendant la détente du ressort puis la phase en roue libre', chart: true }
+      ]
     }
   },
 
   'binairo-ocr': {
-    code: 'ME-213 // ENGINEERING PROGRAMMING',
+    kicker: 'EPFL ME-213 · Engineering Programming',
     en: {
-      title: 'Automated Binairo OCR & Recursive Solver',
-      lead: 'Multi-language software architecture built for EPFL ME-213 (Team of 4) that ingests raw PNG puzzle grids, recognizes every cell via custom C 2D convolution, and solves & exports vector PDFs in MATLAB.',
+      title: 'Automated Binairo OCR & Solver',
+      lead: 'BA3 team programming project (V. Bausset, N. Javet, M. Kons, P. Simon) chaining three tools — LabVIEW, C, and MATLAB — to read a puzzle image, recognize digits without external libraries, solve it, and export a PDF.',
       specs: [
-        { label: 'ARCHITECTURE', value: 'LabVIEW → C → MATLAB' },
-        { label: 'OCR KERNEL', value: '32×32 2D Conv (C)' },
-        { label: 'PLATFORM', value: 'macOS ARM64' }
+        { label: 'Pipeline', value: 'LabVIEW → C → MATLAB' },
+        { label: 'OCR method', value: '32×32 2D Convolution' },
+        { label: 'Output', value: 'Vector PDF' }
       ],
       bullets: [
-        'LabVIEW front-end converts input PNGs to binary bitmaps, detects row/column counts via black-white transition counting, and extracts each cell bounding box to Cell.bin.',
-        'Custom C executable (OCR.c) dynamically allocates cell pixels, performs 2D convolution against 32×32 reference bitmaps for digits 0 and 1, and enforces strict POSIX exit codes & threshold margin arbitration.',
-        'MATLAB solver combines deterministic constraint propagation (DirectValues) with recursive backtracking and vectorized uniqueness checks, exporting clean solved vector PDFs.'
+        'LabVIEW binarizes the input PNG, counts grid transitions to infer rows and columns, and dumps each cropped cell to a binary file (Cell.bin).',
+        'A standalone C executable (OCR.c) dynamically allocates pixel buffers, runs 2D convolution against 32×32 reference bitmaps for 0 and 1, and handles error codes cleanly.',
+        'MATLAB applies deterministic Binairo rules first, then recursive backtracking with uniqueness checks, before exporting the solved grid.'
       ],
-      figure: null
+      gallery: [
+        { src: 'assets/binairo-preview.jpg', caption: 'Excerpt from OCR.c alongside an actual solved 8×8 grid exported by our MATLAB script' }
+      ]
     },
     fr: {
       title: 'OCR & Solveur Binairo automatisé',
-      lead: 'Architecture logicielle multi-langages réalisée pour le cours EPFL ME-213 (équipe de 4) : lecture d’images PNG, reconnaissance de caractères par convolution 2D en C, puis résolution et export PDF vectoriel sous MATLAB.',
+      lead: 'Projet de programmation BA3 en équipe de 4 (V. Bausset, N. Javet, M. Kons, P. Simon) reliant LabVIEW, C et MATLAB pour lire une image de grille, reconnaître les chiffres sans librairie externe, résoudre le puzzle et exporter un PDF.',
       specs: [
-        { label: 'PIPELINE', value: 'LabVIEW → C → MATLAB' },
-        { label: 'MOTEUR OCR', value: 'Conv. 2D 32×32 (C)' },
-        { label: 'PLATEFORME', value: 'macOS ARM64' }
+        { label: 'Pipeline', value: 'LabVIEW → C → MATLAB' },
+        { label: 'Méthode OCR', value: 'Convolution 2D 32×32' },
+        { label: 'Sortie', value: 'PDF vectoriel' }
       ],
       bullets: [
-        'LabVIEW binarise l’image PNG, détecte le nombre de lignes/colonnes par comptage de transitions noir/blanc, et découpe chaque case vers Cell.bin.',
-        'Programme C dédié (OCR.c) avec allocation dynamique, convolution 2D face aux bitmaps 32×32 des chiffres 0 et 1, arbitrage par marge de seuil et gestion rigoureuse des codes d’erreur.',
-        'Solveur MATLAB combinant déduction logique directe (DirectValues), backtracking récursif et vérification vectorisée d’unicité, avec rendu vectoriel PDF.'
+        'LabVIEW binarise l’image PNG, détecte le nombre de lignes et colonnes par transitions noir/blanc, et exporte chaque case dans Cell.bin.',
+        'Un programme C dédié (OCR.c) gère l’allocation dynamique, effectue une convolution 2D face aux bitmaps 32×32 des chiffres 0 et 1, et retourne des codes d’erreur explicites.',
+        'MATLAB applique d’abord les déductions directes puis un backtracking récursif avec vérification d’unicité, avant d’exporter la grille résolue.'
       ],
-      figure: null
+      gallery: [
+        { src: 'assets/binairo-preview.jpg', caption: 'Extrait d’OCR.c et grille 8×8 réellement résolue et exportée par notre script MATLAB' }
+      ]
     }
   },
 
   'desalination-shs': {
-    code: 'HUM-293 // EPFL GLOBAL ISSUES (SHS)',
+    kicker: 'EPFL HUM-293 · Global Issues (SHS)',
     en: {
-      title: 'Renewable Desalination & Water Geopolitics',
-      lead: 'Systems-level thermodynamic, economic, and geopolitical analysis of transitioning Middle Eastern desalination from fossil-fired thermal plants to decentralized solar-powered SWRO.',
+      title: 'Solar Desalination & Water Geopolitics',
+      lead: 'Group research project (5 students) analyzing the shift from fossil-fueled thermal desalination toward solar-powered reverse osmosis (PV-SWRO) across the Middle East.',
       specs: [
-        { label: 'ENERGY DROP', value: '10–15 → 2.8 kWh/m³' },
-        { label: 'UNIT COST', value: '0.45–0.60 $/m³' },
-        { label: 'CARBON IMPACT', value: '−90% CO₂' }
+        { label: 'Energy shift', value: '10–15 → ~3 kWh/m³' },
+        { label: 'Unit cost', value: '0.45–0.60 $/m³' },
+        { label: 'Deliverables', value: 'LaTeX Report & Poster' }
       ],
       bullets: [
-        'Compared legacy thermal MSF/MED cogeneration (10–15 kWh_eq/m³, 3–6 kg CO₂/m³) against modern PV-coupled SWRO with isobaric energy recovery devices (>95% hydraulic recovery).',
-        'Evaluated dynamic load-following (40–100% constant concentrate flow) paired with hybrid storage (BESS, coastal pumped-hydro, aquifer recharge) and Zero Liquid Discharge (ZLD) brine mining.',
-        'Analyzed strategic vulnerability of centralized coastal megaplants and proposed decentralized modular micro-plants as a hydro-diplomacy lever.'
+        'Compared legacy thermal MSF/MED cogeneration against modern membrane SWRO with energy recovery devices.',
+        'Reviewed hybrid storage options (batteries, pumped hydro, aquifer recharge) and Zero Liquid Discharge (ZLD) brine valorization.',
+        'Assessed the strategic vulnerability of centralized coastal megaplants versus modular decentralized installations.'
       ],
-      figure: 'assets/shs-desalination-infographic.jpg',
-      figureChart: false,
-      caption: 'FIG. 02 — Final project infographic delivered alongside the LaTeX IEEE technical report.'
+      gallery: [
+        { src: 'assets/shs-desalination-infographic.jpg', caption: 'Final infographic submitted alongside the full LaTeX / IEEE bibliography report' }
+      ]
     },
     fr: {
-      title: 'Dessalement renouvelable & Géopolitique de l’eau',
-      lead: 'Analyse thermodynamique, économique et géostratégique de la transition du dessalement au Moyen-Orient : passage des centrales thermiques fossiles vers l’osmose inverse solaire décentralisée (PV-SWRO).',
+      title: 'Dessalement solaire & Géopolitique de l’eau',
+      lead: 'Projet de recherche en groupe (5 étudiants) sur la transition des centrales thermiques fossiles vers l’osmose inverse alimentée au solaire PV (PV-SWRO) au Moyen-Orient.',
       specs: [
-        { label: 'GAIN ÉNERGÉTIQUE', value: '10–15 → 2,8 kWh/m³' },
-        { label: 'COÛT UNITAIRE', value: '0,45–0,60 $/m³' },
-        { label: 'BILAN CARBONE', value: '−90 % CO₂' }
+        { label: 'Consommation', value: '10–15 → ~3 kWh/m³' },
+        { label: 'Coût unitaire', value: '0,45–0,60 $/m³' },
+        { label: 'Livrables', value: 'Rapport LaTeX & Poster' }
       ],
       bullets: [
-        'Comparaison quantitative entre la filière thermique MSF/MED (10–15 kWh_eq/m³, 3–6 kg CO₂/m³) et le PV-SWRO avec récupérateurs d’énergie isobares (>95 % de récupération hydraulique).',
-        'Étude du suivi de charge dynamique (40–100 %), du stockage hybride multi-temporel (BESS, STEP côtières, recharge d’aquifères) et de la valorisation minérale ZLD des saumures.',
-        'Analyse de la vulnérabilité tactique des mégasites côtiers et du potentiel géopolitique d’un maillage décentralisé modulaire.'
+        'Comparaison quantitative entre cogénération thermique (MSF/MED) et osmose inverse membranaire avec récupérateurs d’énergie.',
+        'Analyse du stockage hybride (batteries, STEP, recharge d’aquifères) et de la valorisation des saumures (ZLD).',
+        'Réflexion géopolitique sur la vulnérabilité des mégasites côtiers face à des installations modulaires décentralisées.'
       ],
-      figure: 'assets/shs-desalination-infographic.jpg',
-      figureChart: false,
-      caption: 'FIG. 02 — Infographie finale réalisée pour le projet SHS EPFL (accompagnée du rapport LaTeX).'
+      gallery: [
+        { src: 'assets/shs-desalination-infographic.jpg', caption: 'Infographie finale rendue avec le rapport LaTeX complet' }
+      ]
     }
   },
 
   'athletic-os': {
-    code: 'PERSONAL // TELEMETRY & DATA ENGINEERING',
+    kicker: 'Personal Project · Built with AI Assistance',
     en: {
-      title: 'ATHLETIC.OS — Triathlon Telemetry Hub',
-      lead: 'Personal full-carbon web & mobile PWA engineered to turn raw Garmin biometric and activity data into actionable daily training adaptation for the Cannes L-Distance Triathlon.',
+      title: 'ATHLETIC.OS — Triathlon Dashboard',
+      lead: 'A personal training cockpit I designed and built heavily with AI coding agents to turn my Garmin watch data into an adaptive plan for the Cannes L-Distance Triathlon.',
       specs: [
-        { label: 'DATA PIPELINE', value: 'Python + Garmin API' },
-        { label: 'PARSING', value: 'Binary .FIT Laps' },
-        { label: 'DEPLOYMENT', value: 'GitHub Actions + PWA' }
+        { label: 'Workflow', value: 'AI-Assisted Dev' },
+        { label: 'Data source', value: 'Garmin API & .FIT' },
+        { label: 'Format', value: 'Web & iPhone PWA' }
       ],
       bullets: [
-        'Automated synchronization of Garmin sleep, HRV, training readiness, heart-rate reserve (%HRR) zones, and GPS tracks.',
-        'Custom .FIT file parser isolating pool swim intervals from warm-up/cool-down sets for accurate pace telemetry.',
-        'Adaptive planning engine balancing high-volume triathlon preparation with EPFL exam and project schedules.'
+        'Transparent note: most of the Python, JavaScript, and CSS implementation was written iteratively with AI coding assistants; my role is defining the architecture, training rules, Garmin data metrics, and UI direction.',
+        'Automatically syncs daily sleep, HRV, training readiness, GPS tracks, and parses binary .FIT files to isolate 25 m pool swim intervals.',
+        'Adapts weekly volume automatically around EPFL exam and project periods, deployed via GitHub Actions.'
       ],
-      figure: null
+      gallery: [
+        { src: 'assets/athletic-os-preview.jpg', caption: 'Live screenshot of ATHLETIC.OS running with real Garmin biometrics and Lausanne GPS tracks' }
+      ]
     },
     fr: {
-      title: 'ATHLETIC.OS — Hub de Télémétrie Triathlon',
-      lead: 'Application web/mobile PWA au design carbone développée pour transformer les données biométriques Garmin en pilotage d’entraînement adaptatif vers le Triathlon L de Cannes.',
+      title: 'ATHLETIC.OS — Tableau de bord Triathlon',
+      lead: 'Un outil personnel conçu et développé en grande partie avec des agents de code IA pour transformer mes données Garmin en plan d’entraînement adaptatif vers le Triathlon L de Cannes.',
       specs: [
-        { label: 'PIPELINE DATA', value: 'Python + Garmin API' },
-        { label: 'ANALYSE', value: 'Laps binaires .FIT' },
-        { label: 'DÉPLOIEMENT', value: 'GitHub Actions + PWA' }
+        { label: 'Approche', value: 'Développement IA' },
+        { label: 'Données', value: 'API Garmin & .FIT' },
+        { label: 'Format', value: 'Web & PWA iPhone' }
       ],
       bullets: [
-        'Synchronisation automatique du sommeil, de la VFC, de la préparation à l’entraînement, des zones %FCR et des traces GPS.',
-        'Parseur dédié aux fichiers .FIT permettant d’isoler automatiquement les blocs de natation en piscine 25 m.',
-        'Moteur d’adaptation conciliant la charge triathlon avec les périodes de projets et d’examens à l’EPFL.'
+        'En toute transparence : l’essentiel du code Python, JavaScript et CSS a été écrit en itérant avec des agents IA ; mon rôle porte sur la conception, les règles d’entraînement, les métriques pertinentes et la direction visuelle.',
+        'Synchronise automatiquement sommeil, VFC, préparation à l’entraînement, traces GPS et parse les fichiers .FIT pour isoler les blocs de natation en piscine 25 m.',
+        'Adapte le volume hebdomadaire autour des périodes de partiels et projets EPFL, avec mise à jour automatique via GitHub Actions.'
       ],
-      figure: null
-    }
-  },
-
-  'hydrofoil-study': {
-    code: 'RESEARCH TEMPLATE // FLUID DYNAMICS',
-    en: {
-      title: 'Hydrofoil Profile & Fluid Analysis',
-      lead: 'Structured portfolio slot prepared for upcoming numerical aerodynamics/hydrodynamics studies bridging EPFL coursework with wingfoil and AC75 racing hydrofoil design.',
-      specs: [
-        { label: 'PLANNED TOOLS', value: 'MATLAB / XFOIL / CFD' },
-        { label: 'FOCUS', value: 'Lift/Drag & Cavitation' },
-        { label: 'STATUS', value: 'Template Ready' }
-      ],
-      bullets: [
-        'Parametric 2D hydrofoil section evaluation: pressure distribution (Cp), lift-to-drag polars, and stall/cavitation inception envelopes.',
-        '3D lifting-line and spanwise load distribution modeling for high-aspect-ratio wingfoil front wings.',
-        'Direct correlation between numerical predictions and on-water wingfoil ride feel.'
-      ],
-      figure: null
-    },
-    fr: {
-      title: 'Profil d’Hydrofoil & Analyse Fluide',
-      lead: 'Emplacement structuré prêt à accueillir les prochaines études numériques en mécanique des fluides, à l’interface entre le cursus EPFL, le wingfoil et les hydrofoils de course type AC75.',
-      specs: [
-        { label: 'OUTILS VISÉS', value: 'MATLAB / XFOIL / CFD' },
-        { label: 'AXES', value: 'Polaires & Cavitation' },
-        { label: 'STATUT', value: 'Modèle prêt' }
-      ],
-      bullets: [
-        'Analyse paramétrique de profils 2D : distribution de pression (Cp), polaires portance/traînée et marges d’apparition de la cavitation.',
-        'Modélisation 3D de la répartition de portance en envergure sur des ailes avant de wingfoil à fort allongement.',
-        'Corrélation directe entre simulations numériques et ressenti dynamique sur l’eau.'
-      ],
-      figure: null
+      gallery: [
+        { src: 'assets/athletic-os-preview.jpg', caption: 'Capture réelle d’ATHLETIC.OS avec données Garmin et tracés GPS autour de Lausanne' }
+      ]
     }
   }
 };
 
 /* =========================================================
-   STATE & INIT
+   I18N
    ========================================================= */
 let currentLang = localStorage.getItem('vb_lang') || 'en';
 
@@ -358,9 +352,7 @@ function applyLanguage(lang) {
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) {
-      el.innerHTML = dict[key];
-    }
+    if (dict[key]) el.innerHTML = dict[key];
   });
 
   document.querySelectorAll('.lang-opt').forEach((opt) => {
@@ -373,36 +365,12 @@ function toggleLanguage() {
 }
 
 /* =========================================================
-   INTERACTIVE HYDROFOIL TELEMETRY
-   ========================================================= */
-function initFoilInteraction() {
-  const viewport = document.getElementById('foilViewport');
-  const foilGroup = document.getElementById('foilGroup');
-  const readout = document.getElementById('foilReadout');
-  if (!viewport || !foilGroup || !readout) return;
-
-  viewport.addEventListener('mousemove', (e) => {
-    const rect = viewport.getBoundingClientRect();
-    const relY = (e.clientY - rect.top) / rect.height; // 0..1
-    const aoa = Math.max(-2, Math.min(12, (1 - relY) * 14 - 2));
-    const ld = Math.max(8, 30.5 - Math.pow(aoa - 4.5, 2) * 0.42);
-    foilGroup.setAttribute('transform', `rotate(${(-aoa).toFixed(1)} 210 120)`);
-    readout.textContent = `α = ${aoa.toFixed(1)}° · L/D ${ld.toFixed(1)}`;
-  });
-
-  viewport.addEventListener('mouseleave', () => {
-    foilGroup.setAttribute('transform', 'rotate(-4 210 120)');
-    readout.textContent = 'α = 4.0° · L/D 28.4';
-  });
-}
-
-/* =========================================================
-   PROJECT CASE-STUDY MODAL
+   PROJECT MODAL
    ========================================================= */
 function initModal() {
   const modal = document.getElementById('projectModal');
-  const modalCode = document.getElementById('modalCode');
-  const modalContent = document.getElementById('modalContent');
+  const modalKicker = document.getElementById('modalKicker');
+  const modalBody = document.getElementById('modalBody');
   const closeBtn = document.getElementById('modalCloseBtn');
 
   function openModal(projectId) {
@@ -410,17 +378,17 @@ function initModal() {
     if (!dossier) return;
     const data = dossier[currentLang] || dossier.en;
 
-    modalCode.textContent = dossier.code;
-    modalContent.innerHTML = `
+    modalKicker.textContent = dossier.kicker;
+    modalBody.innerHTML = `
       <h3 class="modal-title" id="modalTitle">${data.title}</h3>
       <p class="modal-lead">${data.lead}</p>
       <div class="modal-specs">
         ${data.specs
           .map(
             (s) => `
-          <div class="spec-box">
+          <div class="spec-cell">
             <div class="spec-label">${s.label}</div>
-            <div class="spec-val">${s.value}</div>
+            <div class="spec-value">${s.value}</div>
           </div>`
           )
           .join('')}
@@ -428,14 +396,17 @@ function initModal() {
       <ul class="modal-list">
         ${data.bullets.map((b) => `<li>${b}</li>`).join('')}
       </ul>
-      ${
-        data.figure
-          ? `<figure class="modal-figure ${data.figureChart ? 'modal-figure-chart' : ''}">
-              <img src="${data.figure}" alt="${data.title}" />
-              <figcaption class="modal-caption">${data.caption}</figcaption>
-            </figure>`
-          : ''
-      }
+      <div class="modal-gallery">
+        ${(data.gallery || [])
+          .map(
+            (g) => `
+          <figure class="modal-fig ${g.chart ? 'modal-fig-chart' : ''}">
+            <img src="${g.src}" alt="${g.caption}" />
+            <figcaption>${g.caption}</figcaption>
+          </figure>`
+          )
+          .join('')}
+      </div>
     `;
 
     modal.hidden = false;
@@ -470,8 +441,68 @@ function initModal() {
 }
 
 /* =========================================================
-   MOBILE MENU & COPY EMAIL
+   PHOTO LIGHTBOX
    ========================================================= */
+function initLightbox() {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbClose = document.getElementById('lightboxClose');
+  if (!lb || !lbImg) return;
+
+  function openLightbox(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption || '';
+    lbCap.textContent = caption || '';
+    lb.hidden = false;
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.lightbox-trigger').forEach((el) => {
+    el.addEventListener('click', () => {
+      openLightbox(el.dataset.src, el.dataset.caption);
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+  });
+}
+
+/* =========================================================
+   REVEAL & UTILITIES
+   ========================================================= */
+function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  items.forEach((el) => io.observe(el));
+}
+
 function initUtilities() {
   const menuBtn = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
@@ -495,10 +526,10 @@ function initUtilities() {
       const email = copyBtn.getAttribute('data-email');
       try {
         await navigator.clipboard.writeText(email);
-        copyBtn.textContent = currentLang === 'fr' ? 'COPIÉ ✓' : 'COPIED ✓';
+        copyBtn.textContent = currentLang === 'fr' ? 'Copié' : 'Copied';
         setTimeout(() => {
           copyBtn.textContent = TRANSLATIONS[currentLang]['contact.copy'];
-        }, 1800);
+        }, 1600);
       } catch {
         window.location.href = `mailto:${email}`;
       }
@@ -509,12 +540,10 @@ function initUtilities() {
   document.getElementById('langToggleMobile')?.addEventListener('click', toggleLanguage);
 }
 
-/* =========================================================
-   BOOT
-   ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
-  initFoilInteraction();
   initModal();
+  initLightbox();
+  initReveal();
   initUtilities();
 });
