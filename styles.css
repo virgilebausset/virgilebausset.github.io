@@ -583,8 +583,9 @@ img {
   font-weight: 500;
 }
 
-.caption-sub {
-  font-size: 0.74rem;
+.caption-sub,
+.caption-credit {
+  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
@@ -1211,10 +1212,24 @@ img {
 }
 
 .story-media {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   cursor: zoom-in;
+}
+
+.photo-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 0.68rem;
+  color: rgba(241, 245, 249, 0.85);
+  background: rgba(10, 14, 20, 0.62);
+  padding: 2px 7px;
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 
 .story-media img {
