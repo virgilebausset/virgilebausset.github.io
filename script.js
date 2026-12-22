@@ -744,6 +744,7 @@ const JOURNEY_STEPS = [
     shortYear: '2022–25',
     coords: '43°25′N · 6°46′E',
     photo: 'assets/nacra15-worlds-barcelona.jpg',
+    credit: '© TORVEO',
     en: {
       place: 'Saint-Raphaël',
       title: 'High School (Stanislas) & Nacra 15 Worlds',
@@ -816,10 +817,12 @@ function renderJourney() {
     pin.classList.toggle('is-active', pinStep === step.pinStep);
   });
 
+  const captionCredit = step.credit ? ` · ${step.credit}` : '';
   const mediaHtml = step.photo
-    ? `<div class="journey-photo-wrap" data-src="${step.photo}" data-caption="${data.title} (${step.year})">
+    ? `<div class="journey-photo-wrap" data-src="${step.photo}" data-caption="${data.title} (${step.year})${captionCredit}">
          <img src="${step.photo}" alt="${data.title}" />
-       </div>`
+       </div>
+       ${step.credit ? `<div class="journey-photo-credit">${step.credit}</div>` : ''}`
     : `<div class="journey-future-plate">
          <span class="future-badge mono">${currentLang === 'fr' ? 'PROCHAINE ÉTAPE' : 'UPCOMING EXCHANGE'}</span>
          <div class="future-city"><a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link-title">Polytechnique Montréal <span class="ext-arrow mono">↗</span></a></div>

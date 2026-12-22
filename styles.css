@@ -967,6 +967,13 @@ footer {
   object-fit: cover;
 }
 
+.journey-photo-credit {
+  padding: 5px 22px 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
 .journey-future-plate {
   aspect-ratio: 16 / 10;
   background: var(--map-ocean);
