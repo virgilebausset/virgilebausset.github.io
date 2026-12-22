@@ -876,6 +876,41 @@ img {
   color: var(--text-dim);
 }
 
+/* Subtle 3-photo Field Archive Strip */
+.gallery-strip {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.gallery-item:hover {
+  border-color: var(--border-strong);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item figcaption {
+  padding: 10px 14px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--border);
+}
+
 /* =========================================================
    FOOTER / CONTACT
    ========================================================= */
@@ -1179,6 +1214,7 @@ img {
 
   .projects-grid,
   .bento-grid,
+  .gallery-strip,
   .modal-specs {
     grid-template-columns: 1fr;
   }

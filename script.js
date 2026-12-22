@@ -181,9 +181,9 @@ const PROJECT_DOSSIERS = {
         'Analytical modeling of stored elastic energy, spring unwinding angle vs. distance, and rolling/aerodynamic resistance trade-offs.',
         'Delivered with complete engineering drawings, technical dossier, and a 20-minute engineering review presentation.'
       ],
-      figure: 'assets/spring-vehicle-velocity.png',
-      figureChart: true,
-      caption: 'FIG. 01 — Simulated vehicle velocity profile during spring unwinding and freewheel coasting phase. (Replace with CATIA V5 render in assets/)'
+      figure: 'assets/catia-spring-exploded.jpg',
+      figureChart: false,
+      caption: 'FIG. 01 — CATIA V5 exploded view showing full mechanical assembly, spiral spring housing, shafts, bearings, and transmission gears.'
     },
     fr: {
       title: 'Véhicule propulsé par ressort spiral',
@@ -198,9 +198,9 @@ const PROJECT_DOSSIERS = {
         'Modélisation analytique de l’énergie élastique stockée, de l’angle de déroulement du ressort et des pertes par frottement.',
         'Livré avec plans techniques complets, dossier d’ingénierie et soutenance vidéo de 20 minutes.'
       ],
-      figure: 'assets/spring-vehicle-velocity.png',
-      figureChart: true,
-      caption: 'FIG. 01 — Courbe de vitesse simulée du véhicule durant la détente du ressort et la phase en roue libre. (Remplaçable par un rendu CATIA V5)'
+      figure: 'assets/catia-spring-exploded.jpg',
+      figureChart: false,
+      caption: 'FIG. 01 — Vue éclatée CATIA V5 présentant l’ensemble des composants mécaniques, le carter du ressort spiral, les arbres et la transmission.'
     }
   },
 
