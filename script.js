@@ -6,6 +6,7 @@ const TRANSLATIONS = {
   en: {
     'nav.projects': 'Projects',
     'nav.background': 'Background',
+    'nav.journey': 'Journey',
     'nav.water': 'Sailing & Sport',
     'nav.contact': 'Contact',
 
@@ -75,6 +76,9 @@ const TRANSLATIONS = {
     'stack.fr': 'French (Native)',
     'stack.en': 'English (Working / B2)',
 
+    'journey.title': 'Journey & Route',
+    'journey.intro': 'From growing up in Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne — and soon Montréal.',
+
     'water.title': 'Sailing & Endurance',
     'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
     'water.sailMeta': 'CN Sainte-Maxime · 10+ years racing',
@@ -92,6 +96,7 @@ const TRANSLATIONS = {
   fr: {
     'nav.projects': 'Projets',
     'nav.background': 'Parcours',
+    'nav.journey': 'Itinéraire',
     'nav.water': 'Voile & Sport',
     'nav.contact': 'Contact',
 
@@ -160,6 +165,9 @@ const TRANSLATIONS = {
     'stack.langTitle': 'Langues',
     'stack.fr': 'Français (Langue maternelle)',
     'stack.en': 'Anglais (Opérationnel / B2)',
+
+    'journey.title': 'Parcours & Itinéraire',
+    'journey.intro': 'De l’enfance à Sainte-Maxime et une année en bateau aux Caraïbes jusqu’à l’EPFL à Lausanne — et bientôt Montréal.',
 
     'water.title': 'Voile & Endurance',
     'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
@@ -546,6 +554,238 @@ function initScrollFBD() {
 }
 
 /* =========================================================
+   INTERACTIVE NORTH ATLANTIC JOURNEY TIMELINE
+   ========================================================= */
+const JOURNEY_STEPS = [
+  {
+    id: 0,
+    pinStep: 0,
+    year: '2009 — 2017',
+    shortYear: '2009',
+    coords: '43°18′N · 6°38′E',
+    photo: 'assets/journey-optimist.jpg',
+    en: {
+      place: 'Sainte-Maxime',
+      title: 'Childhood & First Races — Sainte-Maxime',
+      desc: 'Born in 2009 and raised in Sainte-Maxime on the Mediterranean coast. Started sailing at age 5 and entered my first Optimist regattas at 8 with Club Nautique de Sainte-Maxime.'
+    },
+    fr: {
+      place: 'Sainte-Maxime',
+      title: 'Enfance & Débuts en voile — Sainte-Maxime',
+      desc: 'Né en 2009 et grandi à Sainte-Maxime dans le Var. Premiers bords en voile dès 5 ans, puis début de la compétition en Optimist à 8 ans au Club Nautique de Sainte-Maxime.'
+    }
+  },
+  {
+    id: 1,
+    pinStep: 1,
+    year: '2017 — 2018',
+    shortYear: '2017–18',
+    coords: '16°15′N · 61°33′W',
+    photo: 'assets/journey-caribbean.jpg',
+    en: {
+      place: 'Caribbean Sea',
+      title: 'One School Year at Sea — Caribbean',
+      desc: 'Spent an entire school year living and studying aboard our family sailboat across the Caribbean islands — offshore passages, trade winds, fishing, and learning self-reliance on the ocean.'
+    },
+    fr: {
+      place: 'Caraïbes',
+      title: 'Une année scolaire en mer — Caraïbes',
+      desc: 'Une année scolaire complète vécue et étudiée à bord du voilier familial aux Caraïbes : navigations hauturières, alizés, pêche au large et vie quotidienne sur l’eau.'
+    }
+  },
+  {
+    id: 2,
+    pinStep: 0,
+    year: '2018 — 2022',
+    shortYear: '2018–22',
+    coords: '43°18′N · 6°38′E',
+    photo: 'assets/journey-college.jpg',
+    en: {
+      place: 'Sainte-Maxime',
+      title: 'Middle School & Optimist Circuit',
+      desc: 'Back home in Sainte-Maxime for middle school. Two grade skips, regional and national Optimist regattas, and an aerospace observation internship at Thales Alenia Space in Cannes (2021).'
+    },
+    fr: {
+      place: 'Collège · Var',
+      title: 'Collège à Sainte-Maxime & Régates Optimist',
+      desc: 'Retour à Sainte-Maxime pour le collège. Deux sauts de classe, circuit Optimist (régates nationales et podiums), et stage d’observation chez Thales Alenia Space à Cannes (2021).'
+    }
+  },
+  {
+    id: 3,
+    pinStep: 3,
+    year: '2022 — 2025',
+    shortYear: '2022–25',
+    coords: '43°25′N · 6°46′E',
+    photo: 'assets/nacra15-race.jpg',
+    en: {
+      place: 'Saint-Raphaël',
+      title: 'High School (Stanislas) & Nacra 15 Worlds',
+      desc: 'Institut Stanislas in Saint-Raphaël — French Baccalauréat Mention Très Bien at age 16 (Maths, Physics-Chemistry, Expert Maths). Competed in Nacra 15 French & World Championships and started wingfoiling.'
+    },
+    fr: {
+      place: 'Saint-Raphaël',
+      title: 'Lycée Stanislas & Championnats Nacra 15',
+      desc: 'Lycée Institut Stanislas à Saint-Raphaël — Baccalauréat Mention Très Bien obtenu à 16 ans (Maths, Physique-Chimie, Maths Expertes). Championnats de France et du Monde Nacra 15, et débuts en wingfoil.'
+    }
+  },
+  {
+    id: 4,
+    pinStep: 4,
+    year: '2025 — 2027',
+    shortYear: '2025–27',
+    coords: '46°31′N · 6°34′E',
+    photo: 'assets/endurance-lausanne.jpg',
+    en: {
+      place: 'Lausanne · EPFL',
+      title: 'BSc Mechanical Engineering — EPFL',
+      desc: 'First two years of Mechanical Engineering in Lausanne (propaedeutic year 5.10/6.00). CAD and programming projects, Lausanne Marathon (3h53), and preparing for the Cannes L-Distance Triathlon.'
+    },
+    fr: {
+      place: 'Lausanne · EPFL',
+      title: 'Bachelor Génie Mécanique — EPFL',
+      desc: 'Deux premières années de Génie Mécanique à Lausanne (propédeutique 5,10/6,00). Projets CAO et programmation, Marathon de Lausanne en 3h53, et prépa Triathlon L de Cannes.'
+    }
+  },
+  {
+    id: 5,
+    pinStep: 5,
+    future: true,
+    year: '2027 — 2028',
+    shortYear: '2027–28',
+    coords: '45°30′N · 73°37′W',
+    photo: null,
+    en: {
+      place: 'Montréal',
+      title: 'Planned Exchange — Polytechnique Montréal',
+      desc: 'Upcoming 3rd year of my Mechanical Engineering Bachelor on academic exchange in Québec — deepening fluid mechanics, structural analysis, and exploring North America.'
+    },
+    fr: {
+      place: 'Montréal',
+      title: 'Échange prévu — Polytechnique Montréal',
+      desc: 'Prochaine étape : 3e année de Bachelor en échange académique au Québec, pour approfondir la mécanique des fluides, les structures et découvrir l’Amérique du Nord.'
+    }
+  }
+];
+
+let activeJourneyIndex = 4; // Start on current chapter (Lausanne EPFL) so the full Atlantic route is visible!
+
+function renderJourney() {
+  const card = document.getElementById('journeyCard');
+  const strip = document.getElementById('journeyStrip');
+  const mapSvg = document.getElementById('journeyMapSvg');
+  if (!card || !strip || !mapSvg) return;
+
+  const step = JOURNEY_STEPS[activeJourneyIndex];
+  const data = step[currentLang] || step.en;
+
+  // Update map route legs
+  mapSvg.querySelectorAll('.route-leg').forEach((leg) => {
+    const legNum = parseInt(leg.dataset.leg, 10);
+    leg.classList.toggle('is-active', legNum === activeJourneyIndex);
+    leg.classList.toggle('is-passed', legNum < activeJourneyIndex);
+  });
+
+  // Update map pins
+  mapSvg.querySelectorAll('.map-pin').forEach((pin) => {
+    const pinStep = parseInt(pin.dataset.step, 10);
+    pin.classList.toggle('is-active', pinStep === step.pinStep);
+  });
+
+  // Render chapter card
+  const mediaHtml = step.photo
+    ? `<div class="journey-photo-wrap" data-src="${step.photo}" data-caption="${data.title} (${step.year})">
+         <img src="${step.photo}" alt="${data.title}" />
+       </div>`
+    : `<div class="journey-future-plate">
+         <span class="future-badge mono">${currentLang === 'fr' ? 'PROCHAINE ÉTAPE' : 'UPCOMING EXCHANGE'}</span>
+         <div class="future-city">Polytechnique Montréal</div>
+         <div class="future-coords mono">${step.coords}</div>
+       </div>`;
+
+  card.innerHTML = `
+    ${mediaHtml}
+    <div class="journey-card-body">
+      <div class="journey-card-meta mono">
+        <span>${step.year}</span>
+        <span>${step.coords}</span>
+      </div>
+      <h3 class="journey-card-title">${data.title}</h3>
+      <p class="journey-card-desc">${data.desc}</p>
+      <div class="journey-nav">
+        <span class="journey-counter mono">0${activeJourneyIndex + 1} / 0${JOURNEY_STEPS.length}</span>
+        <div class="journey-btns">
+          <button type="button" class="j-btn" id="jPrev" ${activeJourneyIndex === 0 ? 'disabled' : ''}>←</button>
+          <button type="button" class="j-btn" id="jNext" ${activeJourneyIndex === JOURNEY_STEPS.length - 1 ? 'disabled' : ''}>→</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Wire lightbox on journey photo
+  const photoWrap = card.querySelector('.journey-photo-wrap');
+  if (photoWrap && window._openLightbox) {
+    photoWrap.addEventListener('click', () => {
+      window._openLightbox(photoWrap.dataset.src, photoWrap.dataset.caption);
+    });
+  }
+
+  card.querySelector('#jPrev')?.addEventListener('click', () => {
+    if (activeJourneyIndex > 0) {
+      activeJourneyIndex--;
+      renderJourney();
+    }
+  });
+  card.querySelector('#jNext')?.addEventListener('click', () => {
+    if (activeJourneyIndex < JOURNEY_STEPS.length - 1) {
+      activeJourneyIndex++;
+      renderJourney();
+    }
+  });
+
+  // Render horizontal chronological strip
+  strip.innerHTML = JOURNEY_STEPS.map((s, idx) => {
+    const d = s[currentLang] || s.en;
+    return `
+      <button type="button" class="j-step ${idx === activeJourneyIndex ? 'is-active' : ''} ${s.future ? 'is-future' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeJourneyIndex}">
+        <span class="j-step-year">${s.shortYear}</span>
+        <span class="j-step-place">${d.place}</span>
+      </button>
+    `;
+  }).join('');
+
+  strip.querySelectorAll('.j-step').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeJourneyIndex = parseInt(btn.dataset.idx, 10);
+      renderJourney();
+    });
+  });
+}
+
+function initJourneyMap() {
+  const landEl = document.getElementById('atlanticLand');
+  if (landEl && window.ATLANTIC_LAND_PATH) {
+    landEl.setAttribute('d', window.ATLANTIC_LAND_PATH);
+  }
+
+  document.querySelectorAll('.map-pin').forEach((pin) => {
+    const activate = () => {
+      activeJourneyIndex = parseInt(pin.dataset.step, 10);
+      renderJourney();
+    };
+    pin.addEventListener('click', activate);
+    pin.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  renderJourney();
+}
+
+/* =========================================================
    I18N
    ========================================================= */
 let currentLang = localStorage.getItem('vb_lang') || 'en';
@@ -564,6 +804,10 @@ function applyLanguage(lang) {
   document.querySelectorAll('.lang-opt').forEach((opt) => {
     opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
   });
+
+  if (document.getElementById('journeyCard')) {
+    renderJourney();
+  }
 }
 
 function toggleLanguage() {
@@ -664,6 +908,7 @@ function initLightbox() {
     lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
+  window._openLightbox = openLightbox;
 
   function closeLightbox() {
     lb.hidden = true;
@@ -750,6 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
   initFluidCanvas();
   initScrollFBD();
+  initJourneyMap();
   initModal();
   initLightbox();
   initReveal();

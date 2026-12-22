@@ -826,7 +826,308 @@ img {
 }
 
 /* =========================================================
-   03 — SAILING & ENDURANCE
+   03 — INTERACTIVE WORLD MAP JOURNEY
+   ========================================================= */
+.journey-shell {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.journey-map-wrap {
+  background: #0B121D;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.journey-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.route-leg {
+  stroke: rgba(75, 163, 227, 0.22);
+  stroke-width: 1.8;
+  transition: stroke 320ms ease, stroke-width 320ms ease, opacity 320ms ease;
+}
+
+.route-leg.is-passed {
+  stroke: rgba(75, 163, 227, 0.65);
+  stroke-width: 2.2;
+}
+
+.route-leg.is-active {
+  stroke: var(--blue);
+  stroke-width: 2.8;
+  stroke-dasharray: 8 6;
+  animation: routeDash 1.6s linear infinite;
+}
+
+.route-leg-future {
+  stroke: rgba(229, 154, 75, 0.32);
+  stroke-dasharray: 7 7;
+}
+
+.route-leg-future.is-active {
+  stroke: var(--amber);
+  stroke-width: 2.6;
+  animation: routeDash 1.8s linear infinite;
+}
+
+@keyframes routeDash {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.map-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.pin-pulse {
+  fill: rgba(75, 163, 227, 0.16);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.pin-dot {
+  fill: var(--bg);
+  stroke: var(--blue);
+  stroke-width: 2;
+  transition: fill 220ms ease, transform 220ms ease;
+}
+
+.map-pin-future .pin-dot {
+  stroke: var(--amber);
+}
+
+.map-pin-future .pin-pulse {
+  fill: rgba(229, 154, 75, 0.2);
+}
+
+.map-pin.is-active .pin-pulse {
+  opacity: 1;
+}
+
+.map-pin.is-active .pin-dot {
+  fill: var(--blue);
+}
+
+.map-pin-future.is-active .pin-dot {
+  fill: var(--amber);
+}
+
+.pin-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: #8EA0B8;
+  pointer-events: none;
+  transition: fill 200ms ease;
+}
+
+.map-pin.is-active .pin-label {
+  fill: #F1F5F9;
+  font-weight: 500;
+}
+
+/* Synchronized Chapter Card */
+.journey-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-photo-wrap {
+  aspect-ratio: 16 / 10;
+  background: #0D1420;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.journey-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-photo-wrap:hover img {
+  transform: scale(1.03);
+}
+
+.journey-future-plate {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #0D1624 0%, #151F2E 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.journey-future-plate .future-badge {
+  font-size: 0.72rem;
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.journey-future-plate .future-city {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.journey-future-plate .future-coords {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.journey-card-body {
+  padding: 20px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.journey-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.journey-card-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.journey-card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.journey-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.journey-counter {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.journey-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.j-btn {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  border-radius: 4px;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.j-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.j-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Horizontal Chronological Stepper Strip */
+.journey-strip {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.j-step {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.j-step:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.j-step.is-active {
+  border-color: var(--blue);
+  background: rgba(75, 163, 227, 0.08);
+}
+
+.j-step.is-future.is-active {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.j-step-year {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+}
+
+.j-step.is-active .j-step-year {
+  color: var(--blue);
+}
+
+.j-step.is-future.is-active .j-step-year {
+  color: var(--amber);
+}
+
+.j-step-place {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   04 — SAILING & ENDURANCE
    ========================================================= */
 .story-grid {
   display: grid;
@@ -1296,9 +1597,14 @@ img {
 @media (max-width: 960px) {
   .hero-grid,
   .bg-grid,
+  .journey-shell,
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
+  }
+
+  .journey-strip {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .hero-media {
@@ -1339,6 +1645,10 @@ img {
   .archive-strip,
   .modal-specs {
     grid-template-columns: 1fr;
+  }
+
+  .journey-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .entry {

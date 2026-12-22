@@ -58,6 +58,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
         <a href="#background" class="nav-link" data-i18n="nav.background">Background</a>
+        <a href="#journey" class="nav-link" data-i18n="nav.journey">Journey</a>
         <a href="#water" class="nav-link" data-i18n="nav.water">Sailing &amp; Sport</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
 
@@ -87,6 +88,7 @@
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <a href="#projects" class="mobile-link" data-i18n="nav.projects">Projects</a>
       <a href="#background" class="mobile-link" data-i18n="nav.background">Background</a>
+      <a href="#journey" class="mobile-link" data-i18n="nav.journey">Journey</a>
       <a href="#water" class="mobile-link" data-i18n="nav.water">Sailing &amp; Sport</a>
       <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
       <div class="mobile-actions">
@@ -569,12 +571,137 @@
     </div>
 
     <!-- =========================================================
-         03 — SAILING, WINGFOIL & ENDURANCE
+         03 — INTERACTIVE WORLD MAP JOURNEY TIMELINE
          ========================================================= -->
-    <section class="section" id="water">
+    <section class="section" id="journey">
       <div class="container">
         <div class="section-head">
           <span class="section-num mono">03</span>
+          <div>
+            <h2 class="section-title" data-i18n="journey.title">Journey &amp; Route</h2>
+            <p class="section-intro" data-i18n="journey.intro">
+              From growing up in Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne — and soon Montréal.
+            </p>
+          </div>
+        </div>
+
+        <div class="journey-shell">
+          <!-- Left: Real North Atlantic Nautical Chart SVG -->
+          <div class="journey-map-wrap">
+            <svg id="journeyMapSvg" class="journey-map-svg" viewBox="0 0 1000 520" role="img" aria-label="North Atlantic route map of Virgile Bausset's journey">
+              <defs>
+                <clipPath id="mapClip">
+                  <rect width="1000" height="520" rx="6" />
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#mapClip)">
+                <!-- Ocean base -->
+                <rect width="1000" height="520" fill="#0B121D" />
+
+                <!-- Graticule latitude / longitude lines -->
+                <g stroke="#182334" stroke-width="0.8" stroke-dasharray="3 4">
+                  <line x1="0" y1="111.8" x2="1000" y2="111.8" />
+                  <line x1="0" y1="279.6" x2="1000" y2="279.6" />
+                  <line x1="0" y1="418.6" x2="1000" y2="418.6" />
+                  <line x1="146.6" y1="0" x2="146.6" y2="520" />
+                  <line x1="405.2" y1="0" x2="405.2" y2="520" />
+                  <line x1="663.8" y1="0" x2="663.8" y2="520" />
+                  <line x1="922.4" y1="0" x2="922.4" y2="520" />
+                </g>
+
+                <!-- Graticule labels -->
+                <g fill="#45556D" font-family="JetBrains Mono, monospace" font-size="10">
+                  <text x="10" y="106">50°N</text>
+                  <text x="10" y="274">35°N</text>
+                  <text x="10" y="413">20°N</text>
+                  <text x="152" y="508">75°W</text>
+                  <text x="410" y="508">45°W</text>
+                  <text x="669" y="508">15°W</text>
+                  <text x="927" y="508">15°E</text>
+                </g>
+
+                <!-- Natural Earth 110m coastlines (injected from map-data.js) -->
+                <path id="atlanticLand" d="" fill="#141F2E" stroke="#283A52" stroke-width="1" />
+
+                <!-- Ocean basin label -->
+                <text x="445" y="348" fill="#23344A" font-family="Space Grotesk, sans-serif" font-size="15" letter-spacing="6" font-weight="500">NORTH ATLANTIC</text>
+
+                <!-- Route legs (real trade-wind outbound, Azores return, Alpine move, Great-Circle Montreal) -->
+                <g fill="none" stroke-linecap="round">
+                  <!-- Leg 1: Sainte-Maxime -> Caribbean (2017–18 trade winds) -->
+                  <path class="route-leg" data-leg="1" d="M 850.3 191.7 Q 620 405 262.5 450.9" />
+                  <!-- Leg 2: Caribbean -> Sainte-Maxime (2018 Azores return) -->
+                  <path class="route-leg" data-leg="2" d="M 262.5 450.9 Q 515 245 850.3 191.7" />
+                  <!-- Leg 3: Sainte-Maxime -> Saint-Raphaël (2022 Lycée) -->
+                  <path class="route-leg" data-leg="3" d="M 850.3 191.7 L 856 186" />
+                  <!-- Leg 4: Saint-Raphaël -> Lausanne (2025 EPFL) -->
+                  <path class="route-leg" data-leg="4" d="M 856 186 Q 842 170 849.7 154.6" />
+                  <!-- Leg 5: Lausanne -> Montréal (2027–28 planned exchange, dashed great-circle) -->
+                  <path class="route-leg route-leg-future" data-leg="5" d="M 849.7 154.6 Q 505 56 158.5 166.6" />
+                </g>
+
+                <!-- Interactive City Pins -->
+                <g class="map-pins">
+                  <!-- Sainte-Maxime (chapters 0 & 2) -->
+                  <g class="map-pin" data-step="0" transform="translate(850.3, 191.7)" tabindex="0" role="button" aria-label="Sainte-Maxime">
+                    <circle class="pin-pulse" r="13" />
+                    <circle class="pin-dot" r="5" />
+                    <text x="12" y="16" class="pin-label">Sainte-Maxime</text>
+                  </g>
+
+                  <!-- Caribbean (chapter 1) -->
+                  <g class="map-pin" data-step="1" transform="translate(262.5, 450.9)" tabindex="0" role="button" aria-label="Caribbean">
+                    <circle class="pin-pulse" r="13" />
+                    <circle class="pin-dot" r="5" />
+                    <text x="14" y="4" class="pin-label">Caraïbes</text>
+                  </g>
+
+                  <!-- Saint-Raphaël (chapter 3) -->
+                  <g class="map-pin" data-step="3" transform="translate(860, 184)" tabindex="0" role="button" aria-label="Saint-Raphaël">
+                    <circle class="pin-pulse" r="12" />
+                    <circle class="pin-dot" r="4.5" />
+                    <text x="12" y="-3" class="pin-label">Saint-Raphaël</text>
+                  </g>
+
+                  <!-- Lausanne EPFL (chapter 4) -->
+                  <g class="map-pin" data-step="4" transform="translate(849.7, 154.6)" tabindex="0" role="button" aria-label="Lausanne EPFL">
+                    <circle class="pin-pulse" r="13" />
+                    <circle class="pin-dot" r="5.5" />
+                    <text x="-76" y="-8" class="pin-label">Lausanne · EPFL</text>
+                  </g>
+
+                  <!-- Montréal (chapter 5 - future) -->
+                  <g class="map-pin map-pin-future" data-step="5" transform="translate(158.5, 166.6)" tabindex="0" role="button" aria-label="Montréal">
+                    <circle class="pin-pulse" r="13" />
+                    <circle class="pin-dot" r="5" />
+                    <text x="14" y="4" class="pin-label">Montréal '27</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right: Synchronized Chapter Card -->
+          <aside class="journey-card" id="journeyCard" aria-live="polite">
+            <!-- Populated dynamically by script.js -->
+          </aside>
+        </div>
+
+        <!-- Horizontal Interactive Chronological Strip -->
+        <div class="journey-strip" id="journeyStrip" role="tablist" aria-label="Journey timeline">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 — SAILING, WINGFOIL & ENDURANCE
+         ========================================================= -->
+    <section class="section section-tinted" id="water">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num mono">04</span>
           <div>
             <h2 class="section-title" data-i18n="water.title">Sailing &amp; Endurance</h2>
             <p class="section-intro" data-i18n="water.intro">
@@ -639,13 +766,13 @@
   </main>
 
   <!-- =========================================================
-       04 — CONTACT & FOOTER
+       05 — CONTACT & FOOTER
        ========================================================= -->
   <footer class="footer" id="contact">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <span class="section-num mono">04</span>
+          <span class="section-num mono">05</span>
           <h2 class="footer-title" data-i18n="contact.title">Contact</h2>
           <p class="footer-text" data-i18n="contact.text">
             Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.
@@ -728,6 +855,7 @@
     </figure>
   </div>
 
+  <script src="map-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
