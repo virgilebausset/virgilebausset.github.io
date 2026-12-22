@@ -230,9 +230,25 @@ img {
    HERO + SCROLL-SCRUBBED FREE-BODY DIAGRAM
    ========================================================= */
 .hero {
+  position: relative;
+  overflow: clip;
   padding: 72px 0 116px;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, #0D1520 0%, var(--bg) 52%);
+  background: linear-gradient(180deg, #0D1520 0%, var(--bg) 62%);
+}
+
+.fluid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -398,6 +414,78 @@ img {
 
 .fbd-draw {
   will-change: stroke-dashoffset;
+}
+
+/* Flowing streamlines inside FBD */
+.flow-line {
+  animation: streamFlow 2.6s linear infinite;
+}
+
+.flow-line-water {
+  animation: streamFlow 1.9s linear infinite;
+}
+
+@keyframes streamFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+/* Subtle animated ocean swell section dividers */
+.wave-divider {
+  width: 100%;
+  height: 36px;
+  overflow: hidden;
+  background: var(--bg);
+  position: relative;
+}
+
+.wave-divider-tinted {
+  background: linear-gradient(180deg, var(--bg-tinted) 0%, var(--bg) 100%);
+}
+
+.wave-divider svg {
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+.wave-path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.wave-1 {
+  stroke: rgba(75, 163, 227, 0.26);
+  stroke-width: 1.2;
+  animation: waveDrift 18s ease-in-out infinite alternate;
+}
+
+.wave-2 {
+  stroke: rgba(229, 154, 75, 0.14);
+  stroke-width: 1;
+  animation: waveDriftReverse 24s ease-in-out infinite alternate;
+}
+
+@keyframes waveDrift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-22%);
+  }
+}
+
+@keyframes waveDriftReverse {
+  0% {
+    transform: translateX(-18%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .hero-caption {
@@ -1192,6 +1280,13 @@ img {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .flow-line,
+  .flow-line-water,
+  .wave-1,
+  .wave-2 {
+    animation: none;
   }
 }
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://virgilebausset.github.io/sitemap.xml

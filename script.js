@@ -14,8 +14,7 @@ const TRANSLATIONS = {
     'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from over 10 years of competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
     'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
-    'hero.captionMain': 'Lake Silvaplana · Steady Wingfoil Flight',
-    'hero.captionSub': 'Scroll to draw the steady-flight Free-Body Diagram',
+    'hero.captionMain': 'Lake Silvaplana · Wingfoil',
 
     'facts.gpaLabel': 'EPFL 1st year',
     'facts.exchangeLabel': 'Planned exchange',
@@ -101,8 +100,7 @@ const TRANSLATIONS = {
     'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de plus de 10 ans de voile en compétition et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
     'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
-    'hero.captionMain': 'Lac de Silvaplana · Vol stabilisé en Wingfoil',
-    'hero.captionSub': 'Scrollez pour tracer le bilan des forces en vol stabilisé',
+    'hero.captionMain': 'Lac de Silvaplana · Wingfoil',
 
     'facts.gpaLabel': 'Propédeutique EPFL',
     'facts.exchangeLabel': 'Échange prévu',
@@ -346,13 +344,130 @@ const PROJECT_DOSSIERS = {
 };
 
 /* =========================================================
+   ANALYTICAL POTENTIAL-FLOW STREAMLINES (HERO BACKGROUND)
+   Uniform flow + circulation/doublet perturbation + gentle cursor wake
+   ========================================================= */
+function initFluidCanvas() {
+  const canvas = document.getElementById('fluidCanvas');
+  const hero = document.getElementById('heroSection');
+  if (!canvas || !hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Virtual lifting obstacle (gentle hydrofoil pressure field) + subtle cursor wake
+  const pointer = { x: -999, y: -999, active: false };
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    w = rect.width;
+    h = rect.height;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+    pointer.active = true;
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    pointer.active = false;
+  });
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  // Compute gentle vertical displacement from a lifting foil section + ocean swell
+  function streamlineY(x, y0, t) {
+    // Slow ocean swell wave
+    const swell =
+      Math.sin(x * 0.0042 - t * 0.55 + y0 * 0.006) * 7.5 +
+      Math.cos(x * 0.0021 - t * 0.32) * 4.0;
+
+    // Gentle potential-flow deflection around a foil centered near right-middle of Hero
+    const fx = w * 0.72;
+    const fy = h * 0.48;
+    const dx = x - fx;
+    const dy = y0 - fy;
+    const r2 = dx * dx + dy * dy + 14000;
+    // Doublet (thickness) + small circulation (lift downwash aft of foil)
+    const doublet = (-dy * 240000) / (r2 * 1.15);
+    const downwash = dx > 0 ? Math.min(1, dx / 260) * Math.exp(-Math.abs(dy) / 170) * 14 : 0;
+
+    // Subtle cursor flow deflection
+    let cursorDeflect = 0;
+    if (pointer.active) {
+      const cdx = x - pointer.x;
+      const cdy = y0 - pointer.y;
+      const cr2 = cdx * cdx + cdy * cdy + 6500;
+      cursorDeflect = (cdy * 120000) / cr2;
+    }
+
+    return y0 + swell + doublet + downwash + cursorDeflect;
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.016;
+
+    const lineCount = 11;
+    const stepX = 22;
+
+    for (let i = 0; i < lineCount; i++) {
+      const ratio = (i + 0.5) / lineCount;
+      const y0 = ratio * h;
+      const isHighlight = i === 4 || i === 6;
+
+      ctx.beginPath();
+      for (let x = -20; x <= w + 20; x += stepX) {
+        const y = streamlineY(x, y0, t);
+        if (x === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.strokeStyle = isHighlight
+        ? 'rgba(75, 163, 227, 0.16)'
+        : 'rgba(75, 163, 227, 0.075)';
+      ctx.lineWidth = isHighlight ? 1.15 : 0.85;
+      ctx.stroke();
+
+      // Subtle traveling fluid tracer dash along highlight streamlines
+      if (isHighlight) {
+        const tracerX = ((t * 58 + i * 210) % (w + 180)) - 90;
+        ctx.beginPath();
+        for (let k = 0; k <= 5; k++) {
+          const tx = tracerX + k * 14;
+          const ty = streamlineY(tx, y0, t);
+          if (k === 0) ctx.moveTo(tx, ty);
+          else ctx.lineTo(tx, ty);
+        }
+        ctx.strokeStyle = i === 4 ? 'rgba(125, 211, 252, 0.34)' : 'rgba(229, 154, 75, 0.24)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+}
+
+/* =========================================================
    SCROLL-SCRUBBED WINGFOIL FREE-BODY DIAGRAM
    Draws smoothly on scroll down, retracts smoothly on scroll up
    ========================================================= */
 function initScrollFBD() {
   const svg = document.getElementById('fbdSvg');
   const scrim = document.getElementById('fbdScrim');
-  const meter = document.getElementById('fbdMeter');
   if (!svg) return;
 
   const layers = Array.from(svg.querySelectorAll('.fbd-layer')).map((group) => {
@@ -397,9 +512,6 @@ function initScrollFBD() {
 
     if (scrim) {
       scrim.setAttribute('opacity', (progress * 0.34).toFixed(3));
-    }
-    if (meter) {
-      meter.textContent = `${Math.round(progress * 100)}%`;
     }
 
     layers.forEach(({ start, end, paths }) => {
@@ -636,6 +748,7 @@ function initUtilities() {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
+  initFluidCanvas();
   initScrollFBD();
   initModal();
   initLightbox();

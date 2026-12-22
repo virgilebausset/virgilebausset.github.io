@@ -3,9 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Virgile Bausset — Mechanical Engineering student at EPFL (Lausanne). CAD, engineering projects, AI-assisted prototyping, competitive sailing & wingfoil." />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Virgile Bausset</title>
+  <meta name="description" content="Virgile Bausset — Mechanical Engineering student at EPFL (Lausanne), competitive sailor (Nacra 15, Wingfoil), CAD & engineering projects." />
+  <link rel="canonical" href="https://virgilebausset.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://virgilebausset.github.io/" />
+  <meta property="og:title" content="Virgile Bausset — Mechanical Engineering (EPFL) &amp; Sailing" />
+  <meta property="og:description" content="Mechanical Engineering student at EPFL (Lausanne). CAD &amp; engineering projects, AI-assisted prototyping, competitive sailing and wingfoil." />
+  <meta property="og:image" content="https://virgilebausset.github.io/assets/wingfoil-foil.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Virgile Bausset — Mechanical Engineering (EPFL)</title>
+
+  <!-- Structured data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Virgile Bausset",
+    "url": "https://virgilebausset.github.io/",
+    "image": "https://virgilebausset.github.io/assets/profile.jpg",
+    "jobTitle": "Mechanical Engineering Student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "EPFL — École Polytechnique Fédérale de Lausanne"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/virgile-bausset-5710a43b0",
+      "https://www.instagram.com/virgile2860/",
+      "https://github.com/virgilebausset"
+    ]
+  }
+  </script>
 
   <!-- Minimalist inline SVG favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0E14'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%234BA3E3'%3EVB%3C/text%3E%3C/svg%3E" />
@@ -75,10 +102,13 @@
 
   <main>
     <!-- =========================================================
-         HERO — Editorial Split + Scroll-Scrubbed Wingfoil FBD
+         HERO — Editorial Split + Potential Flow + Scroll-Scrubbed FBD
          ========================================================= -->
     <section class="hero" id="heroSection">
-      <div class="container">
+      <!-- Subtle analytical potential-flow streamlines canvas -->
+      <canvas class="fluid-canvas" id="fluidCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-container">
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="hero-kicker mono" data-i18n="hero.kicker">Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)</p>
@@ -227,6 +257,15 @@
                   <text x="698" y="770" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="20">CE_f</text>
                 </g>
 
+                <!-- Animated flow streamlines (apparent wind & hydrodynamic flow + downwash) -->
+                <g class="fbd-label fbd-flow" data-start="0.30" data-end="0.72">
+                  <!-- Apparent wind streamlines passing wing (flowing left -> right) -->
+                  <path class="flow-line" d="M 110 245 C 280 245, 420 218, 560 258 C 650 282, 720 300, 810 305" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-dasharray="14 14" opacity="0.65" />
+                  <path class="flow-line" d="M 110 315 C 280 315, 420 296, 560 332 C 650 352, 720 365, 810 370" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-dasharray="14 14" opacity="0.55" />
+                  <!-- Hydrodynamic flow past submerged foil with slight downwash behind trailing edge -->
+                  <path class="flow-line flow-line-water" d="M 520 792 C 640 792, 725 786, 785 784 C 855 786, 945 796, 1080 800" fill="none" stroke="#4BA3E3" stroke-width="2" stroke-dasharray="12 12" opacity="0.75" />
+                </g>
+
                 <!-- STAGE 3: Steady-State Equilibrium Equations Plate -->
                 <g class="fbd-label" data-start="0.72" data-end="0.98">
                   <rect x="44" y="596" width="388" height="162" rx="8" fill="rgba(10, 14, 20, 0.84)" stroke="#2E3D52" stroke-width="1.6" />
@@ -242,15 +281,21 @@
             <figcaption class="hero-caption">
               <img src="assets/profile.jpg" alt="Virgile Bausset portrait" class="hero-avatar" />
               <div class="hero-caption-text">
-                <span class="caption-main" data-i18n="hero.captionMain">Lake Silvaplana · Steady Wingfoil Flight</span>
-                <span class="caption-sub mono" id="fbdHint" data-i18n="hero.captionSub">Scroll to draw the steady-flight Free-Body Diagram</span>
+                <span class="caption-main" data-i18n="hero.captionMain">Lake Silvaplana · Wingfoil</span>
               </div>
-              <span class="fbd-meter mono" id="fbdMeter">0%</span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
+
+    <!-- Subtle animated ocean swell divider -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+        <path class="wave-path wave-1" d="M0,24 C240,6 480,42 720,24 C960,6 1200,42 1440,24" />
+        <path class="wave-path wave-2" d="M0,28 C300,44 600,10 900,28 C1150,42 1320,16 1440,28" />
+      </svg>
+    </div>
 
     <!-- =========================================================
          01 — PROJECTS (4 Real Projects, Balanced 2×2 Grid)
@@ -514,6 +559,14 @@
         </div>
       </div>
     </section>
+
+    <!-- Subtle animated ocean swell divider -->
+    <div class="wave-divider wave-divider-tinted" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+        <path class="wave-path wave-1" d="M0,24 C280,40 540,8 820,24 C1080,38 1280,12 1440,24" />
+        <path class="wave-path wave-2" d="M0,20 C240,6 520,38 800,22 C1080,8 1280,36 1440,20" />
+      </svg>
+    </div>
 
     <!-- =========================================================
          03 — SAILING, WINGFOIL & ENDURANCE
