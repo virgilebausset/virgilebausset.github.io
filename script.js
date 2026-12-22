@@ -1,5 +1,5 @@
 /* =========================================================
-   VIRGILE BAUSSET — SCROLL-SCRUBBED FBD, DOSSIERS & I18N
+   VIRGILE BAUSSET — SCROLL-SCRUBBED FBD, JOURNEY MAP, DOSSIERS & I18N
    ========================================================= */
 
 const TRANSLATIONS = {
@@ -12,7 +12,7 @@ const TRANSLATIONS = {
 
     'hero.kicker': 'Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)',
     'hero.lead': 'Mechanical engineering student at <a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, working toward naval architecture and hydrofoil design.',
-    'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from over 10 years of competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
+    'hero.body': 'Building my core foundations in mechanics, structures, materials, and thermodynamics ahead of formal fluid mechanics courses — pairing EPFL engineering rigor with 10+ years of on-water intuition from competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and use AI tools as a force multiplier to prototype personal software.',
     'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
     'hero.captionMain': 'Lake Silvaplana · Wingfoil',
@@ -39,10 +39,10 @@ const TRANSLATIONS = {
     'p4.meta': 'Personal · AI-Assisted Build',
     'p4.title': 'ATHLETIC.OS — Triathlon Dashboard',
     'p4.desc': 'Personal web & mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.',
-    'p4.aiTag': 'AI-Assisted',
+    'p4.specs': 'AI-Assisted · Garmin .FIT · Python / PWA',
 
     'bg.title': 'Background & Tools',
-    'bg.intro': 'Where I’m at academically, what I practice hands-on, and a clear distinction between my core coursework and what I build with AI.',
+    'bg.intro': 'Academic progress, hands-on experience, and a clear distinction between core EPFL coursework and AI-assisted prototyping.',
     'bg.eduHead': 'Education',
     'bg.expHead': 'Experience',
     'bg.toolsHead': 'Tools & How I Work',
@@ -61,23 +61,18 @@ const TRANSLATIONS = {
     'exp.thalesText': 'One-week observation across satellite control centers, cleanrooms, and assembly zones, followed by a written report.',
 
     'stack.epflTitle': 'Core EPFL Tools',
-    'stack.epflNote': 'Tools I actually use in courses, labs, and graded projects.',
+    'stack.epflNote': 'Tools used directly in courses, labs, and graded projects.',
     'stack.aiTitle': 'AI-Assisted Development & Prototyping',
-    'stack.aiNote': 'I work a lot with AI agents and LLMs (including local models on Apple Silicon) to build functional personal tools — like ATHLETIC.OS, macOS utilities, and calculation scripts — in Python, JavaScript, and Swift. I am not a full-time software developer; I use AI as a force multiplier to design, iterate, and test ideas quickly while keeping engineering checks manual.',
-    'stack.aiTag1': 'AI Coding Agents',
-    'stack.aiTag2': 'Rapid Prototyping',
+    'stack.aiNote': 'I work extensively with AI coding agents and LLMs (including local models on Apple Silicon) to build functional personal tools — like ATHLETIC.OS, macOS utilities, and calculation scripts — in Python, JavaScript, and Swift. I am not a full-time software developer; I use AI as a force multiplier to prototype and iterate quickly while keeping engineering checks manual.',
+    'stack.aiInline': 'AI Coding Agents · Rapid Prototyping · Python / JS / Swift (via AI) · Git',
     'stack.seaTitle': 'Maritime & Seamanship',
-    'stack.seaNote': 'Practical boat-handling and maintenance built over more than 10 years of sailing.',
-    'stack.license': 'French Coastal License',
-    'stack.sails': 'Sail Trim & Repair',
-    'stack.rigging': 'Splicing & Rigging',
-    'stack.weather': 'Marine Weather',
+    'stack.seaNote': 'Practical boat-handling and maintenance built over 10+ years of sailing.',
+    'stack.seaInline': 'French Coastal License · Sail Trim & Repair · Splicing & Rigging · Marine Weather',
     'stack.langTitle': 'Languages',
-    'stack.fr': 'French (Native)',
-    'stack.en': 'English (Working / B2)',
+    'stack.langInline': 'French (Native) · English (Working / B2)',
 
     'journey.title': 'Journey & Route',
-    'journey.intro': 'From growing up in Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne — and soon Montréal.',
+    'journey.intro': 'Où le vent me mène — from Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne, and soon Montréal.',
 
     'water.title': 'Sailing & Endurance',
     'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
@@ -102,7 +97,7 @@ const TRANSLATIONS = {
 
     'hero.kicker': 'Lausanne, Suisse · Bachelor Génie Mécanique (2e année)',
     'hero.lead': 'Étudiant en génie mécanique à l’<a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
-    'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de plus de 10 ans de voile en compétition et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
+    'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique en attendant les cours avancés de mécanique des fluides — en combinant la rigueur de l’EPFL avec plus de 10 ans d’intuition sur l’eau en voile de compétition et en wingfoil. En dehors des cours, je réalise des projets de CAO et d’ingénierie, je m’entraîne en endurance et j’utilise des outils d’IA comme levier pour prototyper des logiciels personnels.',
     'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
     'hero.captionMain': 'Lac de Silvaplana · Wingfoil',
@@ -129,10 +124,10 @@ const TRANSLATIONS = {
     'p4.meta': 'Perso · Développé avec l’IA',
     'p4.title': 'ATHLETIC.OS — Suivi Triathlon',
     'p4.desc': 'Application web/mobile personnelle développée en grande partie avec des agents IA pour synchroniser mes données Garmin (VFC, sommeil, laps natation .FIT, traces GPS) et adapter ma prépa Triathlon L de Cannes autour des examens EPFL.',
-    'p4.aiTag': 'Assisté par IA',
+    'p4.specs': 'Assisté par IA · Garmin .FIT · Python / PWA',
 
     'bg.title': 'Parcours & Outils',
-    'bg.intro': 'Où j’en suis dans mes études, ce que je pratique concrètement, et une séparation claire entre mes cours EPFL et ce que je développe avec l’IA.',
+    'bg.intro': 'Avancement académique, expériences concrètes, et séparation claire entre mes cours EPFL et ce que je prototype avec l’IA.',
     'bg.eduHead': 'Formation',
     'bg.expHead': 'Expériences',
     'bg.toolsHead': 'Outils & Méthode de travail',
@@ -151,23 +146,18 @@ const TRANSLATIONS = {
     'exp.thalesText': 'Semaine d’observation dans les centres de contrôle, salles blanches et zones d’assemblage, suivie d’un rapport.',
 
     'stack.epflTitle': 'Outils cœur EPFL',
-    'stack.epflNote': 'Ce que j’utilise réellement en cours, en TP et en projets notés.',
+    'stack.epflNote': 'Ce que j’utilise directement en cours, en TP et en projets notés.',
     'stack.aiTitle': 'Développement & Prototypage assistés par IA',
-    'stack.aiNote': 'Je travaille énormément avec des agents IA et des LLM (y compris en local sur Mac) pour créer des outils personnels fonctionnels — comme ATHLETIC.OS, des utilitaires macOS ou des scripts de calcul — en Python, JavaScript et Swift. Je ne suis pas développeur logiciel de métier : l’IA me sert de levier pour concevoir, itérer et tester vite, tout en gardant la vérification physique et technique à la main.',
-    'stack.aiTag1': 'Agents de code IA',
-    'stack.aiTag2': 'Prototypage rapide',
+    'stack.aiNote': 'Je travaille énormément avec des agents IA et des LLM (y compris en local sur Mac) pour créer des outils personnels fonctionnels — comme ATHLETIC.OS, des utilitaires macOS ou des scripts de calcul — en Python, JavaScript et Swift. Je ne suis pas développeur logiciel de métier : l’IA me sert de levier pour prototyper et itérer vite, tout en gardant la vérification technique à la main.',
+    'stack.aiInline': 'Agents de code IA · Prototypage rapide · Python / JS / Swift (via IA) · Git',
     'stack.seaTitle': 'Milieu marin & Matelotage',
     'stack.seaNote': 'Pratique concrète du bateau et de son entretien accumulée sur plus de 10 ans de voile.',
-    'stack.license': 'Permis mer côtier',
-    'stack.sails': 'Réglage & entretien voiles',
-    'stack.rigging': 'Épissures & matelotage',
-    'stack.weather': 'Météo marine',
+    'stack.seaInline': 'Permis mer côtier · Réglage & entretien voiles · Épissures & matelotage · Météo marine',
     'stack.langTitle': 'Langues',
-    'stack.fr': 'Français (Langue maternelle)',
-    'stack.en': 'Anglais (Opérationnel / B2)',
+    'stack.langInline': 'Français (Langue maternelle) · Anglais (Opérationnel / B2)',
 
     'journey.title': 'Parcours & Itinéraire',
-    'journey.intro': 'De l’enfance à Sainte-Maxime et une année en bateau aux Caraïbes jusqu’à l’EPFL à Lausanne — et bientôt Montréal.',
+    'journey.intro': 'Où le vent me mène — de Sainte-Maxime et une année en bateau aux Caraïbes jusqu’à l’EPFL à Lausanne, et bientôt Montréal.',
 
     'water.title': 'Voile & Endurance',
     'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
@@ -205,7 +195,7 @@ const PROJECT_DOSSIERS = {
       ],
       gallery: [
         { src: 'assets/catia-spring-vehicle.jpg', caption: 'CATIA V5 isometric assembly (translucent housing showing spiral spring and drivetrain)' },
-        { src: 'assets/catia-spring-exploded.jpg', caption: 'CATIA V5 exploded view of all custom and standard parts' },
+        { src: 'assets/catia-spring-exploded.jpg', caption: 'CATIA V5 exploded view of all custom and standard mechanical parts' },
         { src: 'assets/spring-vehicle-velocity.png', caption: 'Calculated vehicle velocity curve during spring release and freewheel phase', chart: true }
       ]
     },
@@ -224,7 +214,7 @@ const PROJECT_DOSSIERS = {
       ],
       gallery: [
         { src: 'assets/catia-spring-vehicle.jpg', caption: 'Assemblage isométrique CATIA V5 (châssis transparent laissant voir le ressort spiral et la transmission)' },
-        { src: 'assets/catia-spring-exploded.jpg', caption: 'Vue éclatée CATIA V5 de l’ensemble des pièces' },
+        { src: 'assets/catia-spring-exploded.jpg', caption: 'Vue éclatée CATIA V5 de l’ensemble des composants mécaniques' },
         { src: 'assets/spring-vehicle-velocity.png', caption: 'Courbe de vitesse calculée pendant la détente du ressort puis la phase en roue libre', chart: true }
       ]
     }
@@ -352,126 +342,8 @@ const PROJECT_DOSSIERS = {
 };
 
 /* =========================================================
-   ANALYTICAL POTENTIAL-FLOW STREAMLINES (HERO BACKGROUND)
-   Uniform flow + circulation/doublet perturbation + gentle cursor wake
-   ========================================================= */
-function initFluidCanvas() {
-  const canvas = document.getElementById('fluidCanvas');
-  const hero = document.getElementById('heroSection');
-  if (!canvas || !hero) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const ctx = canvas.getContext('2d');
-  let w = 0;
-  let h = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  // Virtual lifting obstacle (gentle hydrofoil pressure field) + subtle cursor wake
-  const pointer = { x: -999, y: -999, active: false };
-
-  function resize() {
-    const rect = hero.getBoundingClientRect();
-    w = rect.width;
-    h = rect.height;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  hero.addEventListener('mousemove', (e) => {
-    const rect = hero.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-    pointer.active = true;
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    pointer.active = false;
-  });
-
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
-
-  // Compute gentle vertical displacement from a lifting foil section + ocean swell
-  function streamlineY(x, y0, t) {
-    // Slow ocean swell wave
-    const swell =
-      Math.sin(x * 0.0042 - t * 0.55 + y0 * 0.006) * 7.5 +
-      Math.cos(x * 0.0021 - t * 0.32) * 4.0;
-
-    // Gentle potential-flow deflection around a foil centered near right-middle of Hero
-    const fx = w * 0.72;
-    const fy = h * 0.48;
-    const dx = x - fx;
-    const dy = y0 - fy;
-    const r2 = dx * dx + dy * dy + 14000;
-    // Doublet (thickness) + small circulation (lift downwash aft of foil)
-    const doublet = (-dy * 240000) / (r2 * 1.15);
-    const downwash = dx > 0 ? Math.min(1, dx / 260) * Math.exp(-Math.abs(dy) / 170) * 14 : 0;
-
-    // Subtle cursor flow deflection
-    let cursorDeflect = 0;
-    if (pointer.active) {
-      const cdx = x - pointer.x;
-      const cdy = y0 - pointer.y;
-      const cr2 = cdx * cdx + cdy * cdy + 6500;
-      cursorDeflect = (cdy * 120000) / cr2;
-    }
-
-    return y0 + swell + doublet + downwash + cursorDeflect;
-  }
-
-  let t = 0;
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    t += 0.016;
-
-    const lineCount = 11;
-    const stepX = 22;
-
-    for (let i = 0; i < lineCount; i++) {
-      const ratio = (i + 0.5) / lineCount;
-      const y0 = ratio * h;
-      const isHighlight = i === 4 || i === 6;
-
-      ctx.beginPath();
-      for (let x = -20; x <= w + 20; x += stepX) {
-        const y = streamlineY(x, y0, t);
-        if (x === -20) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-
-      ctx.strokeStyle = isHighlight
-        ? 'rgba(75, 163, 227, 0.16)'
-        : 'rgba(75, 163, 227, 0.075)';
-      ctx.lineWidth = isHighlight ? 1.15 : 0.85;
-      ctx.stroke();
-
-      // Subtle traveling fluid tracer dash along highlight streamlines
-      if (isHighlight) {
-        const tracerX = ((t * 58 + i * 210) % (w + 180)) - 90;
-        ctx.beginPath();
-        for (let k = 0; k <= 5; k++) {
-          const tx = tracerX + k * 14;
-          const ty = streamlineY(tx, y0, t);
-          if (k === 0) ctx.moveTo(tx, ty);
-          else ctx.lineTo(tx, ty);
-        }
-        ctx.strokeStyle = i === 4 ? 'rgba(125, 211, 252, 0.34)' : 'rgba(229, 154, 75, 0.24)';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      }
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  requestAnimationFrame(draw);
-}
-
-/* =========================================================
    SCROLL-SCRUBBED WINGFOIL FREE-BODY DIAGRAM
-   Draws smoothly on scroll down, retracts smoothly on scroll up
+   Draws smoothly on scroll down, retracts cleanly on scroll up
    ========================================================= */
 function initScrollFBD() {
   const svg = document.getElementById('fbdSvg');
@@ -489,14 +361,14 @@ function initScrollFBD() {
         len = 220;
       }
       const origDash = el.getAttribute('stroke-dasharray');
-      // If element originally has a dash pattern, animate via opacity + clip/offset cleanly
+      const origOpacity = parseFloat(el.getAttribute('opacity') || '1');
       if (!origDash) {
         el.style.strokeDasharray = `${len}`;
         el.style.strokeDashoffset = `${len}`;
       } else {
         el.style.opacity = '0';
       }
-      return { el, len, hasDash: Boolean(origDash), origOpacity: parseFloat(el.getAttribute('opacity') || '1') };
+      return { el, len, hasDash: Boolean(origDash), origOpacity };
     });
     return { start, end, paths };
   });
@@ -514,17 +386,15 @@ function initScrollFBD() {
   let ticking = false;
   function update() {
     ticking = false;
-    // Map window.scrollY from 0..340px -> 0..1 (reaches 100% while Hero photo is still framed in view!)
-    const scrollRange = Math.max(240, Math.min(380, window.innerHeight * 0.45));
+    const scrollRange = Math.max(240, Math.min(360, window.innerHeight * 0.42));
     const progress = clamp01(window.scrollY / scrollRange);
 
     if (scrim) {
-      scrim.setAttribute('opacity', (progress * 0.34).toFixed(3));
+      scrim.setAttribute('opacity', (progress * 0.42).toFixed(3));
     }
 
     layers.forEach(({ start, end, paths }) => {
       const local = clamp01((progress - start) / Math.max(0.01, end - start));
-      // Smooth ease-out curve for crisp mechanical drafting feel
       const eased = 1 - Math.pow(1 - local, 2);
       paths.forEach(({ el, len, hasDash, origOpacity }) => {
         if (hasDash) {
@@ -585,12 +455,12 @@ const JOURNEY_STEPS = [
     en: {
       place: 'Caribbean Sea',
       title: 'One School Year at Sea — Caribbean',
-      desc: 'Spent an entire school year living and studying aboard our family sailboat across the Caribbean islands — offshore passages, trade winds, fishing, and learning self-reliance on the ocean.'
+      desc: 'Spent an entire school year living and studying aboard our family sailboat across the Caribbean islands — offshore passages, trade winds, surfing, and learning self-reliance on the ocean.'
     },
     fr: {
       place: 'Caraïbes',
       title: 'Une année scolaire en mer — Caraïbes',
-      desc: 'Une année scolaire complète vécue et étudiée à bord du voilier familial aux Caraïbes : navigations hauturières, alizés, pêche au large et vie quotidienne sur l’eau.'
+      desc: 'Une année scolaire complète vécue et étudiée à bord du voilier familial aux Caraïbes : navigations hauturières, alizés, surf et vie quotidienne sur l’eau.'
     }
   },
   {
@@ -668,7 +538,7 @@ const JOURNEY_STEPS = [
   }
 ];
 
-let activeJourneyIndex = 4; // Start on current chapter (Lausanne EPFL) so the full Atlantic route is visible!
+let activeJourneyIndex = 4;
 
 function renderJourney() {
   const card = document.getElementById('journeyCard');
@@ -679,20 +549,17 @@ function renderJourney() {
   const step = JOURNEY_STEPS[activeJourneyIndex];
   const data = step[currentLang] || step.en;
 
-  // Update map route legs
   mapSvg.querySelectorAll('.route-leg').forEach((leg) => {
     const legNum = parseInt(leg.dataset.leg, 10);
     leg.classList.toggle('is-active', legNum === activeJourneyIndex);
     leg.classList.toggle('is-passed', legNum < activeJourneyIndex);
   });
 
-  // Update map pins
   mapSvg.querySelectorAll('.map-pin').forEach((pin) => {
     const pinStep = parseInt(pin.dataset.step, 10);
     pin.classList.toggle('is-active', pinStep === step.pinStep);
   });
 
-  // Render chapter card
   const mediaHtml = step.photo
     ? `<div class="journey-photo-wrap" data-src="${step.photo}" data-caption="${data.title} (${step.year})">
          <img src="${step.photo}" alt="${data.title}" />
@@ -722,7 +589,6 @@ function renderJourney() {
     </div>
   `;
 
-  // Wire lightbox on journey photo
   const photoWrap = card.querySelector('.journey-photo-wrap');
   if (photoWrap && window._openLightbox) {
     photoWrap.addEventListener('click', () => {
@@ -743,11 +609,10 @@ function renderJourney() {
     }
   });
 
-  // Render horizontal chronological strip
   strip.innerHTML = JOURNEY_STEPS.map((s, idx) => {
     const d = s[currentLang] || s.en;
     return `
-      <button type="button" class="j-step ${idx === activeJourneyIndex ? 'is-active' : ''} ${s.future ? 'is-future' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeJourneyIndex}">
+      <button type="button" class="j-step ${idx === activeJourneyIndex ? 'is-active' : ''}" data-idx="${idx}" role="tab" aria-selected="${idx === activeJourneyIndex}">
         <span class="j-step-year">${s.shortYear}</span>
         <span class="j-step-place">${d.place}</span>
       </button>
@@ -871,7 +736,7 @@ function initModal() {
     document.body.style.overflow = '';
   }
 
-  document.querySelectorAll('.project-card').forEach((card) => {
+  document.querySelectorAll('.project-item').forEach((card) => {
     card.addEventListener('click', () => openModal(card.dataset.project));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -932,28 +797,8 @@ function initLightbox() {
 }
 
 /* =========================================================
-   REVEAL & UTILITIES
+   UTILITIES
    ========================================================= */
-function initReveal() {
-  const items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-  items.forEach((el) => io.observe(el));
-}
-
 function initUtilities() {
   const menuBtn = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
@@ -993,11 +838,9 @@ function initUtilities() {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
-  initFluidCanvas();
   initScrollFBD();
   initJourneyMap();
   initModal();
   initLightbox();
-  initReveal();
   initUtilities();
 });
