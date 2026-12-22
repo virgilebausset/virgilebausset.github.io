@@ -316,7 +316,10 @@ const PROJECT_DOSSIERS = {
         'Adapts weekly volume automatically around EPFL exam and project periods, deployed via GitHub Actions.'
       ],
       gallery: [
-        { src: 'assets/athletic-os-preview.jpg', caption: 'Live screenshot of ATHLETIC.OS running with real Garmin biometrics and Lausanne GPS tracks' }
+        { src: 'assets/athletic-os-preview.jpg', caption: 'Cockpit — Live Garmin readiness, HRV, sleep, weather, and recent Lausanne tracks' },
+        { src: 'assets/athletic-os-program.jpg', caption: 'Program — 26-week adaptive Cannes L Triathlon plan with Garmin watch export and EPFL exam weeks' },
+        { src: 'assets/athletic-os-map.jpg', caption: 'GPS Map — 295 Garmin tracks (4,049 km, +91,880 m) across Switzerland, Mediterranean, and sailing venues' },
+        { src: 'assets/athletic-os-analytics.jpg', caption: 'Analytics — Monthly volume breakdown across cycling, swimming, running, and alpine skiing' }
       ]
     },
     fr: {
@@ -333,7 +336,10 @@ const PROJECT_DOSSIERS = {
         'Adapte le volume hebdomadaire autour des périodes de partiels et projets EPFL, avec mise à jour automatique via GitHub Actions.'
       ],
       gallery: [
-        { src: 'assets/athletic-os-preview.jpg', caption: 'Capture réelle d’ATHLETIC.OS avec données Garmin et tracés GPS autour de Lausanne' }
+        { src: 'assets/athletic-os-preview.jpg', caption: 'Cockpit — Disponibilité Garmin, VFC, sommeil, météo et derniers tracés autour de Lausanne' },
+        { src: 'assets/athletic-os-program.jpg', caption: 'Programme — Plan adaptatif 26 semaines Triathlon L de Cannes avec export montre Garmin et semaines d’examens EPFL' },
+        { src: 'assets/athletic-os-map.jpg', caption: 'Carte GPS — 295 tracés Garmin (4 049 km, +91 880 m D+) entre Léman, Méditerranée et spots de voile' },
+        { src: 'assets/athletic-os-analytics.jpg', caption: 'Analytique — Répartition mensuelle du volume entre vélo, natation, course à pied et ski alpin' }
       ]
     }
   }
