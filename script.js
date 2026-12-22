@@ -11,7 +11,7 @@ const TRANSLATIONS = {
     'nav.contact': 'Contact',
 
     'hero.kicker': 'Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)',
-    'hero.lead': 'Mechanical engineering student at EPFL, working toward naval architecture and hydrofoil design.',
+    'hero.lead': 'Mechanical engineering student at <a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, working toward naval architecture and hydrofoil design.',
     'hero.body': 'I’m currently building my core foundations in mechanics, structures, materials, and thermodynamics — I haven’t taken advanced fluid mechanics courses yet, so most of my hydrofoil intuition still comes from over 10 years of competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and work heavily with AI tools to prototype personal software and speed up my workflow.',
     'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
@@ -19,7 +19,7 @@ const TRANSLATIONS = {
 
     'facts.gpaLabel': 'EPFL 1st year',
     'facts.exchangeLabel': 'Planned exchange',
-    'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
+    'facts.exchangeVal': '<a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link">Polytechnique Montréal</a> (2027–28)',
     'facts.waterLabel': 'On the water',
     'facts.waterVal': '10+ yrs racing · Nacra 15 & Wing',
 
@@ -49,7 +49,7 @@ const TRANSLATIONS = {
 
     'edu.epflRole': 'BSc in Mechanical Engineering (currently BA3)',
     'edu.epflText': 'Propaedeutic year completed with <strong>5.10 / 6.00</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, General Mechanics: 5.25, Mechanical Construction I: 5.25). Current BA3 courses cover Thermodynamics &amp; Energetics, Structural Mechanics, Electromagnetism, Materials, and Engineering Programming. Fluid mechanics courses come next.',
-    'edu.exchange': 'Planned 3rd-year exchange at Polytechnique Montréal (2027–2028).',
+    'edu.exchange': 'Planned 3rd-year exchange at <a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link">Polytechnique Montréal</a> (2027–2028).',
     'edu.bacRole': 'French Baccalauréat, Mention Très Bien',
     'edu.bacText': 'Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at 16 after two grade skips.',
 
@@ -81,12 +81,12 @@ const TRANSLATIONS = {
 
     'water.title': 'Sailing & Endurance',
     'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
-    'water.sailMeta': 'CN Sainte-Maxime · 10+ years racing',
+    'water.sailMeta': '<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> · 10+ years racing',
     'water.sailTitle': 'Competitive Sailing & Wingfoil',
-    'water.sailText': 'Started sailing at 5 and competing at 8 out of Sainte-Maxime — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at Engadinwing Silvaplana). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
+    'water.sailText': 'Started sailing at 5 and competing at 8 out of Sainte-Maxime (<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CNSM</a>) — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at <a href="https://www.engadinwind.com/" target="_blank" rel="noopener noreferrer" class="org-link">Engadinwing Silvaplana</a>). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
     'water.endMeta': 'Lausanne · Cannes',
     'water.endTitle': 'Endurance Training',
-    'water.endText': 'Started running seriously in late 2025, finished the 20 km de Lausanne and the <strong>Lausanne Marathon in 3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <strong>Cannes L-Distance Triathlon</strong> in April 2027.',
+    'water.endText': 'Started running seriously in late 2025, finished the 20 km de Lausanne and the <a href="https://www.lausanne-marathon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Lausanne Marathon</strong></a> in <strong>3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <a href="https://www.cannes-international-triathlon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Cannes L-Distance Triathlon</strong></a> in April 2027.',
 
     'contact.title': 'Contact',
     'contact.text': 'Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.',
@@ -101,7 +101,7 @@ const TRANSLATIONS = {
     'nav.contact': 'Contact',
 
     'hero.kicker': 'Lausanne, Suisse · Bachelor Génie Mécanique (2e année)',
-    'hero.lead': 'Étudiant en génie mécanique à l’EPFL, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
+    'hero.lead': 'Étudiant en génie mécanique à l’<a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
     'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique — je n’ai pas encore suivi de cours avancé de mécanique des fluides, donc mon intuition sur les foils vient surtout de plus de 10 ans de voile en compétition et de wingfoil. À côté des cours, je réalise des projets de CAO et d’ingénierie, je prépare des courses d’endurance, et je travaille beaucoup avec l’IA pour prototyper des outils personnels et aller plus vite.',
     'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
@@ -109,7 +109,7 @@ const TRANSLATIONS = {
 
     'facts.gpaLabel': 'Propédeutique EPFL',
     'facts.exchangeLabel': 'Échange prévu',
-    'facts.exchangeVal': 'Polytechnique Montréal (2027–28)',
+    'facts.exchangeVal': '<a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link">Polytechnique Montréal</a> (2027–28)',
     'facts.waterLabel': 'Sur l’eau',
     'facts.waterVal': '10+ ans de régate · Nacra 15 & Wing',
 
@@ -139,7 +139,7 @@ const TRANSLATIONS = {
 
     'edu.epflRole': 'Bachelor en Génie Mécanique (actuellement en BA3)',
     'edu.epflText': 'Année propédeutique validée à <strong>5,10 / 6,00</strong> (Analyse I : 5,5, Électricité : 5,75, Mécanique : 5,25, Construction mécanique I : 5,25). Les cours actuels de BA3 portent sur la thermodynamique, la mécanique des structures, l’électromagnétisme, les matériaux et la programmation. La mécanique des fluides arrive ensuite.',
-    'edu.exchange': 'Échange de 3e année prévu à Polytechnique Montréal (2027–2028).',
+    'edu.exchange': 'Échange de 3e année prévu à <a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link">Polytechnique Montréal</a> (2027–2028).',
     'edu.bacRole': 'Baccalauréat Général, Mention Très Bien',
     'edu.bacText': 'Spécialités Mathématiques, Physique-Chimie et option Maths Expertes. Obtenu à 16 ans après deux sauts de classe.',
 
@@ -171,12 +171,12 @@ const TRANSLATIONS = {
 
     'water.title': 'Voile & Endurance',
     'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
-    'water.sailMeta': 'CN Sainte-Maxime · 10+ ans de régate',
+    'water.sailMeta': '<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> · 10+ ans de régate',
     'water.sailTitle': 'Voile de compétition & Wingfoil',
-    'water.sailText': 'Voile dès 5 ans et compétition dès 8 ans au CN Sainte-Maxime — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’Engadinwing de Silvaplana). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
+    'water.sailText': 'Voile dès 5 ans et compétition dès 8 ans au <a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’<a href="https://www.engadinwind.com/" target="_blank" rel="noopener noreferrer" class="org-link">Engadinwing de Silvaplana</a>). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
     'water.endMeta': 'Lausanne · Cannes',
     'water.endTitle': 'Sports d’endurance',
-    'water.endText': 'Mis à la course à pied fin 2025, finisher des 20 km de Lausanne puis du <strong>Marathon de Lausanne en 3h53</strong> (oct. 2026). Je m’entraîne aujourd’hui autour de 7 séances par semaine — natation, vélo au bord du Léman et course à pied — pour le <strong>Triathlon L de Cannes</strong> en avril 2027.',
+    'water.endText': 'Mis à la course à pied fin 2025, finisher des 20 km de Lausanne puis du <a href="https://www.lausanne-marathon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Marathon de Lausanne</strong></a> en <strong>3h53</strong> (oct. 2026). Je m’entraîne aujourd’hui autour de 7 séances par semaine — natation, vélo au bord du Léman et course à pied — pour le <a href="https://www.cannes-international-triathlon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Triathlon L de Cannes</strong></a> en avril 2027.',
 
     'contact.title': 'Contact',
     'contact.text': 'Toujours partant pour échanger autour de l’architecture navale, de projets mécaniques, de voile ou d’un futur stage.',
@@ -699,7 +699,7 @@ function renderJourney() {
        </div>`
     : `<div class="journey-future-plate">
          <span class="future-badge mono">${currentLang === 'fr' ? 'PROCHAINE ÉTAPE' : 'UPCOMING EXCHANGE'}</span>
-         <div class="future-city">Polytechnique Montréal</div>
+         <div class="future-city"><a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link-title">Polytechnique Montréal <span class="ext-arrow mono">↗</span></a></div>
          <div class="future-coords mono">${step.coords}</div>
        </div>`;
 

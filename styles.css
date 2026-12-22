@@ -122,6 +122,52 @@ img {
   color: var(--blue);
 }
 
+.brand-org-link {
+  color: var(--blue);
+  transition: color var(--ease), text-decoration-color var(--ease);
+}
+
+.brand-org-link:hover {
+  color: #82C5F4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.org-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(75, 163, 227, 0.42);
+  text-underline-offset: 3px;
+  transition: color var(--ease), text-decoration-color var(--ease);
+}
+
+.org-link:hover {
+  color: var(--blue);
+  text-decoration-color: var(--blue);
+}
+
+.org-link-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  transition: color var(--ease);
+}
+
+.org-link-title .ext-arrow {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  transition: color var(--ease), transform var(--ease);
+}
+
+.org-link-title:hover {
+  color: var(--blue);
+}
+
+.org-link-title:hover .ext-arrow {
+  color: var(--blue);
+  transform: translate(1px, -1px);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
