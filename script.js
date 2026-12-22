@@ -936,6 +936,36 @@ function toggleLanguage() {
 }
 
 /* =========================================================
+   GOATCOUNTER EVENT TRACKING (Privacy-friendly, cookie-free)
+   ========================================================= */
+function trackEvent(path, title) {
+  if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+    window.goatcounter.count({ path, title, event: true });
+  }
+}
+
+function initAnalyticsEvents() {
+  document.querySelectorAll('a[href*="CV_Virgile_Bausset.pdf"]').forEach((el) => {
+    el.addEventListener('click', () => trackEvent('click/cv-pdf', 'CV PDF Click'));
+  });
+  document.querySelectorAll('a[href*="linkedin.com"]').forEach((el) => {
+    el.addEventListener('click', () => trackEvent('click/linkedin', 'LinkedIn Click'));
+  });
+  document.querySelectorAll('a[href*="github.com/Virgile2860"]').forEach((el) => {
+    el.addEventListener('click', () => trackEvent('click/github', 'GitHub Click'));
+  });
+  document.querySelectorAll('a[href*="instagram.com"]').forEach((el) => {
+    el.addEventListener('click', () => trackEvent('click/instagram', 'Instagram Click'));
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach((el) => {
+    el.addEventListener('click', () => trackEvent('click/email', 'Email Click'));
+  });
+  document.getElementById('copyEmailBtn')?.addEventListener('click', () => {
+    trackEvent('click/email-copy', 'Email Copied');
+  });
+}
+
+/* =========================================================
    PROJECT MODAL
    ========================================================= */
 function initModal() {
@@ -947,6 +977,7 @@ function initModal() {
   function openModal(projectId) {
     const dossier = PROJECT_DOSSIERS[projectId];
     if (!dossier) return;
+    trackEvent(`project/${projectId}`, `Project: ${projectId}`);
     const data = dossier[currentLang] || dossier.en;
 
     modalKicker.textContent = dossier.kicker;
@@ -1121,4 +1152,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initModal();
   initLightbox();
   initUtilities();
+  initAnalyticsEvents();
 });
