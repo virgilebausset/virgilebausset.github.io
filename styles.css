@@ -1,22 +1,20 @@
 /* =========================================================
-   VIRGILE BAUSSET — SWISS EDITORIAL / TECHNICAL MONOGRAPH
-   International Typographic Style · Matte Paper Light Mode
-   Zero gradients · Zero shadows · Zero rounded cards · Zero pills
+   VIRGILE BAUSSET — ISO TECHNICAL DRAFTING VELLUM STYLESHEET
+   Pure Swiss Grotesk · Scroll-Evolving Drafting Layer
+   Zero monospace UI clichés · Zero section numbers · Zero cards
    ========================================================= */
 
 :root {
-  --bg: #F9F9F7;
+  --bg: #F7F7F3;
   --surface: #FFFFFF;
   --ink: #111111;
-  --ink-secondary: #555555;
-  --ink-muted: #767670;
-  --rule: #E2E2DC;
-  --rule-strong: #C5C5BC;
+  --ink-secondary: #4D4D4A;
+  --ink-muted: #757570;
+  --rule: #DEDED6;
+  --rule-strong: #BDBDB3;
   --accent: #0F3D5E;
 
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
   --container: 1120px;
 }
 
@@ -43,6 +41,7 @@ body {
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
 }
 
 a {
@@ -55,19 +54,112 @@ img {
   max-width: 100%;
 }
 
-.mono {
-  font-family: var(--font-mono);
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   FIXED SCROLL-EVOLVING DRAFTING VELLUM CANVAS & ZONE RAIL
+   ========================================================= */
+.drafting-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.drawing-rail {
+  position: fixed;
+  left: 0;
+  top: 60px;
+  bottom: 0;
+  width: 26px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #AEAEA4;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  z-index: 5;
+  background: rgba(247, 247, 243, 0.55);
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
 }
 
 .container {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 36px;
 }
 
 .mt-space {
   margin-top: 44px;
+}
+
+/* =========================================================
+   DRAFTING PLATE FRAME (Registration Corner Marks)
+   ========================================================= */
+.drawing-frame {
+  position: relative;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.drawing-frame::before,
+.drawing-frame::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.drawing-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--ink);
+  border-left: 1.5px solid var(--ink);
+}
+
+.drawing-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+}
+
+.plate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.caption-main {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.caption-credit {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
 /* =========================================================
@@ -77,8 +169,10 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(249, 249, 247, 0.96);
-  border-bottom: 1px solid var(--rule);
+  background: rgba(247, 247, 243, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .nav-inner {
@@ -103,7 +197,8 @@ img {
 }
 
 .brand-sub {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
@@ -135,7 +230,7 @@ img {
 }
 
 .org-link-title .ext-arrow {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -173,26 +268,27 @@ img {
   gap: 4px;
   background: transparent;
   border: none;
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   color: var(--ink-muted);
   cursor: pointer;
 }
 
 .lang-opt.active {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nav-cv {
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--accent);
   border-bottom: 1px solid var(--accent);
   padding-bottom: 1px;
 }
 
 .nav-cv:hover {
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
 /* Mobile Menu */
@@ -243,11 +339,11 @@ img {
 }
 
 /* =========================================================
-   HERO — Swiss Grid + Scroll-Scrubbed FBD
+   HERO
    ========================================================= */
 .hero {
-  padding: 68px 0 96px;
-  border-bottom: 1px solid var(--rule);
+  padding: 68px 0 92px;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .hero-grid {
@@ -258,13 +354,14 @@ img {
 }
 
 .hero-kicker {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 4.6vw, 3.75rem);
+  font-size: clamp(2.65rem, 4.7vw, 3.85rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.03;
@@ -275,7 +372,7 @@ img {
 .hero-lead {
   font-size: 1.12rem;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.46;
   color: var(--ink);
   margin-bottom: 16px;
   max-width: 500px;
@@ -318,7 +415,7 @@ img {
 }
 
 .btn-secondary {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
   border: 1px solid var(--ink);
 }
@@ -343,6 +440,7 @@ img {
   justify-content: center;
   border: 1px solid var(--rule-strong);
   border-radius: 2px;
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink-secondary);
 }
 
@@ -356,17 +454,20 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   padding-top: 22px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .hero-facts dt {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
   margin-bottom: 4px;
 }
 
 .hero-facts dd {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--ink);
   font-weight: 500;
 }
@@ -407,95 +508,63 @@ img {
   will-change: stroke-dashoffset;
 }
 
-.hero-caption {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  margin-top: 12px;
-}
-
-.hero-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--rule-strong);
-  flex-shrink: 0;
-}
-
-.hero-caption-text {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex: 1;
-}
-
-.caption-main {
-  font-size: 0.84rem;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.caption-credit {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
 /* =========================================================
-   SECTIONS — Crisp Swiss Hairline Architecture
+   SECTIONS — Drafting Sheet Zones (No AI Section Numbers)
    ========================================================= */
 .section {
   padding: 84px 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .section-head {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 16px;
-  align-items: baseline;
-  margin-bottom: 48px;
+  margin-bottom: 46px;
 }
 
-.section-num {
-  font-size: 0.78rem;
-  color: var(--accent);
-  font-weight: 500;
+.section-head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 12px;
 }
 
 .section-title {
-  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.05rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-bottom: 6px;
+}
+
+.section-ref {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .section-intro {
   color: var(--ink-secondary);
   font-size: 0.94rem;
-  max-width: 600px;
+  max-width: 620px;
 }
 
 /* =========================================================
-   01 — PROJECTS (Flat Swiss 2×2 Grid, Hairlines, Zero Cards)
+   PROJECTS
    ========================================================= */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: 44px;
-  row-gap: 56px;
+  row-gap: 54px;
 }
 
 .project-item {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  border-top: 1px solid var(--rule);
-  padding-top: 20px;
 }
 
 .project-item:focus-visible {
@@ -505,9 +574,8 @@ img {
 
 .project-media {
   aspect-ratio: 16 / 9;
-  background: #ECECE7;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .project-media img {
@@ -519,7 +587,6 @@ img {
 .project-media-contain img {
   object-fit: contain;
   background: #FFFFFF;
-  border: 1px solid var(--rule);
   padding: 8px;
 }
 
@@ -532,13 +599,14 @@ img {
 .project-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .project-title {
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -552,7 +620,7 @@ img {
 .project-desc {
   font-size: 0.91rem;
   color: var(--ink-secondary);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   flex: 1;
 }
 
@@ -561,17 +629,19 @@ img {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--rule);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
 }
 
 .spec-inline {
   color: var(--ink-muted);
+  font-weight: 500;
 }
 
 .project-open {
   color: var(--accent);
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -581,7 +651,7 @@ img {
 }
 
 /* =========================================================
-   02 — BACKGROUND & TOOLS (Pure Typographic Grid)
+   BACKGROUND & TOOLS
    ========================================================= */
 .bg-grid {
   display: grid;
@@ -591,19 +661,20 @@ img {
 }
 
 .subhead {
-  font-size: 0.74rem;
-  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink);
-  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 22px;
 }
 
 .entry-list {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 24px;
 }
 
 .entry {
@@ -620,9 +691,10 @@ img {
 }
 
 .entry-date {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  padding-top: 3px;
+  padding-top: 2px;
 }
 
 .entry-content h4 {
@@ -651,7 +723,7 @@ img {
 
 .entry-note {
   margin-top: 8px;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--accent);
 }
 
@@ -678,17 +750,18 @@ img {
 .stack-note {
   font-size: 0.89rem;
   color: var(--ink-secondary);
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .stack-inline {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--accent);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 /* =========================================================
-   03 — INTERACTIVE NORTH ATLANTIC HYDROGRAPHIC MAP
+   NORTH ATLANTIC HYDROGRAPHIC MAP
    ========================================================= */
 .journey-shell {
   display: grid;
@@ -699,7 +772,6 @@ img {
 
 .journey-map-wrap {
   background: #F2F4F6;
-  border: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
 }
@@ -711,12 +783,12 @@ img {
 }
 
 .route-leg {
-  stroke: rgba(15, 61, 94, 0.2);
+  stroke: rgba(15, 61, 94, 0.22);
   stroke-width: 1.6;
 }
 
 .route-leg.is-passed {
-  stroke: rgba(15, 61, 94, 0.6);
+  stroke: rgba(15, 61, 94, 0.62);
   stroke-width: 2;
 }
 
@@ -761,21 +833,21 @@ img {
 }
 
 .pin-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
+  font-weight: 500;
   fill: #555E6B;
   pointer-events: none;
 }
 
 .map-pin.is-active .pin-label {
   fill: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Synchronized Chapter Dossier (Flat Hairline Frame) */
 .journey-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule-strong);
   display: flex;
   flex-direction: column;
 }
@@ -808,7 +880,8 @@ img {
 }
 
 .future-badge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.08em;
 }
@@ -820,7 +893,7 @@ img {
 }
 
 .future-coords {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -834,7 +907,8 @@ img {
 .journey-card-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--accent);
   margin-bottom: 8px;
 }
@@ -861,7 +935,7 @@ img {
 }
 
 .journey-counter {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -875,8 +949,8 @@ img {
   border: 1px solid var(--rule-strong);
   color: var(--ink);
   padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
@@ -890,13 +964,13 @@ img {
   cursor: default;
 }
 
-/* Horizontal Chronological Strip */
 .journey-strip {
   margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .j-step {
@@ -906,6 +980,7 @@ img {
   border-right: 1px solid var(--rule);
   padding: 12px 14px;
   cursor: pointer;
+  font-family: var(--font-sans);
 }
 
 .j-step:last-child {
@@ -913,7 +988,7 @@ img {
 }
 
 .j-step:hover {
-  background: #F1F1EC;
+  background: #EFEFE9;
 }
 
 .j-step.is-active {
@@ -923,20 +998,20 @@ img {
 
 .j-step-year {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.73rem;
+  font-weight: 500;
   color: var(--ink-muted);
   margin-bottom: 2px;
 }
 
 .j-step.is-active .j-step-year {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .j-step-place {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
@@ -945,7 +1020,7 @@ img {
 }
 
 /* =========================================================
-   04 — SAILING & ENDURANCE
+   SAILING & ENDURANCE
    ========================================================= */
 .story-grid {
   display: grid;
@@ -962,7 +1037,6 @@ img {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   cursor: zoom-in;
-  background: #ECECE7;
 }
 
 .story-media img {
@@ -971,15 +1045,8 @@ img {
   object-fit: cover;
 }
 
-.story-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0 14px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-  margin-bottom: 16px;
+.story-body {
+  padding-top: 16px;
 }
 
 .story-body h3 {
@@ -1018,20 +1085,11 @@ img {
   object-fit: cover;
 }
 
-.archive-item figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 8px;
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
 /* =========================================================
-   05 — CONTACT & FOOTER
+   CONTACT & ISO 7200 TITLE BLOCK (CARTOUCHE)
    ========================================================= */
 .footer {
-  padding: 76px 0 44px;
+  padding: 76px 0 48px;
 }
 
 .footer-grid {
@@ -1040,14 +1098,13 @@ img {
   gap: 56px;
   align-items: start;
   padding-bottom: 48px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .footer-title {
   font-size: 1.8rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  margin: 6px 0 10px;
+  margin-bottom: 10px;
 }
 
 .footer-text {
@@ -1067,15 +1124,16 @@ img {
   gap: 16px;
   align-items: baseline;
   padding: 16px 0;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .contact-row:last-child {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .contact-label {
   font-size: 0.74rem;
+  font-weight: 600;
   color: var(--ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1090,7 +1148,7 @@ img {
 }
 
 .contact-link {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--ink);
   font-weight: 500;
 }
@@ -1102,11 +1160,13 @@ img {
 }
 
 .copy-btn {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--rule-strong);
   border-radius: 2px;
   color: var(--ink-secondary);
-  font-size: 0.74rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
   padding: 4px 10px;
   cursor: pointer;
 }
@@ -1121,7 +1181,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
 }
 
 .profile-link {
@@ -1141,18 +1201,42 @@ img {
   color: var(--rule-strong);
 }
 
-.footer-base {
-  padding-top: 22px;
+/* ISO 7200 Engineering Drawing Title Block (Cartouche) */
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.tb-cell {
+  padding: 10px 14px;
+  border-right: 1px solid var(--rule-strong);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.74rem;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-cell:last-child {
+  border-right: none;
+}
+
+.tb-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
+.tb-val {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 /* =========================================================
-   PROJECT MODAL (Flat Swiss Paper Sheet)
+   PROJECT MODAL
    ========================================================= */
 .modal-backdrop {
   position: fixed;
@@ -1190,7 +1274,8 @@ img {
 }
 
 .modal-kicker {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -1230,8 +1315,8 @@ img {
 .modal-specs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
   margin-bottom: 22px;
 }
 
@@ -1247,16 +1332,18 @@ img {
 }
 
 .spec-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
   margin-bottom: 3px;
 }
 
 .spec-value {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .modal-list {
@@ -1288,7 +1375,7 @@ img {
 }
 
 .modal-fig {
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   background: var(--bg);
 }
 
@@ -1305,8 +1392,7 @@ img {
 .modal-fig figcaption {
   padding: 10px 14px;
   border-top: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--ink-muted);
 }
 
@@ -1358,13 +1444,19 @@ img {
 }
 
 .lightbox-figure figcaption {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   color: #D4D4CE;
 }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
+@media (max-width: 1220px) {
+  .drawing-rail {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .bg-grid,
@@ -1391,6 +1483,19 @@ img {
   .j-step:nth-child(3) {
     border-bottom: 1px solid var(--rule);
   }
+
+  .title-block {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tb-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .tb-cell:nth-child(1),
+  .tb-cell:nth-child(2) {
+    border-bottom: 1px solid var(--rule-strong);
+  }
 }
 
 @media (max-width: 720px) {
@@ -1414,19 +1519,32 @@ img {
     padding: 60px 0;
   }
 
-  .section-head {
-    grid-template-columns: 1fr;
+  .section-head-top {
+    flex-direction: column;
     gap: 4px;
-    margin-bottom: 32px;
   }
 
   .hero-facts,
   .projects-grid,
   .story-grid,
   .archive-strip,
-  .modal-specs {
+  .modal-specs,
+  .title-block {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .title-block {
+    gap: 0;
+  }
+
+  .tb-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tb-cell:last-child {
+    border-bottom: none;
   }
 
   .spec-cell {

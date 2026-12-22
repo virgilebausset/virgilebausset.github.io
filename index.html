@@ -36,16 +36,28 @@
   </script>
 
   <!-- Minimalist inline SVG favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F3D5E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23F9F9F7'%3EVB%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F3D5E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='600' fill='%23F7F7F3'%3EVB%3C/text%3E%3C/svg%3E" />
 
-  <!-- Swiss Editorial Typography: IBM Plex Sans + IBM Plex Mono -->
+  <!-- Pure Swiss ISO Technical Grotesk: IBM Plex Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll-evolving Technical Drafting Vellum Background Canvas -->
+  <canvas class="drafting-canvas" id="draftingCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle ISO 7200 Left Margin Drawing Zone Rail (Desktop) -->
+  <div class="drawing-rail" aria-hidden="true">
+    <span>A</span>
+    <span>B</span>
+    <span>C</span>
+    <span>D</span>
+    <span>E</span>
+  </div>
+
   <!-- =========================================================
        NAVIGATION
        ========================================================= -->
@@ -53,7 +65,7 @@
     <div class="container nav-inner">
       <div class="brand">
         <a href="#top" class="brand-name" aria-label="Virgile Bausset">Virgile Bausset</a>
-        <span class="brand-sub mono">
+        <span class="brand-sub">
           <a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="brand-org-link" title="EPFL">EPFL</a>
           ·
           <a href="https://www.epfl.ch/schools/sti/education/mechanical-engineering/" target="_blank" rel="noopener noreferrer" class="brand-org-link" title="EPFL Mechanical Engineering">GM</a>
@@ -69,13 +81,13 @@
 
         <span class="nav-divider" aria-hidden="true"></span>
 
-        <button class="lang-toggle mono" id="langToggle" type="button" aria-label="Switch language">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
           <span class="lang-opt active" data-lang="en">EN</span>
           <span class="lang-sep">/</span>
           <span class="lang-opt" data-lang="fr">FR</span>
         </button>
 
-        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv mono">CV (PDF) ↗</a>
+        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv">CV (PDF) ↗</a>
       </nav>
 
       <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -91,25 +103,25 @@
       <a href="#water" class="mobile-link" data-i18n="nav.water">Sailing &amp; Sport</a>
       <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
       <div class="mobile-actions">
-        <button class="lang-toggle mono" id="langToggleMobile" type="button">
+        <button class="lang-toggle" id="langToggleMobile" type="button">
           <span class="lang-opt active" data-lang="en">EN</span>
           <span class="lang-sep">/</span>
           <span class="lang-opt" data-lang="fr">FR</span>
         </button>
-        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv mono">CV (PDF) ↗</a>
+        <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv">CV (PDF) ↗</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="sheet-main">
     <!-- =========================================================
-         HERO — Swiss Editorial Grid + Scroll-Scrubbed Wingfoil FBD
+         HERO — Technical Drafting Plate + Scroll-Scrubbed FBD
          ========================================================= -->
     <section class="hero" id="heroSection">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker mono" data-i18n="hero.kicker">Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)</p>
+            <p class="hero-kicker" data-i18n="hero.kicker">Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)</p>
 
             <h1 class="hero-title">Virgile Bausset</h1>
 
@@ -146,137 +158,124 @@
               </div>
             </div>
 
-            <!-- Swiss grid facts row -->
+            <!-- Drafting data strip -->
             <dl class="hero-facts">
               <div>
-                <dt class="mono" data-i18n="facts.gpaLabel">EPFL 1st year</dt>
-                <dd class="mono">5.10 / 6.00</dd>
+                <dt data-i18n="facts.gpaLabel">EPFL 1st year</dt>
+                <dd class="num">5.10 / 6.00</dd>
               </div>
               <div>
-                <dt class="mono" data-i18n="facts.exchangeLabel">Planned exchange</dt>
+                <dt data-i18n="facts.exchangeLabel">Planned exchange</dt>
                 <dd data-i18n="facts.exchangeVal"><a href="https://www.polymtl.ca/" target="_blank" rel="noopener noreferrer" class="org-link">Polytechnique Montréal</a> (2027–28)</dd>
               </div>
               <div>
-                <dt class="mono" data-i18n="facts.waterLabel">On the water</dt>
+                <dt data-i18n="facts.waterLabel">On the water</dt>
                 <dd data-i18n="facts.waterVal">10+ yrs racing · Nacra 15 &amp; Wing</dd>
               </div>
             </dl>
           </div>
 
-          <!-- Scroll-Scrubbed Technical Free-Body Diagram Plate -->
+          <!-- Scroll-Scrubbed Technical Free-Body Diagram Plate (clean drawing frame, no tiny avatar) -->
           <figure class="hero-media">
-            <div class="fbd-stage" id="fbdStage">
-              <img
-                src="assets/wingfoil-foil.jpg"
-                alt="Virgile Bausset in steady wingfoil flight on Lake Silvaplana"
-                class="hero-photo"
-              />
+            <div class="drawing-frame">
+              <div class="fbd-stage" id="fbdStage">
+                <img
+                  src="assets/wingfoil-foil.jpg"
+                  alt="Virgile Bausset in steady wingfoil flight on Lake Silvaplana"
+                  class="hero-photo"
+                />
 
-              <!-- Physically rigorous Steady-Flight Free-Body Diagram SVG (1440x810 aligned to photo) -->
-              <svg
-                class="fbd-svg"
-                id="fbdSvg"
-                viewBox="0 0 1440 810"
-                preserveAspectRatio="xMidYMid slice"
-                aria-label="Scroll-driven steady-flight wingfoil Free-Body Diagram"
-              >
-                <!-- Subtle dark drafting scrim so white/ice vectors stay razor sharp over bright water -->
-                <rect class="fbd-scrim" id="fbdScrim" width="1440" height="810" fill="#0B141E" opacity="0" />
+                <!-- Physically rigorous Steady-Flight Free-Body Diagram SVG (1440x810 aligned to photo) -->
+                <svg
+                  class="fbd-svg"
+                  id="fbdSvg"
+                  viewBox="0 0 1440 810"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-label="Scroll-driven steady-flight wingfoil Free-Body Diagram"
+                >
+                  <rect class="fbd-scrim" id="fbdScrim" width="1440" height="810" fill="#0B141E" opacity="0" />
 
-                <!-- STAGE 1: Waterline datum, ride height h, heading velocity v -->
-                <g class="fbd-layer" data-start="0.02" data-end="0.38">
-                  <line class="fbd-draw" x1="80" y1="784" x2="1360" y2="784" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 8" opacity="0.9" />
-                  <line class="fbd-draw" x1="650" y1="708" x2="960" y2="708" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.75" />
-                  <line class="fbd-draw" x1="940" y1="708" x2="940" y2="784" stroke="#FFFFFF" stroke-width="2" />
-                  <line class="fbd-draw" x1="930" y1="708" x2="950" y2="708" stroke="#FFFFFF" stroke-width="2" />
-                  <line class="fbd-draw" x1="930" y1="784" x2="950" y2="784" stroke="#FFFFFF" stroke-width="2" />
-                  <!-- Velocity vector v (heading LEFT) -->
-                  <line class="fbd-draw" x1="330" y1="92" x2="140" y2="92" stroke="#FFFFFF" stroke-width="2.6" />
-                  <polyline class="fbd-draw" points="164,80 140,92 164,104" fill="none" stroke="#FFFFFF" stroke-width="2.6" />
-                </g>
+                  <!-- STAGE 1: Waterline datum, ride height h, heading velocity v -->
+                  <g class="fbd-layer" data-start="0.02" data-end="0.38">
+                    <line class="fbd-draw" x1="80" y1="784" x2="1360" y2="784" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 8" opacity="0.9" />
+                    <line class="fbd-draw" x1="650" y1="708" x2="960" y2="708" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.75" />
+                    <line class="fbd-draw" x1="940" y1="708" x2="940" y2="784" stroke="#FFFFFF" stroke-width="2" />
+                    <line class="fbd-draw" x1="930" y1="708" x2="950" y2="708" stroke="#FFFFFF" stroke-width="2" />
+                    <line class="fbd-draw" x1="930" y1="784" x2="950" y2="784" stroke="#FFFFFF" stroke-width="2" />
+                    <line class="fbd-draw" x1="330" y1="92" x2="140" y2="92" stroke="#FFFFFF" stroke-width="2.6" />
+                    <polyline class="fbd-draw" points="164,80 140,92 164,104" fill="none" stroke="#FFFFFF" stroke-width="2.6" />
+                  </g>
 
-                <g class="fbd-label" data-start="0.18" data-end="0.42">
-                  <text x="1215" y="772" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="22">z = 0 (WL)</text>
-                  <text x="960" y="754" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="22">h</text>
-                  <text x="145" y="70" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="500">v (heading)</text>
-                </g>
+                  <g class="fbd-label" data-start="0.18" data-end="0.42">
+                    <text x="1220" y="772" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="22" font-weight="500">z = 0 (WL)</text>
+                    <text x="960" y="754" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="22" font-weight="500">h</text>
+                    <text x="145" y="70" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="22" font-weight="500">v (heading)</text>
+                  </g>
 
-                <!-- STAGE 2: Force Centers (CE_w, CG, CE_f) & True Force Vectors -->
-                <g class="fbd-layer" data-start="0.22" data-end="0.74">
-                  <!-- CE_w (Wing Center of Effort at x=518, y=365) -->
-                  <circle class="fbd-draw" cx="518" cy="365" r="9" fill="none" stroke="#93C5FD" stroke-width="2.5" />
-                  <!-- Driving thrust T_w (LEFT, solid) -->
-                  <line class="fbd-draw" x1="518" y1="365" x2="290" y2="365" stroke="#FFFFFF" stroke-width="3.2" />
-                  <polyline class="fbd-draw" points="314,353 290,365 314,377" fill="none" stroke="#FFFFFF" stroke-width="3.2" />
-                  <!-- Vertical aerodynamic component L_w (UP, solid) -->
-                  <line class="fbd-draw" x1="518" y1="365" x2="518" y2="215" stroke="#FFFFFF" stroke-width="2.8" />
-                  <polyline class="fbd-draw" points="507,238 518,215 529,238" fill="none" stroke="#FFFFFF" stroke-width="2.8" />
-                  <!-- Resultant F_aero (DASHED & lower opacity so T_w + L_w are clearly not double-counted) -->
-                  <line class="fbd-draw" x1="518" y1="365" x2="290" y2="215" stroke="#93C5FD" stroke-width="2.2" stroke-dasharray="8 7" opacity="0.68" />
-                  <polyline class="fbd-draw" points="315,216 290,215 303,237" fill="none" stroke="#93C5FD" stroke-width="2.2" opacity="0.68" />
+                  <!-- STAGE 2: Force Centers (CE_w, CG, CE_f) & True Force Vectors -->
+                  <g class="fbd-layer" data-start="0.22" data-end="0.74">
+                    <circle class="fbd-draw" cx="518" cy="365" r="9" fill="none" stroke="#93C5FD" stroke-width="2.5" />
+                    <line class="fbd-draw" x1="518" y1="365" x2="290" y2="365" stroke="#FFFFFF" stroke-width="3.2" />
+                    <polyline class="fbd-draw" points="314,353 290,365 314,377" fill="none" stroke="#FFFFFF" stroke-width="3.2" />
+                    <line class="fbd-draw" x1="518" y1="365" x2="518" y2="215" stroke="#FFFFFF" stroke-width="2.8" />
+                    <polyline class="fbd-draw" points="507,238 518,215 529,238" fill="none" stroke="#FFFFFF" stroke-width="2.8" />
+                    <!-- Resultant F_aero (dashed, lower opacity) -->
+                    <line class="fbd-draw" x1="518" y1="365" x2="290" y2="215" stroke="#93C5FD" stroke-width="2.2" stroke-dasharray="8 7" opacity="0.68" />
+                    <polyline class="fbd-draw" points="315,216 290,215 303,237" fill="none" stroke="#93C5FD" stroke-width="2.2" opacity="0.68" />
 
-                  <!-- Aerodynamic drag D_a on rider/rig (RIGHT, opposing heading v!) -->
-                  <line class="fbd-draw" x1="875" y1="355" x2="1038" y2="355" stroke="#FFFFFF" stroke-width="3" />
-                  <polyline class="fbd-draw" points="1014,344 1038,355 1014,366" fill="none" stroke="#FFFFFF" stroke-width="3" />
+                    <!-- Aerodynamic drag D_a on rider/rig (RIGHT, opposing heading v) -->
+                    <line class="fbd-draw" x1="875" y1="355" x2="1038" y2="355" stroke="#FFFFFF" stroke-width="3" />
+                    <polyline class="fbd-draw" points="1014,344 1038,355 1014,366" fill="none" stroke="#FFFFFF" stroke-width="3" />
 
-                  <!-- CG (Rider + Board Mass Center at x=855, y=455) -->
-                  <circle class="fbd-draw" cx="855" cy="455" r="10" fill="none" stroke="#FBBF24" stroke-width="2.6" />
-                  <line class="fbd-draw" x1="845" y1="455" x2="865" y2="455" stroke="#FBBF24" stroke-width="2" />
-                  <line class="fbd-draw" x1="855" y1="445" x2="855" y2="465" stroke="#FBBF24" stroke-width="2" />
-                  <!-- Weight W = m·g (DOWN) -->
-                  <line class="fbd-draw" x1="855" y1="466" x2="855" y2="665" stroke="#FBBF24" stroke-width="3.4" />
-                  <polyline class="fbd-draw" points="843,641 855,665 867,641" fill="none" stroke="#FBBF24" stroke-width="3.4" />
+                    <!-- CG & Weight W = m·g -->
+                    <circle class="fbd-draw" cx="855" cy="455" r="10" fill="none" stroke="#FBBF24" stroke-width="2.6" />
+                    <line class="fbd-draw" x1="845" y1="455" x2="865" y2="455" stroke="#FBBF24" stroke-width="2" />
+                    <line class="fbd-draw" x1="855" y1="445" x2="855" y2="465" stroke="#FBBF24" stroke-width="2" />
+                    <line class="fbd-draw" x1="855" y1="466" x2="855" y2="665" stroke="#FBBF24" stroke-width="3.4" />
+                    <polyline class="fbd-draw" points="843,641 855,665 867,641" fill="none" stroke="#FBBF24" stroke-width="3.4" />
 
-                  <!-- CE_f (Hydrofoil Center of Effort at x=778, y=780) -->
-                  <circle class="fbd-draw" cx="778" cy="780" r="9" fill="none" stroke="#93C5FD" stroke-width="2.5" />
-                  <!-- Hydrodynamic lift L_f (UP along mast) -->
-                  <line class="fbd-draw" x1="778" y1="770" x2="778" y2="545" stroke="#93C5FD" stroke-width="3.6" />
-                  <polyline class="fbd-draw" points="766,569 778,545 790,569" fill="none" stroke="#93C5FD" stroke-width="3.6" />
-                  <!-- Hydrodynamic drag D_h (RIGHT, opposing v) -->
-                  <line class="fbd-draw" x1="788" y1="780" x2="968" y2="780" stroke="#FFFFFF" stroke-width="3" />
-                  <polyline class="fbd-draw" points="944,769 968,780 944,791" fill="none" stroke="#FFFFFF" stroke-width="3" />
+                    <!-- CE_f, Hydrodynamic lift L_f & drag D_h -->
+                    <circle class="fbd-draw" cx="778" cy="780" r="9" fill="none" stroke="#93C5FD" stroke-width="2.5" />
+                    <line class="fbd-draw" x1="778" y1="770" x2="778" y2="545" stroke="#93C5FD" stroke-width="3.6" />
+                    <polyline class="fbd-draw" points="766,569 778,545 790,569" fill="none" stroke="#93C5FD" stroke-width="3.6" />
+                    <line class="fbd-draw" x1="788" y1="780" x2="968" y2="780" stroke="#FFFFFF" stroke-width="3" />
+                    <polyline class="fbd-draw" points="944,769 968,780 944,791" fill="none" stroke="#FFFFFF" stroke-width="3" />
 
-                  <!-- Longitudinal pitch moment arm d_x between CE_f and CG -->
-                  <line class="fbd-draw" x1="778" y1="455" x2="844" y2="455" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.85" />
-                  <line class="fbd-draw" x1="778" y1="444" x2="778" y2="540" stroke="#FFFFFF" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.6" />
-                </g>
+                    <!-- Longitudinal pitch arm d_x -->
+                    <line class="fbd-draw" x1="778" y1="455" x2="844" y2="455" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.85" />
+                    <line class="fbd-draw" x1="778" y1="444" x2="778" y2="540" stroke="#FFFFFF" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.6" />
+                  </g>
 
-                <g class="fbd-label" data-start="0.48" data-end="0.82">
-                  <text x="275" y="348" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">T_w</text>
-                  <text x="534" y="232" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">L_w</text>
-                  <text x="265" y="198" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="21" opacity="0.85">F_aero (res.)</text>
-                  <text x="536" y="392" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="20">CE_w</text>
+                  <g class="fbd-label" data-start="0.48" data-end="0.82">
+                    <text x="275" y="348" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600">T_w</text>
+                    <text x="534" y="232" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600">L_w</text>
+                    <text x="265" y="198" fill="#93C5FD" font-family="IBM Plex Sans, sans-serif" font-size="21" opacity="0.88">F_aero (res.)</text>
+                    <text x="536" y="392" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="20">CE_w</text>
+                    <text x="1050" y="362" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600">D_a</text>
+                    <text x="876" y="452" fill="#FBBF24" font-family="IBM Plex Sans, sans-serif" font-size="21" font-weight="600">CG</text>
+                    <text x="874" y="655" fill="#FBBF24" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600">W = m·g</text>
+                    <text x="795" y="438" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="19">d_x</text>
+                    <text x="712" y="565" fill="#93C5FD" font-family="IBM Plex Sans, sans-serif" font-size="25" font-weight="600">L_f</text>
+                    <text x="976" y="772" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="600">D_h</text>
+                    <text x="698" y="770" fill="#FFFFFF" font-family="IBM Plex Sans, sans-serif" font-size="20">CE_f</text>
+                  </g>
 
-                  <!-- Aerodynamic drag D_a label -->
-                  <text x="1050" y="362" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">D_a</text>
-
-                  <text x="876" y="452" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600">CG</text>
-                  <text x="874" y="655" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">W = m·g</text>
-                  <text x="795" y="438" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="19">d_x</text>
-
-                  <text x="712" y="565" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="25" font-weight="600">L_f</text>
-                  <text x="976" y="772" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">D_h</text>
-                  <text x="698" y="770" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="20">CE_f</text>
-                </g>
-
-                <!-- STAGE 3: Crisp Swiss Paper Equilibrium Equations Plate -->
-                <g class="fbd-label" data-start="0.72" data-end="0.98">
-                  <rect x="44" y="592" width="406" height="164" fill="rgba(249, 249, 247, 0.94)" stroke="#111111" stroke-width="1.6" />
-                  <text x="66" y="628" fill="#0F3D5E" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600">STEADY FOILING EQUILIBRIUM</text>
-                  <line x1="66" y1="642" x2="426" y2="642" stroke="#D2D2CA" stroke-width="1.2" />
-                  <text x="66" y="674" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="19">ΣF_x = 0  →  T_w = D_h + D_a</text>
-                  <text x="66" y="705" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="19">ΣF_z = 0  →  L_f + L_w = m·g</text>
-                  <text x="66" y="736" fill="#0F3D5E" font-family="IBM Plex Mono, monospace" font-size="19">ΣM_G = 0  →  Pitch trim</text>
-                </g>
-              </svg>
+                  <!-- STAGE 3: Crisp Swiss Drafting Equilibrium Plate -->
+                  <g class="fbd-label" data-start="0.72" data-end="0.98">
+                    <rect x="44" y="592" width="406" height="164" fill="rgba(247, 247, 243, 0.95)" stroke="#111111" stroke-width="1.6" />
+                    <text x="66" y="628" fill="#0F3D5E" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600" letter-spacing="1.2">STEADY FOILING EQUILIBRIUM</text>
+                    <line x1="66" y1="642" x2="426" y2="642" stroke="#D0D0C8" stroke-width="1.2" />
+                    <text x="66" y="674" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="500">ΣF_x = 0  →  T_w = D_h + D_a</text>
+                    <text x="66" y="705" fill="#111111" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="500">ΣF_z = 0  →  L_f + L_w = m·g</text>
+                    <text x="66" y="736" fill="#0F3D5E" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="500">ΣM_G = 0  →  Pitch trim</text>
+                  </g>
+                </svg>
+              </div>
             </div>
 
-            <figcaption class="hero-caption">
-              <img src="assets/profile.jpg" alt="Virgile Bausset portrait" class="hero-avatar" />
-              <div class="hero-caption-text">
-                <span class="caption-main" data-i18n="hero.captionMain">Lake Silvaplana · Wingfoil</span>
-                <span class="caption-credit mono">© Sailing Energy</span>
-              </div>
+            <figcaption class="plate-caption">
+              <span class="caption-main" data-i18n="hero.captionMain">Lake Silvaplana · Wingfoil</span>
+              <span class="caption-credit">© Sailing Energy</span>
             </figcaption>
           </figure>
         </div>
@@ -284,24 +283,24 @@
     </section>
 
     <!-- =========================================================
-         01 — SELECTED PROJECTS
+         SELECTED PROJECTS
          ========================================================= -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head">
-          <span class="section-num mono">01</span>
-          <div>
+          <div class="section-head-top">
             <h2 class="section-title" data-i18n="projects.title">Selected Projects</h2>
-            <p class="section-intro" data-i18n="projects.intro">
-              Engineering coursework from EPFL and personal builds.
-            </p>
+            <span class="section-ref" data-i18n="projects.ref">CAD · Computation · Systems</span>
           </div>
+          <p class="section-intro" data-i18n="projects.intro">
+            Engineering coursework from EPFL and personal builds.
+          </p>
         </div>
 
         <div class="projects-grid">
-          <!-- 01: Spiral-Spring Vehicle -->
+          <!-- Spiral-Spring Vehicle -->
           <article class="project-item" data-project="spring-vehicle" tabindex="0" role="button" aria-label="Open Spiral-Spring Powered Vehicle details">
-            <div class="project-media">
+            <div class="drawing-frame project-media">
               <img
                 src="assets/catia-spring-vehicle.jpg"
                 alt="CATIA V5 3D assembly of the spiral-spring powered vehicle"
@@ -309,7 +308,7 @@
               />
             </div>
             <div class="project-body">
-              <div class="project-meta mono">
+              <div class="project-meta num">
                 <span>EPFL ME-102</span>
                 <span>2026</span>
               </div>
@@ -317,16 +316,16 @@
               <p class="project-desc" data-i18n="p1.desc">
                 Full 3D CAD assembly in CATIA V5 for a 4-person mechanical design project: a 4.7 kg vehicle driven solely by a spiral torsion spring (~22 km/h theoretical top speed), using standard bearings and a freewheel clutch.
               </p>
-              <div class="project-footer mono">
+              <div class="project-footer">
                 <span class="spec-inline">CATIA V5 · Kinematics · Team of 4</span>
                 <span class="project-open" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- 02: Binairo OCR & Solver -->
+          <!-- Binairo OCR & Solver -->
           <article class="project-item" data-project="binairo-ocr" tabindex="0" role="button" aria-label="Open Binairo OCR and Solver details">
-            <div class="project-media">
+            <div class="drawing-frame project-media">
               <img
                 src="assets/binairo-preview.jpg"
                 alt="OCR.c 2D convolution snippet and solved Binairo 8x8 PDF grid"
@@ -334,7 +333,7 @@
               />
             </div>
             <div class="project-body">
-              <div class="project-meta mono">
+              <div class="project-meta num">
                 <span>EPFL ME-213</span>
                 <span>2026</span>
               </div>
@@ -342,16 +341,16 @@
               <p class="project-desc" data-i18n="p2.desc">
                 Multi-language engineering programming project (team of 4): LabVIEW segments grid images into binary cells, a C program runs 32×32 bitmap convolution OCR, and MATLAB solves the puzzle and exports a clean PDF.
               </p>
-              <div class="project-footer mono">
+              <div class="project-footer">
                 <span class="spec-inline">C · LabVIEW · MATLAB</span>
                 <span class="project-open" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- 03: Desalination & Water Geopolitics -->
+          <!-- Desalination & Water Geopolitics -->
           <article class="project-item" data-project="desalination-shs" tabindex="0" role="button" aria-label="Open Renewable Desalination details">
-            <div class="project-media project-media-contain">
+            <div class="drawing-frame project-media project-media-contain">
               <img
                 src="assets/shs-desalination-infographic.jpg"
                 alt="EPFL SHS infographic on solar-powered desalination in the Middle East"
@@ -359,7 +358,7 @@
               />
             </div>
             <div class="project-body">
-              <div class="project-meta mono">
+              <div class="project-meta num">
                 <span>EPFL SHS HUM-293</span>
                 <span>2026</span>
               </div>
@@ -367,16 +366,16 @@
               <p class="project-desc" data-i18n="p3.desc">
                 Interdisciplinary study on transitioning Middle Eastern desalination from thermal fossil plants to solar-powered reverse osmosis (SWRO), comparing energy consumption, brine management, and regional resilience.
               </p>
-              <div class="project-footer mono">
+              <div class="project-footer">
                 <span class="spec-inline">Energy Systems · LaTeX · Infographic</span>
                 <span class="project-open" data-i18n="projects.readMore">Details →</span>
               </div>
             </div>
           </article>
 
-          <!-- 04: ATHLETIC.OS -->
+          <!-- ATHLETIC.OS -->
           <article class="project-item" data-project="athletic-os" tabindex="0" role="button" aria-label="Open ATHLETIC.OS details">
-            <div class="project-media">
+            <div class="drawing-frame project-media">
               <img
                 src="assets/athletic-os-preview.jpg"
                 alt="ATHLETIC.OS live triathlon dashboard syncing Garmin metrics and GPS tracks"
@@ -384,7 +383,7 @@
               />
             </div>
             <div class="project-body">
-              <div class="project-meta mono">
+              <div class="project-meta num">
                 <span data-i18n="p4.meta">Personal · AI-Assisted Build</span>
                 <span>2026</span>
               </div>
@@ -392,7 +391,7 @@
               <p class="project-desc" data-i18n="p4.desc">
                 Personal web &amp; mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.
               </p>
-              <div class="project-footer mono">
+              <div class="project-footer">
                 <span class="spec-inline" data-i18n="p4.specs">AI-Assisted · Garmin .FIT · Python / PWA</span>
                 <span class="project-open" data-i18n="projects.readMore">Details →</span>
               </div>
@@ -403,30 +402,29 @@
     </section>
 
     <!-- =========================================================
-         02 — BACKGROUND & TOOLS
+         BACKGROUND & TOOLS
          ========================================================= -->
     <section class="section" id="background">
       <div class="container">
         <div class="section-head">
-          <span class="section-num mono">02</span>
-          <div>
+          <div class="section-head-top">
             <h2 class="section-title" data-i18n="bg.title">Background &amp; Tools</h2>
-            <p class="section-intro" data-i18n="bg.intro">
-              Academic progress, hands-on experience, and a clear distinction between core EPFL coursework and AI-assisted prototyping.
-            </p>
+            <span class="section-ref" data-i18n="bg.ref">Education · Field · Methods</span>
           </div>
+          <p class="section-intro" data-i18n="bg.intro">
+            Academic progress, hands-on experience, and a clear distinction between core EPFL coursework and AI-assisted prototyping.
+          </p>
         </div>
 
         <div class="bg-grid">
-          <!-- Left: Education & Experience -->
           <div class="bg-column">
-            <h3 class="subhead mono" data-i18n="bg.eduHead">Education</h3>
+            <h3 class="subhead" data-i18n="bg.eduHead">Education</h3>
 
             <div class="entry-list">
               <div class="entry">
-                <div class="entry-date mono">2025 — 2028</div>
+                <div class="entry-date num">2025 — 2028</div>
                 <div class="entry-content">
-                  <h4><a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link-title">EPFL — École Polytechnique Fédérale de Lausanne <span class="ext-arrow mono">↗</span></a></h4>
+                  <h4><a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link-title">EPFL — École Polytechnique Fédérale de Lausanne <span class="ext-arrow">↗</span></a></h4>
                   <p class="entry-role" data-i18n="edu.epflRole">BSc in Mechanical Engineering (currently BA3)</p>
                   <p class="entry-text" data-i18n="edu.epflText">
                     Propaedeutic year completed with <strong>5.10 / 6.00</strong> (Analysis I: 5.5, Electrical Eng.: 5.75, General Mechanics: 5.25, Mechanical Construction I: 5.25). Current BA3 courses cover Thermodynamics &amp; Energetics, Structural Mechanics, Electromagnetism, Materials, and Engineering Programming. Fluid mechanics courses come next.
@@ -438,9 +436,9 @@
               </div>
 
               <div class="entry">
-                <div class="entry-date mono">2022 — 2025</div>
+                <div class="entry-date num">2022 — 2025</div>
                 <div class="entry-content">
-                  <h4><a href="https://www.institut-stanislas.fr/" target="_blank" rel="noopener noreferrer" class="org-link-title">Lycée Institut Stanislas — Saint-Raphaël <span class="ext-arrow mono">↗</span></a></h4>
+                  <h4><a href="https://www.institut-stanislas.fr/" target="_blank" rel="noopener noreferrer" class="org-link-title">Lycée Institut Stanislas — Saint-Raphaël <span class="ext-arrow">↗</span></a></h4>
                   <p class="entry-role" data-i18n="edu.bacRole">French Baccalauréat, Mention Très Bien</p>
                   <p class="entry-text" data-i18n="edu.bacText">
                     Mathematics, Physics-Chemistry, and Expert Mathematics option. Graduated at 16 after two grade skips.
@@ -449,13 +447,13 @@
               </div>
             </div>
 
-            <h3 class="subhead mono mt-space" data-i18n="bg.expHead">Experience</h3>
+            <h3 class="subhead mt-space" data-i18n="bg.expHead">Experience</h3>
 
             <div class="entry-list">
               <div class="entry">
-                <div class="entry-date mono" data-i18n="exp.cnsmDate">Jul–Aug 2024</div>
+                <div class="entry-date num" data-i18n="exp.cnsmDate">Jul–Aug 2024</div>
                 <div class="entry-content">
-                  <h4><a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link-title">Club Nautique de Sainte-Maxime <span class="ext-arrow mono">↗</span></a></h4>
+                  <h4><a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link-title">Club Nautique de Sainte-Maxime <span class="ext-arrow">↗</span></a></h4>
                   <p class="entry-role" data-i18n="exp.cnsmRole">Assistant Sailing Instructor</p>
                   <p class="entry-text" data-i18n="exp.cnsmText">
                     Helped run summer sailing camps, fleet rigging, on-water safety, and coaching younger sailors.
@@ -464,9 +462,9 @@
               </div>
 
               <div class="entry">
-                <div class="entry-date mono" data-i18n="exp.thalesDate">Oct 2021</div>
+                <div class="entry-date num" data-i18n="exp.thalesDate">Oct 2021</div>
                 <div class="entry-content">
-                  <h4><a href="https://www.thalesaleniaspace.com/" target="_blank" rel="noopener noreferrer" class="org-link-title">Thales Alenia Space — Cannes <span class="ext-arrow mono">↗</span></a></h4>
+                  <h4><a href="https://www.thalesaleniaspace.com/" target="_blank" rel="noopener noreferrer" class="org-link-title">Thales Alenia Space — Cannes <span class="ext-arrow">↗</span></a></h4>
                   <p class="entry-role" data-i18n="exp.thalesRole">Observation Intern</p>
                   <p class="entry-text" data-i18n="exp.thalesText">
                     One-week observation across satellite control centers, cleanrooms, and assembly zones, followed by a written report.
@@ -476,15 +474,14 @@
             </div>
           </div>
 
-          <!-- Right: Honest Technical & AI Breakdown (Pure Hairline Rules, Zero Pills) -->
           <div class="bg-column">
-            <h3 class="subhead mono" data-i18n="bg.toolsHead">Tools &amp; How I Work</h3>
+            <h3 class="subhead" data-i18n="bg.toolsHead">Tools &amp; How I Work</h3>
 
             <div class="stack-list">
               <div class="stack-row">
                 <h4 data-i18n="stack.epflTitle">Core EPFL Tools</h4>
                 <p class="stack-note" data-i18n="stack.epflNote">Tools used directly in courses, labs, and graded projects.</p>
-                <p class="stack-inline mono">CATIA V5 · MATLAB · C · LabVIEW · LaTeX</p>
+                <p class="stack-inline">CATIA V5 · MATLAB · C · LabVIEW · LaTeX</p>
               </div>
 
               <div class="stack-row">
@@ -492,18 +489,18 @@
                 <p class="stack-note" data-i18n="stack.aiNote">
                   I work extensively with AI coding agents and LLMs (including local models on Apple Silicon) to build functional personal tools — like ATHLETIC.OS, macOS utilities, and calculation scripts — in Python, JavaScript, and Swift. I am not a full-time software developer; I use AI as a force multiplier to prototype and iterate quickly while keeping engineering checks manual.
                 </p>
-                <p class="stack-inline mono" data-i18n="stack.aiInline">AI Coding Agents · Rapid Prototyping · Python / JS / Swift (via AI) · Git</p>
+                <p class="stack-inline" data-i18n="stack.aiInline">AI Coding Agents · Rapid Prototyping · Python / JS / Swift (via AI) · Git</p>
               </div>
 
               <div class="stack-row">
                 <h4 data-i18n="stack.seaTitle">Maritime &amp; Seamanship</h4>
                 <p class="stack-note" data-i18n="stack.seaNote">Practical boat-handling and maintenance built over 10+ years of sailing.</p>
-                <p class="stack-inline mono" data-i18n="stack.seaInline">French Coastal License · Sail Trim &amp; Repair · Splicing &amp; Rigging · Marine Weather</p>
+                <p class="stack-inline" data-i18n="stack.seaInline">French Coastal License · Sail Trim &amp; Repair · Splicing &amp; Rigging · Marine Weather</p>
               </div>
 
               <div class="stack-row">
                 <h4 data-i18n="stack.langTitle">Languages</h4>
-                <p class="stack-inline mono" data-i18n="stack.langInline">French (Native) · English (Working / B2)</p>
+                <p class="stack-inline" data-i18n="stack.langInline">French (Native) · English (Working / B2)</p>
               </div>
             </div>
           </div>
@@ -512,29 +509,26 @@
     </section>
 
     <!-- =========================================================
-         03 — INTERACTIVE NORTH ATLANTIC JOURNEY MAP
+         INTERACTIVE NORTH ATLANTIC JOURNEY MAP
          ========================================================= -->
     <section class="section" id="journey">
       <div class="container">
         <div class="section-head">
-          <span class="section-num mono">03</span>
-          <div>
+          <div class="section-head-top">
             <h2 class="section-title" data-i18n="journey.title">Journey &amp; Route</h2>
-            <p class="section-intro" data-i18n="journey.intro">
-              Où le vent me mène — from Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne, and soon Montréal.
-            </p>
+            <span class="section-ref">North Atlantic · Mercator</span>
           </div>
+          <p class="section-intro" data-i18n="journey.intro">
+            Où le vent me mène — from Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne, and soon Montréal.
+          </p>
         </div>
 
         <div class="journey-shell">
-          <!-- Left: Light-Mode Swiss Hydrographic Chart SVG -->
-          <div class="journey-map-wrap">
+          <div class="drawing-frame journey-map-wrap">
             <svg id="journeyMapSvg" class="journey-map-svg" viewBox="0 0 1000 520" role="img" aria-label="North Atlantic route map of Virgile Bausset's journey">
-              <!-- Paper ocean base -->
               <rect width="1000" height="520" fill="#F2F4F6" />
 
-              <!-- Graticule latitude / longitude lines -->
-              <g stroke="#DFE4EA" stroke-width="0.9" stroke-dasharray="3 4">
+              <g stroke="#DCE2E8" stroke-width="0.9" stroke-dasharray="3 4">
                 <line x1="0" y1="111.8" x2="1000" y2="111.8" />
                 <line x1="0" y1="279.6" x2="1000" y2="279.6" />
                 <line x1="0" y1="418.6" x2="1000" y2="418.6" />
@@ -544,8 +538,7 @@
                 <line x1="922.4" y1="0" x2="922.4" y2="520" />
               </g>
 
-              <!-- Graticule labels -->
-              <g fill="#7C8794" font-family="IBM Plex Mono, monospace" font-size="10">
+              <g fill="#7A8694" font-family="IBM Plex Sans, sans-serif" font-size="10">
                 <text x="10" y="106">50°N</text>
                 <text x="10" y="274">35°N</text>
                 <text x="10" y="413">20°N</text>
@@ -555,13 +548,10 @@
                 <text x="927" y="508">15°E</text>
               </g>
 
-              <!-- Natural Earth 110m coastlines (injected from map-data.js) -->
-              <path id="atlanticLand" d="" fill="#E4E5DF" stroke="#B8BDC2" stroke-width="0.9" />
+              <path id="atlanticLand" d="" fill="#E4E5DF" stroke="#B4BABE" stroke-width="0.9" />
 
-              <!-- Ocean basin label -->
-              <text x="442" y="348" fill="#B5BFC9" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="5">NORTH ATLANTIC</text>
+              <text x="442" y="348" fill="#B2BDC8" font-family="IBM Plex Sans, sans-serif" font-size="12" letter-spacing="5" font-weight="500">NORTH ATLANTIC</text>
 
-              <!-- Route legs -->
               <g fill="none" stroke-linecap="round">
                 <path class="route-leg" data-leg="1" d="M 850.3 191.7 Q 620 405 262.5 450.9" />
                 <path class="route-leg" data-leg="2" d="M 262.5 450.9 Q 515 245 850.3 191.7" />
@@ -570,7 +560,6 @@
                 <path class="route-leg route-leg-future" data-leg="5" d="M 849.7 154.6 Q 505 56 158.5 166.6" />
               </g>
 
-              <!-- Interactive City Pins -->
               <g class="map-pins">
                 <g class="map-pin" data-step="0" transform="translate(850.3, 191.7)" tabindex="0" role="button" aria-label="Sainte-Maxime">
                   <circle class="pin-ring" r="11" />
@@ -593,7 +582,7 @@
                 <g class="map-pin" data-step="4" transform="translate(849.7, 154.6)" tabindex="0" role="button" aria-label="Lausanne EPFL">
                   <circle class="pin-ring" r="11" />
                   <circle class="pin-dot" r="5" />
-                  <text x="-82" y="-8" class="pin-label">Lausanne · EPFL</text>
+                  <text x="-84" y="-8" class="pin-label">Lausanne · EPFL</text>
                 </g>
 
                 <g class="map-pin map-pin-future" data-step="5" transform="translate(158.5, 166.6)" tabindex="0" role="button" aria-label="Montréal">
@@ -605,42 +594,39 @@
             </svg>
           </div>
 
-          <!-- Right: Synchronized Chapter Dossier -->
           <aside class="journey-card" id="journeyCard" aria-live="polite"></aside>
         </div>
 
-        <!-- Horizontal Chronological Strip -->
         <div class="journey-strip" id="journeyStrip" role="tablist" aria-label="Journey timeline"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         04 — SAILING & ENDURANCE (100% Sport & Sailing Gallery)
+         SAILING & ENDURANCE
          ========================================================= -->
     <section class="section" id="water">
       <div class="container">
         <div class="section-head">
-          <span class="section-num mono">04</span>
-          <div>
+          <div class="section-head-top">
             <h2 class="section-title" data-i18n="water.title">Sailing &amp; Endurance</h2>
-            <p class="section-intro" data-i18n="water.intro">
-              Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.
-            </p>
+            <span class="section-ref">Nacra 15 · Wingfoil · Triathlon</span>
           </div>
+          <p class="section-intro" data-i18n="water.intro">
+            Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.
+          </p>
         </div>
 
         <div class="story-grid">
-          <!-- Sailing & Wingfoil -->
           <article class="story-item">
-            <div class="story-media lightbox-trigger" data-src="assets/wingfoil-action.jpg" data-caption="Engadinwing Silvaplana — Wingfoil freestyle · © Sailing Energy">
+            <div class="drawing-frame story-media lightbox-trigger" data-src="assets/wingfoil-action.jpg" data-caption="Engadinwing Silvaplana — Wingfoil freestyle · © Sailing Energy">
               <img src="assets/wingfoil-action.jpg" alt="Virgile Bausset aerial wingfoil freestyle at Engadinwing Silvaplana" loading="lazy" />
             </div>
-            <div class="story-caption mono">
+            <div class="plate-caption">
               <span>Engadinwing Silvaplana · Wingfoil freestyle</span>
               <span>© Sailing Energy</span>
             </div>
             <div class="story-body">
-              <div class="project-meta mono">
+              <div class="project-meta">
                 <span data-i18n="water.sailMeta"><a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> · 10+ years racing</span>
                 <span>Nacra 15 · Wingfoil</span>
               </div>
@@ -651,17 +637,16 @@
             </div>
           </article>
 
-          <!-- Endurance -->
           <article class="story-item">
-            <div class="story-media lightbox-trigger" data-src="assets/endurance-lausanne.jpg" data-caption="Sunset ride by the Olympic Rings, Lake Geneva (Lausanne)">
+            <div class="drawing-frame story-media lightbox-trigger" data-src="assets/endurance-lausanne.jpg" data-caption="Sunset ride by the Olympic Rings, Lake Geneva (Lausanne)">
               <img src="assets/endurance-lausanne.jpg" alt="Road bike at sunset in front of Olympic Rings on Lake Geneva" loading="lazy" />
             </div>
-            <div class="story-caption mono">
+            <div class="plate-caption">
               <span>Lake Geneva, Lausanne · Road cycling</span>
               <span>Olympic Rings</span>
             </div>
             <div class="story-body">
-              <div class="project-meta mono">
+              <div class="project-meta">
                 <span data-i18n="water.endMeta">Lausanne · Cannes</span>
                 <span>Marathon · Triathlon L</span>
               </div>
@@ -673,18 +658,21 @@
           </article>
         </div>
 
-        <!-- Bottom 2-photo Sailing & Competition Gallery (100% Sailing/Sport — CATIA moved to Project 1 modal) -->
         <div class="archive-strip">
           <figure class="archive-item lightbox-trigger" data-src="assets/nacra15-race.jpg" data-caption="Nacra 15 (FRA 337) — Photo: Olivier Lhopez / FFVoile">
-            <img src="assets/nacra15-race.jpg" alt="Nacra 15 FRA 337 racing" loading="lazy" />
-            <figcaption class="mono">
+            <div class="drawing-frame">
+              <img src="assets/nacra15-race.jpg" alt="Nacra 15 FRA 337 racing" loading="lazy" />
+            </div>
+            <figcaption class="plate-caption">
               <span>Nacra 15 · FRA 337</span>
               <span>© Olivier Lhopez / FFVoile</span>
             </figcaption>
           </figure>
           <figure class="archive-item lightbox-trigger" data-src="assets/silvaplana-podium.jpg" data-caption="Engadinwing Silvaplana — Podium · © Sailing Energy">
-            <img src="assets/silvaplana-podium.jpg" alt="Engadinwing Silvaplana podium" loading="lazy" />
-            <figcaption class="mono">
+            <div class="drawing-frame">
+              <img src="assets/silvaplana-podium.jpg" alt="Engadinwing Silvaplana podium" loading="lazy" />
+            </div>
+            <figcaption class="plate-caption">
               <span>Engadinwing · Silvaplana</span>
               <span>© Sailing Energy</span>
             </figcaption>
@@ -695,13 +683,12 @@
   </main>
 
   <!-- =========================================================
-       05 — CONTACT & FOOTER
+       CONTACT & ISO TECHNICAL TITLE BLOCK (CARTOUCHE)
        ========================================================= -->
   <footer class="footer" id="contact">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-intro">
-          <span class="section-num mono">05</span>
           <h2 class="footer-title" data-i18n="contact.title">Contact</h2>
           <p class="footer-text" data-i18n="contact.text">
             Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.
@@ -710,18 +697,18 @@
 
         <div class="contact-block">
           <div class="contact-row">
-            <span class="contact-label mono">Email</span>
+            <span class="contact-label">Email</span>
             <div class="contact-value-group">
-              <a href="mailto:virgile.bausset@gmail.com" class="contact-link mono">virgile.bausset@gmail.com</a>
-              <button type="button" class="copy-btn mono" id="copyEmailBtn" data-email="virgile.bausset@gmail.com">
+              <a href="mailto:virgile.bausset@gmail.com" class="contact-link">virgile.bausset@gmail.com</a>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="virgile.bausset@gmail.com">
                 <span data-i18n="contact.copy">Copy</span>
               </button>
             </div>
           </div>
 
           <div class="contact-row">
-            <span class="contact-label mono">Profiles</span>
-            <div class="contact-links-inline mono">
+            <span class="contact-label">Profiles</span>
+            <div class="contact-links-inline">
               <a href="https://www.linkedin.com/in/virgile-bausset-5710a43b0" target="_blank" rel="noopener noreferrer" class="profile-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
@@ -745,7 +732,7 @@
                 <span>Instagram ↗</span>
               </a>
               <span class="dot-sep" aria-hidden="true">·</span>
-              <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="profile-link profile-link-cv">
+              <a href="assets/CV_Virgile_Bausset.pdf" target="_blank" rel="noopener noreferrer" class="profile-link">
                 <span>CV (PDF) ↗</span>
               </a>
             </div>
@@ -753,9 +740,24 @@
         </div>
       </div>
 
-      <div class="footer-base mono">
-        <span><a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, Lausanne · 46°31′09″N 6°33′57″E</span>
-        <span>© 2026 Virgile Bausset</span>
+      <!-- ISO 7200 Engineering Drawing Title Block (Cartouche) -->
+      <div class="title-block num">
+        <div class="tb-cell">
+          <span class="tb-label">Author</span>
+          <span class="tb-val">Virgile Bausset</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Institution</span>
+          <span class="tb-val"><a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a> · Mechanical Engineering</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Coordinates</span>
+          <span class="tb-val">46°31′09″N 6°33′57″E</span>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-label">Edition</span>
+          <span class="tb-val">Lausanne · 2026</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -766,7 +768,7 @@
   <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
       <div class="modal-bar">
-        <span class="mono modal-kicker" id="modalKicker">Project</span>
+        <span class="modal-kicker" id="modalKicker">Project</span>
         <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
@@ -780,7 +782,7 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
     <figure class="lightbox-figure">
       <img id="lightboxImg" src="" alt="" />
-      <figcaption id="lightboxCaption" class="mono"></figcaption>
+      <figcaption id="lightboxCaption"></figcaption>
     </figure>
   </div>
 

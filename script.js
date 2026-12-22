@@ -24,6 +24,7 @@ const TRANSLATIONS = {
     'facts.waterVal': '10+ yrs racing · Nacra 15 & Wing',
 
     'projects.title': 'Selected Projects',
+    'projects.ref': 'CAD · Computation · Systems',
     'projects.intro': 'Engineering coursework from EPFL and personal builds.',
     'projects.readMore': 'Details →',
 
@@ -42,6 +43,7 @@ const TRANSLATIONS = {
     'p4.specs': 'AI-Assisted · Garmin .FIT · Python / PWA',
 
     'bg.title': 'Background & Tools',
+    'bg.ref': 'Education · Field · Methods',
     'bg.intro': 'Academic progress, hands-on experience, and a clear distinction between core EPFL coursework and AI-assisted prototyping.',
     'bg.eduHead': 'Education',
     'bg.expHead': 'Experience',
@@ -109,6 +111,7 @@ const TRANSLATIONS = {
     'facts.waterVal': '10+ ans de régate · Nacra 15 & Wing',
 
     'projects.title': 'Projets sélectionnés',
+    'projects.ref': 'CAO · Calcul · Systèmes',
     'projects.intro': 'Projets académiques à l’EPFL et réalisations personnelles.',
     'projects.readMore': 'Détails →',
 
@@ -127,6 +130,7 @@ const TRANSLATIONS = {
     'p4.specs': 'Assisté par IA · Garmin .FIT · Python / PWA',
 
     'bg.title': 'Parcours & Outils',
+    'bg.ref': 'Formation · Terrain · Méthodes',
     'bg.intro': 'Avancement académique, expériences concrètes, et séparation claire entre mes cours EPFL et ce que je prototype avec l’IA.',
     'bg.eduHead': 'Formation',
     'bg.expHead': 'Expériences',
@@ -340,6 +344,229 @@ const PROJECT_DOSSIERS = {
     }
   }
 };
+
+/* =========================================================
+   SCROLL-EVOLVING ISO TECHNICAL DRAFTING CANVAS (CALQUE)
+   Draws fine orthographic grid + evolving mechanical geometry:
+   1. Hero: NACA hydrofoil construction & chord/camber lines
+   2. Projects: Archimedean spiral spring & gear pitch circles
+   3. Journey/Sailing: Nautical compass rose & rhumb arcs
+   ========================================================= */
+function initDraftingCanvas() {
+  const canvas = document.getElementById('draftingCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let w = 0;
+  let h = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function smoothWindow(p, a, b, c, d) {
+    const rise = clamp01((p - a) / Math.max(0.001, b - a));
+    const fall = 1 - clamp01((p - c) / Math.max(0.001, d - c));
+    return rise * fall;
+  }
+
+  function drawGrid(scrollY) {
+    const step = 48;
+    const major = 4;
+    const offsetY = -(scrollY * 0.14) % (step * major);
+
+    ctx.lineWidth = 0.6;
+    for (let x = 26; x < w; x += step) {
+      const idx = Math.round((x - 26) / step);
+      ctx.strokeStyle = idx % major === 0 ? 'rgba(15, 61, 94, 0.065)' : 'rgba(17, 17, 17, 0.032)';
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = offsetY; y < h + step * major; y += step) {
+      const idx = Math.round((y - offsetY) / step);
+      ctx.strokeStyle = idx % major === 0 ? 'rgba(15, 61, 94, 0.065)' : 'rgba(17, 17, 17, 0.032)';
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
+  // Layer 1 (Hero): NACA-like hydrofoil section + construction circles & angle of attack
+  function drawHydrofoilDraft(alpha, progress) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.translate(w * 0.78, h * 0.54);
+    const rot = -0.06 - progress * 0.22;
+    ctx.rotate(rot);
+
+    // Centerlines
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.12 * alpha).toFixed(3)})`;
+    ctx.lineWidth = 0.9;
+    ctx.setLineDash([12, 6, 2, 6]);
+    ctx.beginPath();
+    ctx.moveTo(-260, 0);
+    ctx.lineTo(260, 0);
+    ctx.moveTo(-90, -140);
+    ctx.lineTo(-90, 140);
+    ctx.stroke();
+
+    // Construction circles (leading edge & quarter-chord)
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.08 * alpha).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(-90, 0, 118, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-180, 0, 26, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Cambered foil profile
+    ctx.setLineDash([]);
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.18 * alpha).toFixed(3)})`;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(-205, 0);
+    ctx.bezierCurveTo(-205, -36, -120, -68, 10, -52);
+    ctx.bezierCurveTo(115, -38, 180, -16, 225, 0);
+    ctx.bezierCurveTo(160, 16, 65, 24, -45, 22);
+    ctx.bezierCurveTo(-135, 20, -205, 16, -205, 0);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // Layer 2 (Projects): Archimedean spiral spring & gear pitch circles
+  function drawMechanismDraft(alpha, progress) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.translate(w * 0.14, h * 0.52);
+    ctx.rotate(progress * 1.4);
+
+    // Outer gear pitch circle + radial tooth ticks
+    const rPitch = 165;
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.14 * alpha).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([10, 5, 2, 5]);
+    ctx.beginPath();
+    ctx.arc(0, 0, rPitch, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.08 * alpha).toFixed(3)})`;
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (rPitch - 8), Math.sin(a) * (rPitch - 8));
+      ctx.lineTo(Math.cos(a) * (rPitch + 8), Math.sin(a) * (rPitch + 8));
+      ctx.stroke();
+    }
+
+    // Archimedean spiral (spiral torsion spring)
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.17 * alpha).toFixed(3)})`;
+    ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    const turns = 4.2;
+    for (let t = 0; t <= turns * Math.PI * 2; t += 0.12) {
+      const r = 18 + t * 4.4;
+      const x = Math.cos(t) * r;
+      const y = Math.sin(t) * r;
+      if (t === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // Layer 3 (Journey & Sailing): Nautical compass rose & heading ticks
+  function drawCompassDraft(alpha, progress) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.translate(w * 0.86, h * 0.56);
+    ctx.rotate(-progress * 0.65);
+
+    const R = 180;
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.14 * alpha).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.075 * alpha).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let deg = 0; deg < 360; deg += 10) {
+      const rad = (deg * Math.PI) / 180;
+      const isCard = deg % 90 === 0;
+      const isMajor = deg % 30 === 0;
+      const inner = isCard ? R - 26 : isMajor ? R - 14 : R - 6;
+      ctx.strokeStyle = isCard
+        ? `rgba(15, 61, 94, ${(0.22 * alpha).toFixed(3)})`
+        : `rgba(17, 17, 17, ${(0.09 * alpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
+      ctx.lineTo(Math.cos(rad) * R, Math.sin(rad) * R);
+      ctx.stroke();
+    }
+
+    // Crosshair axis
+    ctx.setLineDash([8, 6]);
+    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.1 * alpha).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.moveTo(-R - 24, 0);
+    ctx.lineTo(R + 24, 0);
+    ctx.moveTo(0, -R - 24);
+    ctx.lineTo(0, R + 24);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  let ticking = false;
+  function render() {
+    ticking = false;
+    ctx.clearRect(0, 0, w, h);
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollY = window.scrollY;
+    const p = clamp01(scrollY / maxScroll);
+
+    drawGrid(reducedMotion ? 0 : scrollY);
+
+    if (!reducedMotion && w > 720) {
+      drawHydrofoilDraft(smoothWindow(p, -0.1, 0.0, 0.22, 0.42), p);
+      drawMechanismDraft(smoothWindow(p, 0.16, 0.34, 0.56, 0.74), p);
+      drawCompassDraft(smoothWindow(p, 0.48, 0.66, 1.05, 1.2), p);
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(render);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+}
 
 /* =========================================================
    SCROLL-SCRUBBED WINGFOIL FREE-BODY DIAGRAM
@@ -573,14 +800,14 @@ function renderJourney() {
   card.innerHTML = `
     ${mediaHtml}
     <div class="journey-card-body">
-      <div class="journey-card-meta mono">
+      <div class="journey-card-meta num">
         <span>${step.year}</span>
         <span>${step.coords}</span>
       </div>
       <h3 class="journey-card-title">${data.title}</h3>
       <p class="journey-card-desc">${data.desc}</p>
       <div class="journey-nav">
-        <span class="journey-counter mono">0${activeJourneyIndex + 1} / 0${JOURNEY_STEPS.length}</span>
+        <span class="journey-counter num">0${activeJourneyIndex + 1} / 0${JOURNEY_STEPS.length}</span>
         <div class="journey-btns">
           <button type="button" class="j-btn" id="jPrev" ${activeJourneyIndex === 0 ? 'disabled' : ''}>←</button>
           <button type="button" class="j-btn" id="jNext" ${activeJourneyIndex === JOURNEY_STEPS.length - 1 ? 'disabled' : ''}>→</button>
@@ -838,6 +1065,7 @@ function initUtilities() {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
+  initDraftingCanvas();
   initScrollFBD();
   initJourneyMap();
   initModal();
