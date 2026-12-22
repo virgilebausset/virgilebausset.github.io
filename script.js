@@ -743,7 +743,7 @@ const JOURNEY_STEPS = [
     year: '2022 — 2025',
     shortYear: '2022–25',
     coords: '43°25′N · 6°46′E',
-    photo: 'assets/nacra15-race.jpg',
+    photo: 'assets/nacra15-worlds-barcelona.jpg',
     en: {
       place: 'Saint-Raphaël',
       title: 'High School (Stanislas) & Nacra 15 Worlds',
@@ -1055,11 +1055,11 @@ function initLightbox() {
 /* =========================================================
    LIGHT / DARK THEME TOGGLE
    ========================================================= */
-let currentTheme = localStorage.getItem('vb_theme') || 'light';
+let currentTheme = sessionStorage.getItem('vb_theme') || 'light';
 
 function applyTheme(theme) {
   currentTheme = theme;
-  localStorage.setItem('vb_theme', theme);
+  sessionStorage.setItem('vb_theme', theme);
   document.documentElement.setAttribute('data-theme', theme);
   if (window._redrawDraftingCanvas) {
     window._redrawDraftingCanvas();
