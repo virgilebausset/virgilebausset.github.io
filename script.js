@@ -381,15 +381,34 @@ function initDraftingCanvas() {
     return rise * fall;
   }
 
-  function drawGrid(scrollY) {
+  function getPalette() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return dark
+      ? {
+          gridMinor: 'rgba(148, 197, 235, 0.065)',
+          gridMajor: 'rgba(148, 197, 235, 0.145)',
+          cross: 'rgba(148, 197, 235, 0.24)',
+          accent: (a) => `rgba(108, 180, 238, ${a.toFixed(3)})`,
+          ink: (a) => `rgba(226, 236, 248, ${a.toFixed(3)})`
+        }
+      : {
+          gridMinor: 'rgba(15, 61, 94, 0.065)',
+          gridMajor: 'rgba(15, 61, 94, 0.14)',
+          cross: 'rgba(15, 61, 94, 0.24)',
+          accent: (a) => `rgba(15, 61, 94, ${a.toFixed(3)})`,
+          ink: (a) => `rgba(17, 17, 17, ${a.toFixed(3)})`
+        };
+  }
+
+  function drawGrid(scrollY, pal) {
     const step = 48;
     const major = 4;
     const offsetY = -(scrollY * 0.14) % (step * major);
 
-    ctx.lineWidth = 0.6;
+    ctx.lineWidth = 0.75;
     for (let x = 26; x < w; x += step) {
       const idx = Math.round((x - 26) / step);
-      ctx.strokeStyle = idx % major === 0 ? 'rgba(15, 61, 94, 0.065)' : 'rgba(17, 17, 17, 0.032)';
+      ctx.strokeStyle = idx % major === 0 ? pal.gridMajor : pal.gridMinor;
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, h);
@@ -397,47 +416,58 @@ function initDraftingCanvas() {
     }
     for (let y = offsetY; y < h + step * major; y += step) {
       const idx = Math.round((y - offsetY) / step);
-      ctx.strokeStyle = idx % major === 0 ? 'rgba(15, 61, 94, 0.065)' : 'rgba(17, 17, 17, 0.032)';
+      ctx.strokeStyle = idx % major === 0 ? pal.gridMajor : pal.gridMinor;
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
       ctx.stroke();
     }
+
+    // Crisp drafting registration crosshairs (+) at major grid intersections
+    ctx.strokeStyle = pal.cross;
+    ctx.lineWidth = 0.9;
+    for (let x = 26; x < w; x += step * major) {
+      for (let y = offsetY; y < h + step * major; y += step * major) {
+        ctx.beginPath();
+        ctx.moveTo(x - 4, y);
+        ctx.lineTo(x + 4, y);
+        ctx.moveTo(x, y - 4);
+        ctx.lineTo(x, y + 4);
+        ctx.stroke();
+      }
+    }
   }
 
-  // Layer 1 (Hero): NACA-like hydrofoil section + construction circles & angle of attack
-  function drawHydrofoilDraft(alpha, progress) {
+  // Layer 1 (Hero): NACA-like hydrofoil section + construction circles & chord dimension
+  function drawHydrofoilDraft(alpha, progress, pal) {
     if (alpha <= 0.01) return;
     ctx.save();
-    ctx.translate(w * 0.78, h * 0.54);
+    ctx.translate(w * 0.76, h * 0.56);
     const rot = -0.06 - progress * 0.22;
     ctx.rotate(rot);
 
-    // Centerlines
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.12 * alpha).toFixed(3)})`;
-    ctx.lineWidth = 0.9;
-    ctx.setLineDash([12, 6, 2, 6]);
+    ctx.strokeStyle = pal.accent(0.24 * alpha);
+    ctx.lineWidth = 1.05;
+    ctx.setLineDash([14, 6, 3, 6]);
     ctx.beginPath();
-    ctx.moveTo(-260, 0);
-    ctx.lineTo(260, 0);
-    ctx.moveTo(-90, -140);
-    ctx.lineTo(-90, 140);
+    ctx.moveTo(-270, 0);
+    ctx.lineTo(270, 0);
+    ctx.moveTo(-90, -148);
+    ctx.lineTo(-90, 148);
     ctx.stroke();
 
-    // Construction circles (leading edge & quarter-chord)
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.08 * alpha).toFixed(3)})`;
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = pal.ink(0.16 * alpha);
     ctx.beginPath();
-    ctx.arc(-90, 0, 118, 0, Math.PI * 2);
+    ctx.arc(-90, 0, 122, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(-180, 0, 26, 0, Math.PI * 2);
+    ctx.arc(-180, 0, 28, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Cambered foil profile
     ctx.setLineDash([]);
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.18 * alpha).toFixed(3)})`;
-    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = pal.accent(0.34 * alpha);
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(-205, 0);
     ctx.bezierCurveTo(-205, -36, -120, -68, 10, -52);
@@ -450,38 +480,36 @@ function initDraftingCanvas() {
   }
 
   // Layer 2 (Projects): Archimedean spiral spring & gear pitch circles
-  function drawMechanismDraft(alpha, progress) {
+  function drawMechanismDraft(alpha, progress, pal) {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.translate(w * 0.14, h * 0.52);
     ctx.rotate(progress * 1.4);
 
-    // Outer gear pitch circle + radial tooth ticks
-    const rPitch = 165;
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.14 * alpha).toFixed(3)})`;
-    ctx.lineWidth = 1;
+    const rPitch = 172;
+    ctx.strokeStyle = pal.accent(0.26 * alpha);
+    ctx.lineWidth = 1.2;
     ctx.setLineDash([10, 5, 2, 5]);
     ctx.beginPath();
     ctx.arc(0, 0, rPitch, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.setLineDash([]);
-    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.08 * alpha).toFixed(3)})`;
+    ctx.strokeStyle = pal.ink(0.16 * alpha);
     for (let i = 0; i < 36; i++) {
       const a = (i / 36) * Math.PI * 2;
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * (rPitch - 8), Math.sin(a) * (rPitch - 8));
-      ctx.lineTo(Math.cos(a) * (rPitch + 8), Math.sin(a) * (rPitch + 8));
+      ctx.moveTo(Math.cos(a) * (rPitch - 9), Math.sin(a) * (rPitch - 9));
+      ctx.lineTo(Math.cos(a) * (rPitch + 9), Math.sin(a) * (rPitch + 9));
       ctx.stroke();
     }
 
-    // Archimedean spiral (spiral torsion spring)
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.17 * alpha).toFixed(3)})`;
-    ctx.lineWidth = 1.15;
+    ctx.strokeStyle = pal.accent(0.32 * alpha);
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     const turns = 4.2;
     for (let t = 0; t <= turns * Math.PI * 2; t += 0.12) {
-      const r = 18 + t * 4.4;
+      const r = 18 + t * 4.6;
       const x = Math.cos(t) * r;
       const y = Math.sin(t) * r;
       if (t === 0) ctx.moveTo(x, y);
@@ -493,20 +521,20 @@ function initDraftingCanvas() {
   }
 
   // Layer 3 (Journey & Sailing): Nautical compass rose & heading ticks
-  function drawCompassDraft(alpha, progress) {
+  function drawCompassDraft(alpha, progress, pal) {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.translate(w * 0.86, h * 0.56);
     ctx.rotate(-progress * 0.65);
 
-    const R = 180;
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.14 * alpha).toFixed(3)})`;
-    ctx.lineWidth = 1;
+    const R = 186;
+    ctx.strokeStyle = pal.accent(0.28 * alpha);
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.arc(0, 0, R, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = `rgba(17, 17, 17, ${(0.075 * alpha).toFixed(3)})`;
+    ctx.strokeStyle = pal.ink(0.15 * alpha);
     ctx.beginPath();
     ctx.arc(0, 0, R * 0.72, 0, Math.PI * 2);
     ctx.stroke();
@@ -515,19 +543,17 @@ function initDraftingCanvas() {
       const rad = (deg * Math.PI) / 180;
       const isCard = deg % 90 === 0;
       const isMajor = deg % 30 === 0;
-      const inner = isCard ? R - 26 : isMajor ? R - 14 : R - 6;
-      ctx.strokeStyle = isCard
-        ? `rgba(15, 61, 94, ${(0.22 * alpha).toFixed(3)})`
-        : `rgba(17, 17, 17, ${(0.09 * alpha).toFixed(3)})`;
+      const inner = isCard ? R - 28 : isMajor ? R - 15 : R - 7;
+      ctx.strokeStyle = isCard ? pal.accent(0.38 * alpha) : pal.ink(0.17 * alpha);
+      ctx.lineWidth = isCard ? 1.4 : 0.9;
       ctx.beginPath();
       ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
       ctx.lineTo(Math.cos(rad) * R, Math.sin(rad) * R);
       ctx.stroke();
     }
 
-    // Crosshair axis
     ctx.setLineDash([8, 6]);
-    ctx.strokeStyle = `rgba(15, 61, 94, ${(0.1 * alpha).toFixed(3)})`;
+    ctx.strokeStyle = pal.accent(0.2 * alpha);
     ctx.beginPath();
     ctx.moveTo(-R - 24, 0);
     ctx.lineTo(R + 24, 0);
@@ -543,18 +569,21 @@ function initDraftingCanvas() {
     ticking = false;
     ctx.clearRect(0, 0, w, h);
 
+    const pal = getPalette();
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const scrollY = window.scrollY;
     const p = clamp01(scrollY / maxScroll);
 
-    drawGrid(reducedMotion ? 0 : scrollY);
+    drawGrid(reducedMotion ? 0 : scrollY, pal);
 
     if (!reducedMotion && w > 720) {
-      drawHydrofoilDraft(smoothWindow(p, -0.1, 0.0, 0.22, 0.42), p);
-      drawMechanismDraft(smoothWindow(p, 0.16, 0.34, 0.56, 0.74), p);
-      drawCompassDraft(smoothWindow(p, 0.48, 0.66, 1.05, 1.2), p);
+      drawHydrofoilDraft(smoothWindow(p, -0.1, 0.0, 0.22, 0.42), p, pal);
+      drawMechanismDraft(smoothWindow(p, 0.16, 0.34, 0.56, 0.74), p, pal);
+      drawCompassDraft(smoothWindow(p, 0.48, 0.66, 1.05, 1.2), p, pal);
     }
   }
+
+  window._redrawDraftingCanvas = render;
 
   function onScroll() {
     if (!ticking) {
@@ -1024,6 +1053,24 @@ function initLightbox() {
 }
 
 /* =========================================================
+   LIGHT / DARK THEME TOGGLE
+   ========================================================= */
+let currentTheme = localStorage.getItem('vb_theme') || 'light';
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  localStorage.setItem('vb_theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (window._redrawDraftingCanvas) {
+    window._redrawDraftingCanvas();
+  }
+}
+
+function toggleTheme() {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
+
+/* =========================================================
    UTILITIES
    ========================================================= */
 function initUtilities() {
@@ -1061,9 +1108,12 @@ function initUtilities() {
 
   document.getElementById('langToggle')?.addEventListener('click', toggleLanguage);
   document.getElementById('langToggleMobile')?.addEventListener('click', toggleLanguage);
+  document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(currentTheme);
   applyLanguage(currentLang);
   initDraftingCanvas();
   initScrollFBD();

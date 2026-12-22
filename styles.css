@@ -7,15 +7,60 @@
 :root {
   --bg: #F7F7F3;
   --surface: #FFFFFF;
+  --surface-translucent: rgba(255, 255, 255, 0.86);
+  --nav-bg: rgba(247, 247, 243, 0.92);
+  --rail-bg: rgba(247, 247, 243, 0.65);
   --ink: #111111;
   --ink-secondary: #4D4D4A;
   --ink-muted: #757570;
   --rule: #DEDED6;
   --rule-strong: #BDBDB3;
   --accent: #0F3D5E;
+  --accent-link-line: rgba(15, 61, 94, 0.35);
+  --hover-tint: #EFEFE9;
+
+  /* Map colors (Light) */
+  --map-ocean: #F2F4F6;
+  --map-land: #E3E5DF;
+  --map-coast: #B3B9BE;
+  --map-grat: #DCE2E8;
+  --map-label: #7A8694;
+  --map-basin: #B2BDC8;
+  --map-pin-text: #555E6B;
+  --map-route-dim: rgba(15, 61, 94, 0.22);
+  --map-route-passed: rgba(15, 61, 94, 0.65);
+  --map-ring: rgba(15, 61, 94, 0.14);
 
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --container: 1120px;
+}
+
+[data-theme="dark"] {
+  --bg: #0C1117;
+  --surface: #121A24;
+  --surface-translucent: rgba(18, 26, 36, 0.88);
+  --nav-bg: rgba(12, 17, 23, 0.92);
+  --rail-bg: rgba(12, 17, 23, 0.7);
+  --ink: #ECEFF4;
+  --ink-secondary: #A6B2C2;
+  --ink-muted: #768599;
+  --rule: #212D3C;
+  --rule-strong: #324357;
+  --accent: #6CB4EE;
+  --accent-link-line: rgba(108, 180, 238, 0.42);
+  --hover-tint: #182230;
+
+  /* Map colors (Dark Blueprint) */
+  --map-ocean: #0B121B;
+  --map-land: #162231;
+  --map-coast: #2D425B;
+  --map-grat: #182536;
+  --map-label: #586C84;
+  --map-basin: #24364B;
+  --map-pin-text: #95A7BD;
+  --map-route-dim: rgba(108, 180, 238, 0.22);
+  --map-route-passed: rgba(108, 180, 238, 0.68);
+  --map-ring: rgba(108, 180, 238, 0.2);
 }
 
 *,
@@ -83,11 +128,11 @@ img {
   align-items: center;
   font-size: 0.65rem;
   font-weight: 500;
-  color: #AEAEA4;
+  color: var(--ink-muted);
   letter-spacing: 0.06em;
   pointer-events: none;
   z-index: 5;
-  background: rgba(247, 247, 243, 0.55);
+  background: var(--rail-bg);
 }
 
 header,
@@ -169,7 +214,7 @@ footer {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 247, 243, 0.94);
+  background: var(--nav-bg);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--rule-strong);
@@ -214,7 +259,7 @@ footer {
 .org-link {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(15, 61, 94, 0.35);
+  text-decoration-color: var(--accent-link-line);
   text-underline-offset: 3px;
 }
 
@@ -277,6 +322,36 @@ footer {
 .lang-opt.active {
   color: var(--accent);
   font-weight: 600;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .nav-cv {
@@ -410,12 +485,16 @@ footer {
   border: 1px solid var(--accent);
 }
 
+[data-theme="dark"] .btn-primary {
+  color: #081018;
+}
+
 .btn-primary:hover {
   opacity: 0.88;
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-translucent);
   color: var(--ink);
   border: 1px solid var(--ink);
 }
@@ -440,7 +519,7 @@ footer {
   justify-content: center;
   border: 1px solid var(--rule-strong);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-translucent);
   color: var(--ink-secondary);
 }
 
@@ -470,6 +549,7 @@ footer {
   font-size: 0.88rem;
   color: var(--ink);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Sticky Scroll-Scrubbed FBD Plate */
@@ -771,7 +851,7 @@ footer {
 }
 
 .journey-map-wrap {
-  background: #F2F4F6;
+  background: var(--map-ocean);
   display: flex;
   align-items: center;
 }
@@ -782,13 +862,34 @@ footer {
   display: block;
 }
 
+.map-ocean {
+  fill: var(--map-ocean);
+}
+
+.map-graticule {
+  stroke: var(--map-grat);
+}
+
+.map-grat-labels {
+  fill: var(--map-label);
+}
+
+.map-land {
+  fill: var(--map-land);
+  stroke: var(--map-coast);
+}
+
+.map-basin-label {
+  fill: var(--map-basin);
+}
+
 .route-leg {
-  stroke: rgba(15, 61, 94, 0.22);
+  stroke: var(--map-route-dim);
   stroke-width: 1.6;
 }
 
 .route-leg.is-passed {
-  stroke: rgba(15, 61, 94, 0.62);
+  stroke: var(--map-route-passed);
   stroke-width: 2;
 }
 
@@ -799,7 +900,7 @@ footer {
 }
 
 .route-leg-future {
-  stroke: rgba(85, 85, 85, 0.35);
+  stroke: var(--map-route-dim);
   stroke-dasharray: 6 6;
 }
 
@@ -814,7 +915,7 @@ footer {
 }
 
 .pin-ring {
-  fill: rgba(15, 61, 94, 0.14);
+  fill: var(--map-ring);
   opacity: 0;
 }
 
@@ -836,7 +937,7 @@ footer {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
-  fill: #555E6B;
+  fill: var(--map-pin-text);
   pointer-events: none;
 }
 
@@ -846,7 +947,7 @@ footer {
 }
 
 .journey-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface-translucent);
   border: 1px solid var(--rule-strong);
   display: flex;
   flex-direction: column;
@@ -854,7 +955,7 @@ footer {
 
 .journey-photo-wrap {
   aspect-ratio: 16 / 10;
-  background: #ECECE7;
+  background: var(--map-ocean);
   border-bottom: 1px solid var(--rule);
   overflow: hidden;
   cursor: zoom-in;
@@ -868,7 +969,7 @@ footer {
 
 .journey-future-plate {
   aspect-ratio: 16 / 10;
-  background: #F2F4F6;
+  background: var(--map-ocean);
   border-bottom: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
@@ -970,7 +1071,7 @@ footer {
   grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-translucent);
 }
 
 .j-step {
@@ -988,7 +1089,7 @@ footer {
 }
 
 .j-step:hover {
-  background: #EFEFE9;
+  background: var(--hover-tint);
 }
 
 .j-step.is-active {
@@ -1160,7 +1261,7 @@ footer {
 }
 
 .copy-btn {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--surface-translucent);
   border: 1px solid var(--rule-strong);
   border-radius: 2px;
   color: var(--ink-secondary);
@@ -1206,7 +1307,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--ink);
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--surface-translucent);
 }
 
 .tb-cell {
