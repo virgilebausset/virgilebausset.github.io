@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /assets/journey-optimist.jpg
+Disallow: /assets/journey-caribbean.jpg
+Disallow: /assets/journey-college.jpg
+
 Sitemap: https://virgilebausset.github.io/sitemap.xml
