@@ -11,7 +11,7 @@ const TRANSLATIONS = {
     'nav.contact': 'Contact',
 
     'hero.kicker': 'Lausanne, Switzerland · BSc Mechanical Engineering (2nd year)',
-    'hero.lead': 'Mechanical engineering student at <a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, working toward naval architecture and hydrofoil design.',
+    'hero.lead': 'Mechanical engineering student at <a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, driven to connect engineering with my passion for sailing and water sports.',
     'hero.body': 'Building my core foundations in mechanics, structures, materials, and thermodynamics ahead of formal fluid mechanics courses — pairing EPFL engineering rigor with 10+ years of on-water intuition from competitive sailing and wingfoiling. Outside classes, I build CAD and engineering projects, train for endurance races, and use AI tools as a force multiplier to prototype personal software.',
     'hero.ctaProjects': 'Selected Projects',
     'hero.ctaCv': 'Download CV',
@@ -74,7 +74,7 @@ const TRANSLATIONS = {
     'journey.intro': 'Où le vent me mène — from Sainte-Maxime and a year living aboard in the Caribbean to EPFL in Lausanne, and soon Montréal.',
 
     'water.title': 'Sailing & Endurance',
-    'water.intro': 'Why I want to work on boats and foils — and what keeps me disciplined outside the lecture hall.',
+    'water.intro': 'Where my passion for the water comes from — and what keeps me disciplined outside the lecture hall.',
     'water.sailMeta': '<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> · 10+ years racing',
     'water.sailTitle': 'Competitive Sailing & Wingfoil',
     'water.sailText': 'Started sailing at 5 and competing at 8 out of Sainte-Maxime (<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CNSM</a>) — Optimist, then <strong>Nacra 15</strong> at French Youth and World Championships — plus an entire school year spent living and studying aboard our family sailboat. Over the past few years I’ve focused on <strong>wingfoil freestyle</strong> (including a podium at <a href="https://www.engadinwind.com/" target="_blank" rel="noopener noreferrer" class="org-link">Engadinwing Silvaplana</a>). Spending hundreds of hours riding foils doesn’t replace fluid mechanics theory, but it gives me a clear physical instinct for what actually matters on the water.',
@@ -83,7 +83,7 @@ const TRANSLATIONS = {
     'water.endText': 'Started running seriously in late 2025, finished the 20 km de Lausanne and the <a href="https://www.lausanne-marathon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Lausanne Marathon</strong></a> in <strong>3h53</strong> (Oct. 2026). I’m now training roughly 7 sessions a week — swimming, cycling around Lake Geneva, and running — toward the <a href="https://www.cannes-international-triathlon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Cannes L-Distance Triathlon</strong></a> in April 2027.',
 
     'contact.title': 'Contact',
-    'contact.text': 'Happy to connect about naval architecture, engineering projects, sailing, or internship opportunities.',
+    'contact.text': 'Happy to connect about engineering projects, sailing, sport, or internship opportunities.',
     'contact.copy': 'Copy'
   },
 
@@ -95,7 +95,7 @@ const TRANSLATIONS = {
     'nav.contact': 'Contact',
 
     'hero.kicker': 'Lausanne, Suisse · Bachelor Génie Mécanique (2e année)',
-    'hero.lead': 'Étudiant en génie mécanique à l’<a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, avec l’envie de m’orienter vers l’architecture navale et les hydrofoils.',
+    'hero.lead': 'Étudiant en génie mécanique à l’<a href="https://www.epfl.ch/" target="_blank" rel="noopener noreferrer" class="org-link">EPFL</a>, avec l’envie de croiser l’ingénierie avec ma passion pour la voile et les sports de glisse.',
     'hero.body': 'Je construis actuellement mes bases en mécanique, structures, matériaux et thermodynamique en attendant les cours avancés de mécanique des fluides — en combinant la rigueur de l’EPFL avec plus de 10 ans d’intuition sur l’eau en voile de compétition et en wingfoil. En dehors des cours, je réalise des projets de CAO et d’ingénierie, je m’entraîne en endurance et j’utilise des outils d’IA comme levier pour prototyper des logiciels personnels.',
     'hero.ctaProjects': 'Voir les projets',
     'hero.ctaCv': 'Télécharger le CV',
@@ -158,7 +158,7 @@ const TRANSLATIONS = {
     'journey.intro': 'Où le vent me mène — de Sainte-Maxime et une année en bateau aux Caraïbes jusqu’à l’EPFL à Lausanne, et bientôt Montréal.',
 
     'water.title': 'Voile & Endurance',
-    'water.intro': 'Ce qui me donne envie de travailler dans le nautisme et les foils — et ce qui structure mon quotidien hors des amphis.',
+    'water.intro': 'D’où vient ma passion pour la mer et la glisse — et ce qui structure mon quotidien hors des amphis.',
     'water.sailMeta': '<a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> · 10+ ans de régate',
     'water.sailTitle': 'Voile de compétition & Wingfoil',
     'water.sailText': 'Voile dès 5 ans et compétition dès 8 ans au <a href="https://club-nautique-sainte-maxime.fr/" target="_blank" rel="noopener noreferrer" class="org-link">CN Sainte-Maxime</a> — Optimist puis <strong>Nacra 15</strong> aux Championnats de France et du Monde — avec aussi une année scolaire entière passée en mer sur le voilier familial. Ces dernières années je me suis mis à fond au <strong>wingfoil freestyle</strong> (avec un podium à l’<a href="https://www.engadinwind.com/" target="_blank" rel="noopener noreferrer" class="org-link">Engadinwing de Silvaplana</a>). Passer des centaines d’heures sur un foil ne remplace pas la théorie de mécanique des fluides, mais ça donne un vrai ressenti de ce qui compte sur l’eau.',
@@ -167,7 +167,7 @@ const TRANSLATIONS = {
     'water.endText': 'Mis à la course à pied fin 2025, finisher des 20 km de Lausanne puis du <a href="https://www.lausanne-marathon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Marathon de Lausanne</strong></a> en <strong>3h53</strong> (oct. 2026). Je m’entraîne aujourd’hui autour de 7 séances par semaine — natation, vélo au bord du Léman et course à pied — pour le <a href="https://www.cannes-international-triathlon.com/" target="_blank" rel="noopener noreferrer" class="org-link"><strong>Triathlon L de Cannes</strong></a> en avril 2027.',
 
     'contact.title': 'Contact',
-    'contact.text': 'Toujours partant pour échanger autour de l’architecture navale, de projets mécaniques, de voile ou d’un futur stage.',
+    'contact.text': 'Toujours partant pour échanger autour de projets d’ingénierie, de voile, de sport ou d’un futur stage.',
     'contact.copy': 'Copier'
   }
 };
@@ -868,11 +868,11 @@ function initJourneyMap() {
 /* =========================================================
    I18N
    ========================================================= */
-let currentLang = localStorage.getItem('vb_lang') || 'en';
+let currentLang = sessionStorage.getItem('vb_lang') || 'en';
 
 function applyLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem('vb_lang', lang);
+  sessionStorage.setItem('vb_lang', lang);
   document.documentElement.lang = lang;
 
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
