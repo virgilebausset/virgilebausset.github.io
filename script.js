@@ -34,9 +34,6 @@ const TRANSLATIONS = {
     'p2.title': 'Automated Binairo OCR & Solver',
     'p2.desc': 'Multi-language engineering programming project (team of 4): LabVIEW segments grid images into binary cells, a C program runs 32×32 bitmap convolution OCR, and MATLAB solves the puzzle and exports a clean PDF.',
 
-    'p3.title': 'Solar Desalination & Water Geopolitics',
-    'p3.desc': 'Interdisciplinary study on transitioning Middle Eastern desalination from thermal fossil plants to solar-powered reverse osmosis (SWRO), comparing energy consumption, brine management, and regional resilience.',
-
     'p4.meta': 'Personal · AI-Assisted Build',
     'p4.title': 'ATHLETIC.OS — Triathlon Dashboard',
     'p4.desc': 'Personal web & mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.',
@@ -120,9 +117,6 @@ const TRANSLATIONS = {
 
     'p2.title': 'OCR & Solveur Binairo automatisé',
     'p2.desc': 'Projet de programmation en équipe de 4 : LabVIEW découpe la grille en cases binaires, un exécutable C reconnaît les chiffres par convolution 2D (32×32), et MATLAB résout la grille puis exporte un PDF propre.',
-
-    'p3.title': 'Dessalement solaire & Géopolitique de l’eau',
-    'p3.desc': 'Étude interdisciplinaire sur la transition du dessalement au Moyen-Orient vers l’osmose inverse alimentée par solaire PV (SWRO), comparant coût énergétique, gestion des saumures et résilience régionale.',
 
     'p4.meta': 'Perso · Développé avec l’IA',
     'p4.title': 'ATHLETIC.OS — Suivi Triathlon',
@@ -258,44 +252,6 @@ const PROJECT_DOSSIERS = {
       ],
       gallery: [
         { src: 'assets/binairo-preview.jpg', caption: 'Extrait d’OCR.c et grille 8×8 réellement résolue et exportée par notre script MATLAB' }
-      ]
-    }
-  },
-
-  'desalination-shs': {
-    kicker: 'EPFL HUM-293 · Global Issues (SHS)',
-    en: {
-      title: 'Solar Desalination & Water Geopolitics',
-      lead: 'Group research project (5 students) analyzing the shift from fossil-fueled thermal desalination toward solar-powered reverse osmosis (PV-SWRO) across the Middle East.',
-      specs: [
-        { label: 'Energy shift', value: '10–15 → ~3 kWh/m³' },
-        { label: 'Unit cost', value: '0.45–0.60 $/m³' },
-        { label: 'Deliverables', value: 'LaTeX Report & Poster' }
-      ],
-      bullets: [
-        'Compared legacy thermal MSF/MED cogeneration against modern membrane SWRO with energy recovery devices.',
-        'Reviewed hybrid storage options (batteries, pumped hydro, aquifer recharge) and Zero Liquid Discharge (ZLD) brine valorization.',
-        'Assessed the strategic vulnerability of centralized coastal megaplants versus modular decentralized installations.'
-      ],
-      gallery: [
-        { src: 'assets/shs-desalination-infographic.jpg', caption: 'Final infographic submitted alongside the full LaTeX / IEEE bibliography report' }
-      ]
-    },
-    fr: {
-      title: 'Dessalement solaire & Géopolitique de l’eau',
-      lead: 'Projet de recherche en groupe (5 étudiants) sur la transition des centrales thermiques fossiles vers l’osmose inverse alimentée au solaire PV (PV-SWRO) au Moyen-Orient.',
-      specs: [
-        { label: 'Consommation', value: '10–15 → ~3 kWh/m³' },
-        { label: 'Coût unitaire', value: '0,45–0,60 $/m³' },
-        { label: 'Livrables', value: 'Rapport LaTeX & Poster' }
-      ],
-      bullets: [
-        'Comparaison quantitative entre cogénération thermique (MSF/MED) et osmose inverse membranaire avec récupérateurs d’énergie.',
-        'Analyse du stockage hybride (batteries, STEP, recharge d’aquifères) et de la valorisation des saumures (ZLD).',
-        'Réflexion géopolitique sur la vulnérabilité des mégasites côtiers face à des installations modulaires décentralisées.'
-      ],
-      gallery: [
-        { src: 'assets/shs-desalination-infographic.jpg', caption: 'Infographie finale rendue avec le rapport LaTeX complet' }
       ]
     }
   },
