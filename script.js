@@ -685,12 +685,12 @@ const JOURNEY_STEPS = [
     en: {
       place: 'Sainte-Maxime',
       title: 'Middle School & Optimist Circuit',
-      desc: 'Back home in Sainte-Maxime for middle school. Two grade skips, regional and national Optimist regattas, and an aerospace observation internship at Thales Alenia Space in Cannes (2021).'
+      desc: 'Back home in Sainte-Maxime for middle school. Two grade skips, regional, national, and international-grade Optimist regattas, and an aerospace observation internship at Thales Alenia Space in Cannes (2021).'
     },
     fr: {
       place: 'Collège · Var',
       title: 'Collège à Sainte-Maxime & Régates Optimist',
-      desc: 'Retour à Sainte-Maxime pour le collège. Deux sauts de classe, circuit Optimist (régates nationales et podiums), et stage d’observation chez Thales Alenia Space à Cannes (2021).'
+      desc: 'Retour à Sainte-Maxime pour le collège. Deux sauts de classe, circuit Optimist (régates régionales, nationales et de grade international), et stage d’observation chez Thales Alenia Space à Cannes (2021).'
     }
   },
   {
