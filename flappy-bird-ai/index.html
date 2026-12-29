@@ -128,7 +128,7 @@
     }
     .mode-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -361,7 +361,7 @@
 
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     @media (max-width: 1000px) {
@@ -467,7 +467,8 @@
       <div class="nav-links">
         <a href="https://virgile2860.github.io/flappy-bird-ai/rapport_flappy_bird_ai.pdf" target="_blank" rel="noopener">Report (PDF) ↗</a>
         <a href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb" target="_blank" rel="noopener">Colab: GA ↗</a>
+        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/02_flappy_bird_dqn.ipynb" target="_blank" rel="noopener">Colab: Deep RL ↗</a>
       </div>
     </nav>
     <!-- TOP ROW: GAME + AI CONTROLS + GAME PARAMS -->
@@ -520,6 +521,7 @@
           <button id="mode-human" class="active" onclick="setMode('human')">Human</button>
           <button id="mode-ai" onclick="setMode('ai')">Watch AI</button>
           <button id="mode-versus" onclick="setMode('versus')">Human vs AI</button>
+          <button id="mode-duel" onclick="setMode('duel')">GA vs DQN</button>
         </div>
 
         <div class="stats-grid-4">
@@ -789,6 +791,8 @@
     // MOTEUR D'INFÉRENCE UNIVERSEL (COMPATIBLE 5 OU 7 ENTRÉES, GA & DEEP RL)
     // =========================================================================
     let loadedBrain = null;
+    const loadedBrains = { ga: null, dqn: null };
+    const loadedMetrics = { ga: null, dqn: null };
 
     function forwardBrain(brain, obs7) {
       if (!brain) return { jump: false, raw: 0 };
@@ -927,8 +931,9 @@
           { x: 420.0 + initDiff.spacing, gap_y: randGap(), gap: initDiff.gap, passed: false },
           { x: 420.0 + 2 * initDiff.spacing, gap_y: randGap(), gap: initDiff.gap, passed: false },
         ],
-        human: mode === "ai" ? null : makeBird("human"),
-        ai: mode === "human" ? null : makeBird("ai"),
+        human: (mode === "human" || mode === "versus") ? makeBird("human") : null,
+        ai: (mode === "ai" || mode === "versus" || mode === "duel") ? makeBird("ai") : null,
+        ai2: mode === "duel" ? makeBird("ai2") : null,
         pipesPassedTotal: 0,
         currentDiff: initDiff,
         groundOffset: 0,
@@ -947,12 +952,16 @@
         aiTotalJumps: 0,
         aiAliveFrames: 0,
       };
-      waitingStart = (mode !== "ai");
+      waitingStart = (mode === "human" || mode === "versus");
       updateUI();
       renderTimeline();
     }
 
     function setMode(newMode) {
+      if (newMode === "duel" && (!loadedBrains.ga || !loadedBrains.dqn)) {
+        alert("To run GA vs DQN, drop both ga_best_brain.json and dqn_best_brain.json (GA is already pre-loaded — train & drop dqn_best_brain.json from Colab!).");
+        return;
+      }
       if ((newMode === "ai" || newMode === "versus") && !loadedBrain) {
         loadDemoBrain();
       }
@@ -960,6 +969,7 @@
       document.getElementById("mode-human").classList.toggle("active", mode === "human");
       document.getElementById("mode-ai").classList.toggle("active", mode === "ai");
       document.getElementById("mode-versus").classList.toggle("active", mode === "versus");
+      document.getElementById("mode-duel").classList.toggle("active", mode === "duel");
       restartGame();
     }
 
@@ -989,8 +999,8 @@
 
     function getFairObs8(bird) {
       const cur = getSingleFrameObs(bird);
-      const prev = state.prevAiFrameObs || cur.slice();
-      state.prevAiFrameObs = cur.slice();
+      const prev = bird.prevFrameObs || cur.slice();
+      bird.prevFrameObs = cur.slice();
       return cur.concat(prev);
     }
 
@@ -1031,6 +1041,7 @@
       }
       updateDyingBird(state.human);
       updateDyingBird(state.ai);
+      updateDyingBird(state.ai2);
 
       if (state.gameOver || waitingStart) return;
 
@@ -1060,7 +1071,8 @@
       if (state.ai && state.ai.alive) {
         state.aiAliveFrames += 1;
         const obs = getFairObs8(state.ai);
-        const decision = forwardBrain(loadedBrain, obs);
+        const activeBrain = (mode === "duel" && loadedBrains.ga) ? loadedBrains.ga : loadedBrain;
+        const decision = forwardBrain(activeBrain, obs);
         state.lastObs = obs;
         state.lastDecision = decision;
 
@@ -1112,7 +1124,26 @@
         }
       }
 
-      const anyAlive = (state.human && state.human.alive) || (state.ai && state.ai.alive);
+      
+      // Second AI (DQN purple Robo-Bird in GA vs DQN duel mode)
+      if (state.ai2 && state.ai2.alive && loadedBrains.dqn) {
+        const obs2 = getFairObs8(state.ai2);
+        const dec2 = forwardBrain(loadedBrains.dqn, obs2);
+        state.ai2.lastJump = dec2.jump;
+        if (dec2.jump) state.ai2.vy = PARAMS.jumpVelocity;
+        state.ai2.vy = Math.min(state.ai2.vy + PARAMS.gravity, MAX_VELOCITY);
+        state.ai2.y += state.ai2.vy;
+        if (pipePassed) {
+          state.ai2.score += 1;
+          state.ai2.scorePop = 1.0;
+        }
+        if (state.ai2.scorePop > 0) state.ai2.scorePop = Math.max(0, state.ai2.scorePop - 0.08);
+        if (checkCollision(state.ai2)) {
+          spawnDeathFX(state.ai2, "#7c3aed");
+        }
+      }
+
+      const anyAlive = (state.human && state.human.alive) || (state.ai && state.ai.alive) || (state.ai2 && state.ai2.alive);
       if (!anyAlive) state.gameOver = true;
 
       updateUI();
@@ -1307,7 +1338,7 @@
       }
     }
 
-    function drawRoboBird(bird, alpha = 1.0, label = "") {
+    function drawRoboBird(bird, alpha = 1.0, label = "", isDqn = false) {
       ctx.save();
       ctx.globalAlpha = alpha;
       const cx = BIRD_X;
@@ -1354,9 +1385,9 @@
 
       // Corps métallique bleu/cyan (hexagone arrondi / châssis cyber)
       const bodyGrad = ctx.createLinearGradient(-BIRD_RADIUS, -BIRD_RADIUS, BIRD_RADIUS, BIRD_RADIUS);
-      bodyGrad.addColorStop(0, "#7dd3fc");
-      bodyGrad.addColorStop(0.55, "#0284c7");
-      bodyGrad.addColorStop(1, "#0c4a6e");
+      bodyGrad.addColorStop(0, isDqn ? "#c4b5fd" : "#7dd3fc");
+      bodyGrad.addColorStop(0.55, isDqn ? "#7c3aed" : "#0284c7");
+      bodyGrad.addColorStop(1, isDqn ? "#4c1d95" : "#0c4a6e");
       ctx.beginPath();
       ctx.roundRect(-BIRD_RADIUS, -BIRD_RADIUS + 1, BIRD_RADIUS * 2, BIRD_RADIUS * 2 - 2, 10);
       ctx.fillStyle = bodyGrad;
@@ -1592,8 +1623,11 @@
       }
 
       // Oiseaux (IA robotique bleue vs Humain organique jaune)
+      if (state.ai2 && (state.ai2.alive || state.ai2.dying || state.gameOver)) {
+        drawRoboBird(state.ai2, 0.9, "DQN", true);
+      }
       if (state.ai && (state.ai.alive || state.ai.dying || state.gameOver)) {
-        drawRoboBird(state.ai, mode === "versus" ? 0.85 : 1.0, mode === "versus" ? "IA" : "");
+        drawRoboBird(state.ai, mode === "versus" ? 0.85 : 1.0, mode === "duel" ? "GA" : (mode === "versus" ? "AI" : ""), false);
       }
       if (state.human && (state.human.alive || state.human.dying || state.gameOver)) {
         drawHumanBird(state.human, 1.0, mode === "versus" ? "TOI" : "");
@@ -1784,11 +1818,22 @@
       if (hist.length) {
         const games = hist.map(h => h.games_played);
         const gens = hist.map(h => h.generation);
-        drawLineChart("chart-scores", [
-          { values: hist.map(h => h.max_score), color: "#b45309", width: 2.4 },
-          { values: hist.map(h => h.mean_score), color: "#0f3d5e", width: 2 },
-          { values: hist.map(h => h.median_score), color: "#15803d", width: 1.8, dashed: true },
-        ], games, "Games played");
+        if (loadedMetrics.ga && loadedMetrics.dqn) {
+          const gH = loadedMetrics.ga.history;
+          const dH = loadedMetrics.dqn.history;
+          const xG = gH.map(h => h.games_played);
+          drawLineChart("chart-scores", [
+            { values: gH.map(h => h.mean_score), color: "#0f3d5e", width: 2.4 },
+            { values: dH.map(h => h.mean_score), color: "#7c3aed", width: 2.4 },
+            { values: gH.map(h => h.max_score), color: "#b45309", width: 1.5, dashed: true },
+          ], xG, "Games played (Blue=GA, Purple=DQN)");
+        } else {
+          drawLineChart("chart-scores", [
+            { values: hist.map(h => h.max_score), color: "#b45309", width: 2.4 },
+            { values: hist.map(h => h.mean_score), color: "#0f3d5e", width: 2 },
+            { values: hist.map(h => h.median_score), color: "#15803d", width: 1.8, dashed: true },
+          ], games, "Games played");
+        }
 
         drawLineChart("chart-fitness", [
           { values: hist.map(h => h.max_fitness), color: "#5b21b6", width: 2.4 },
@@ -1965,10 +2010,14 @@
             const parsed = JSON.parse(ev.target.result);
             if (parsed.layers && Array.isArray(parsed.layers)) {
               loadedBrain = parsed;
+              if (parsed.method === "dqn") loadedBrains.dqn = parsed;
+              else loadedBrains.ga = parsed;
               updateBrainCard();
               if (mode === "human") setMode("ai");
               restartGame();
             } else if (parsed.history && parsed.test_summary) {
+              if (parsed.config && parsed.config.method === "dqn") loadedMetrics.dqn = parsed;
+              else loadedMetrics.ga = parsed;
               renderMetricsDashboard(parsed);
             } else {
               alert(`Format non reconnu pour ${file.name}. Utilise *_best_brain.json, *_metrics.json ou .mp4.`);
@@ -2011,11 +2060,13 @@
         ]);
         if (bRes.ok) {
           loadedBrain = await bRes.json();
+          loadedBrains.ga = loadedBrain;
           updateBrainCard();
           setMode("versus");
         }
         if (mRes.ok) {
           const metrics = await mRes.json();
+          loadedMetrics.ga = metrics;
           renderMetricsDashboard(metrics);
         }
       } catch (err) {
