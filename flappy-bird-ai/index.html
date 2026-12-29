@@ -1047,6 +1047,8 @@
         pipesPassedTotal: 0,
         currentDiff: initDiff,
         groundOffset: 0,
+        hillOffset: 0,
+        cloudOffset: 0,
         gameOver: false,
         frames: 0,
         flashAlpha: 0,
@@ -1159,6 +1161,8 @@
       const diff = getCurrentDifficulty(state.pipesPassedTotal);
       state.currentDiff = diff;
       state.groundOffset = (state.groundOffset + diff.speed) % 24.0;
+      state.hillOffset = (state.hillOffset + diff.speed * 0.22) % 200.0;
+      state.cloudOffset = (state.cloudOffset + diff.speed * 0.08) % 440.0;
 
       for (const p of state.pipes) p.x -= diff.speed;
 
@@ -1672,50 +1676,93 @@
       ctx.fillStyle = grad;
       ctx.fillRect(-15, -15, WIDTH + 30, GROUND_Y + 30);
 
-      // Nuages
-      ctx.fillStyle = "rgba(255,255,255,0.75)";
-      for (const [cx, cy] of [[75, 95], [215, 72], [335, 118]]) {
+      // Soleil doux discret
+      const sunGrad = ctx.createRadialGradient(330, 82, 6, 330, 82, 54);
+      sunGrad.addColorStop(0, "rgba(255, 250, 220, 0.85)");
+      sunGrad.addColorStop(1, "rgba(255, 250, 220, 0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath(); ctx.arc(330, 82, 54, 0, Math.PI * 2); ctx.fill();
+
+      // Nuages en parallaxe lente
+      ctx.fillStyle = "rgba(255,255,255,0.78)";
+      for (const [bx, cy, sc] of [[75, 92, 1.0], [225, 68, 0.85], [365, 118, 1.1]]) {
+        const cx = ((bx - state.cloudOffset + 480) % 480) - 40;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, 34, 16, 0, 0, Math.PI * 2);
-        ctx.ellipse(cx + 8, cy - 10, 22, 14, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, 34 * sc, 15 * sc, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 10 * sc, cy - 9 * sc, 21 * sc, 13 * sc, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx - 14 * sc, cy - 4 * sc, 16 * sc, 10 * sc, 0, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Tuyaux
+      // Collines et buissons lointains en parallaxe douce
+      ctx.fillStyle = "rgba(134, 206, 178, 0.55)";
+      for (let hx = -200; hx < WIDTH + 240; hx += 200) {
+        const x = hx - state.hillOffset;
+        ctx.beginPath();
+        ctx.arc(x + 70, GROUND_Y + 8, 72, Math.PI, 0);
+        ctx.arc(x + 155, GROUND_Y + 14, 58, Math.PI, 0);
+        ctx.fill();
+      }
+
+      // Tuyaux avec reflets spéculaires & ombre douce (ADN Flappy Bird)
       for (const p of state.pipes) {
         const topH = p.gap_y - p.gap / 2.0;
         const botY = p.gap_y + p.gap / 2.0;
 
-        ctx.fillStyle = "#52b748";
-        ctx.strokeStyle = "#2d6e28";
-        ctx.lineWidth = 2;
+        const drawPipeRect = (rx, ry, rw, rh) => {
+          if (rh <= 0) return;
+          ctx.fillStyle = "#52b748";
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.fillStyle = "rgba(167, 243, 140, 0.45)";
+          ctx.fillRect(rx + 6, ry, 10, rh);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+          ctx.fillRect(rx + 9, ry, 4, rh);
+          ctx.fillStyle = "rgba(25, 78, 22, 0.25)";
+          ctx.fillRect(rx + rw - 11, ry, 11, rh);
+          ctx.strokeStyle = "#2d6e28";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(rx, ry, rw, rh);
+        };
 
-        ctx.fillRect(p.x, 0, PIPE_WIDTH, topH);
-        ctx.strokeRect(p.x, 0, PIPE_WIDTH, topH);
-        ctx.fillStyle = "#60c654";
-        ctx.fillRect(p.x - 4, topH - 22, PIPE_WIDTH + 8, 22);
-        ctx.strokeRect(p.x - 4, topH - 22, PIPE_WIDTH + 8, 22);
-
-        ctx.fillStyle = "#52b748";
-        ctx.fillRect(p.x, botY, PIPE_WIDTH, GROUND_Y - botY);
-        ctx.strokeRect(p.x, botY, PIPE_WIDTH, GROUND_Y - botY);
-        ctx.fillStyle = "#60c654";
-        ctx.fillRect(p.x - 4, botY, PIPE_WIDTH + 8, 22);
-        ctx.strokeRect(p.x - 4, botY, PIPE_WIDTH + 8, 22);
+        drawPipeRect(p.x, 0, PIPE_WIDTH, topH);
+        drawPipeRect(p.x - 4, topH - 22, PIPE_WIDTH + 8, 22);
+        drawPipeRect(p.x, botY, PIPE_WIDTH, GROUND_Y - botY);
+        drawPipeRect(p.x - 4, botY, PIPE_WIDTH + 8, 22);
       }
 
-      // Sol
+      // Sol texturé + petites herbes qui défilent
       ctx.fillStyle = "#ded895";
       ctx.fillRect(-15, GROUND_Y, WIDTH + 30, HEIGHT - GROUND_Y + 20);
+      ctx.fillStyle = "#d0c77c";
+      ctx.fillRect(-15, GROUND_Y + 24, WIDTH + 30, 5);
+      // Petits cailloux discrets dans la terre
+      ctx.fillStyle = "rgba(154, 140, 82, 0.45)";
+      for (let gx = -24; gx < WIDTH + 48; gx += 48) {
+        const px = gx - (state.groundOffset * 2) % 48;
+        ctx.fillRect(px + 6, GROUND_Y + 33, 6, 3);
+        ctx.fillRect(px + 28, GROUND_Y + 40, 8, 3);
+      }
+      // Bandeau d'herbe + hachures
       ctx.fillStyle = "#73bf2e";
       ctx.fillRect(-15, GROUND_Y, WIDTH + 30, 14);
       ctx.strokeStyle = "#569b20";
       ctx.lineWidth = 3;
       for (let gx = -24; gx < WIDTH + 24; gx += 24) {
+        const x = gx - state.groundOffset;
         ctx.beginPath();
-        ctx.moveTo(gx - state.groundOffset, GROUND_Y + 14);
-        ctx.lineTo(gx - state.groundOffset - 10, GROUND_Y);
+        ctx.moveTo(x, GROUND_Y + 14);
+        ctx.lineTo(x - 10, GROUND_Y);
         ctx.stroke();
+        // Petites touffes d'herbe fines qui dépassent en haut du sol
+        ctx.save();
+        ctx.strokeStyle = "#4d8f1d";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x + 4, GROUND_Y); ctx.lineTo(x + 1, GROUND_Y - 6);
+        ctx.moveTo(x + 6, GROUND_Y); ctx.lineTo(x + 6, GROUND_Y - 8);
+        ctx.moveTo(x + 8, GROUND_Y); ctx.lineTo(x + 11, GROUND_Y - 5);
+        ctx.stroke();
+        ctx.restore();
       }
 
       // Lignes de visée de l'IA (uniquement si le tuyau est visible à l'écran !)
