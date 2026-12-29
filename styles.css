@@ -1202,17 +1202,18 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 0.9fr 1.1fr;
   gap: 56px;
-  align-items: start;
+  align-items: center;
   padding-bottom: 48px;
 }
 
 .footer-title {
   font-size: 1.8rem;
+  line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.025em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .footer-text {
@@ -1294,13 +1295,13 @@ footer {
 
 .footer-identity {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
 }
 
 .footer-portrait {
-  width: 104px;
-  height: 104px;
+  width: 108px;
+  height: 108px;
   flex-shrink: 0;
   overflow: hidden;
   cursor: zoom-in;
