@@ -1570,7 +1570,29 @@
       ctx.textAlign = "center";
       ctx.lineJoin = "round";
 
-      if (mode === "versus") {
+      if (mode === "duel") {
+        const gaS = state.ai ? state.ai.score : 0;
+        const dqnS = state.ai2 ? state.ai2.score : 0;
+        ctx.save();
+        ctx.translate(WIDTH * 0.34, 58);
+        ctx.font = "900 38px sans-serif";
+        ctx.lineWidth = 6; ctx.strokeStyle = "#0f172a";
+        ctx.strokeText(String(gaS), 0, 0);
+        ctx.fillStyle = "#38bdf8"; ctx.fillText(String(gaS), 0, 0);
+        ctx.font = "bold 11px sans-serif"; ctx.fillStyle = "#0f172a";
+        ctx.fillText("GA", 0, 16);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.66, 58);
+        ctx.font = "900 38px sans-serif";
+        ctx.lineWidth = 6; ctx.strokeStyle = "#0f172a";
+        ctx.strokeText(String(dqnS), 0, 0);
+        ctx.fillStyle = "#a78bfa"; ctx.fillText(String(dqnS), 0, 0);
+        ctx.font = "bold 11px sans-serif"; ctx.fillStyle = "#0f172a";
+        ctx.fillText("DQN", 0, 16);
+        ctx.restore();
+      } else if (mode === "versus") {
         // Deux scores en haut
         const hs = state.human ? state.human.score : 0;
         const as = state.ai ? state.ai.score : 0;
@@ -1773,11 +1795,17 @@
         ctx.font = "16px sans-serif";
         ctx.fillStyle = "#e2e8f0";
         if (mode === "versus") {
-          const hs = state.human.score, as = state.ai.score;
+          const hs = state.human ? state.human.score : 0;
+          const as = state.ai ? state.ai.score : 0;
           const winner = hs > as ? "You beat the AI!" : as > hs ? "AI wins this round!" : "Dead tie!";
           ctx.fillText(`${winner}  (${hs} vs ${as})`, WIDTH / 2, HEIGHT / 2 + 8);
+        } else if (mode === "duel") {
+          const gaS = state.ai ? state.ai.score : 0;
+          const dqnS = state.ai2 ? state.ai2.score : 0;
+          const winner = dqnS > gaS ? "DQN wins!" : gaS > dqnS ? "GA wins!" : "Dead tie!";
+          ctx.fillText(`${winner}  (GA ${gaS} vs DQN ${dqnS})`, WIDTH / 2, HEIGHT / 2 + 8);
         } else {
-          const s = mode === "ai" ? state.ai.score : state.human.score;
+          const s = mode === "ai" ? (state.ai ? state.ai.score : 0) : (state.human ? state.human.score : 0);
           ctx.fillText(`Final score: ${s}`, WIDTH / 2, HEIGHT / 2 + 8);
         }
         ctx.font = "14px sans-serif";
@@ -2134,7 +2162,7 @@
     function loop(now) {
       const dt = Math.min(100, now - lastTime);
       lastTime = now;
-      const effectiveSpeed = (mode === "ai" && !state.gameOver) ? PARAMS.simSpeed : 1;
+      const effectiveSpeed = ((mode === "ai" || mode === "duel") && !state.gameOver) ? PARAMS.simSpeed : 1;
       accumulator += dt * effectiveSpeed;
 
       while (accumulator >= FIXED_DT) {
