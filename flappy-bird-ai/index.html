@@ -2270,23 +2270,36 @@
     });
 
 
-    // Auto-load real trained brain & metrics from this site!
+    // Auto-load real trained GA + DQN brains & metrics from this site!
     async function loadPretrainedFromSite() {
       try {
-        const [bRes, mRes] = await Promise.all([
+        const [gbRes, gmRes, dbRes, dmRes] = await Promise.all([
           fetch("./ga_best_brain.json"),
-          fetch("./ga_metrics.json")
+          fetch("./ga_metrics.json"),
+          fetch("./dqn_best_brain.json"),
+          fetch("./dqn_metrics.json")
         ]);
-        if (bRes.ok) {
-          loadedBrain = await bRes.json();
-          loadedBrains.ga = loadedBrain;
+        if (gbRes.ok) {
+          loadedBrains.ga = await gbRes.json();
+          loadedBrain = loadedBrains.ga;
+        }
+        if (dbRes.ok) {
+          loadedBrains.dqn = await dbRes.json();
+        }
+        if (gmRes.ok) {
+          loadedMetrics.ga = await gmRes.json();
+        }
+        if (dmRes.ok) {
+          loadedMetrics.dqn = await dmRes.json();
+        }
+        if (loadedBrain) {
           updateBrainCard();
           setMode("versus");
         }
-        if (mRes.ok) {
-          const metrics = await mRes.json();
-          loadedMetrics.ga = metrics;
-          renderMetricsDashboard(metrics);
+        if (loadedMetrics.dqn) {
+          renderMetricsDashboard(loadedMetrics.dqn);
+        } else if (loadedMetrics.ga) {
+          renderMetricsDashboard(loadedMetrics.ga);
         }
       } catch (err) {
         console.warn("Could not auto-load pretrained JSON:", err);

@@ -277,9 +277,9 @@ const PROJECT_DOSSIERS = {
         { label: 'Open in Colab', href: 'https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb', external: true }
       ],
       specs: [
-        { label: 'Stage 1', value: 'Genetic Algo (50 birds)' },
-        { label: 'Inputs', value: '8 (4 screen coords × 2f)' },
-        { label: '10-Seed Test', value: '16.2 ± 6.4 (max 22)' }
+        { label: 'Budget', value: '1,750 games each' },
+        { label: 'GA (10-Seed)', value: '16.2 ± 6.4 (max 22)' },
+        { label: 'DQN (10-Seed)', value: '18.9 ± 4.1 (max 26)' }
       ],
       bullets: [
         'Fair vision rule: after my first prototype trivially hit 100/100 in 2 generations, I removed internal velocity and off-screen pipes. The 8→16→1 network only receives 4 on-screen coordinates stacked across 2 frames (t and t-1) to infer speed on its own.',
@@ -299,9 +299,9 @@ const PROJECT_DOSSIERS = {
         { label: 'Ouvrir dans Colab', href: 'https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb', external: true }
       ],
       specs: [
-        { label: 'Étape 1', value: 'Algo Génétique (50 oiseaux)' },
-        { label: 'Entrées', value: '8 (4 coords écran × 2f)' },
-        { label: 'Test 10 seeds', value: '16,2 ± 6,4 (max 22)' }
+        { label: 'Budget', value: '1 750 parties chacun' },
+        { label: 'GA (10 tests)', value: '16,2 ± 6,4 (max 22)' },
+        { label: 'DQN (10 tests)', value: '18,9 ± 4,1 (max 26)' }
       ],
       bullets: [
         'Principe de vision équitable : après un premier prototype qui atteignait 100/100 dès la génération 2, j’ai supprimé la vitesse interne et les tuyaux hors champ. Le réseau 8→16→1 ne voit que 4 coordonnées visibles sur 2 images successives (t et t-1) pour déduire la vitesse seul.',
