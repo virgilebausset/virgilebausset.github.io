@@ -394,9 +394,62 @@
       border-radius: 50%;
       margin-right: 4px;
     }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--panel-2);
+    }
+    .view-toggle button {
+      border: none;
+      border-radius: 0;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      background: transparent;
+      color: var(--muted);
+    }
+    .view-toggle button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .compare-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) {
+      .compare-banner { grid-template-columns: 1fr; }
+    }
+    .model-summary-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+    }
+    .model-summary-card.dqn { border-left-color: #7c3aed; }
+    .model-summary-card .m-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .side-by-side-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .side-by-side-grid { grid-template-columns: 1fr; }
+    }
     canvas.chart-canvas {
       width: 100%;
-      height: 210px;
+      height: 230px;
       display: block;
     }
     /* Video Gallery */
@@ -640,56 +693,113 @@
     <div class="card">
       <div class="dashboard-header">
         <div>
-          <h2 style="margin:0; font-size:1.1rem;">Training Results &amp; Benchmark (35 Generations · 1,750 Games)</h2>
+          <h2 style="margin:0; font-size:1.1rem;">Training Results &amp; GA vs DQN Comparison</h2>
           <span id="metrics-subtitle" style="font-size:0.8rem; color:var(--muted);">
-            Importe <code>ga_metrics.json</code> (ou clique sur « Reload Metrics ») pour afficher les résultats complets de ton entraînement.
+            GA baseline is pre-loaded. Drop <code>dqn_metrics.json</code> to compare both models.
           </span>
         </div>
-        <div id="metrics-badges"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div id="metrics-badges"></div>
+          <div class="view-toggle" role="group" aria-label="Chart layout">
+            <button id="btn-view-overlay" class="active" onclick="setChartLayout('overlay')">Superposées</button>
+            <button id="btn-view-side" onclick="setChartLayout('side')">Côte à côte</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-banner" id="compare-banner">
+        <div class="model-summary-card ga" id="summary-ga">
+          <div class="m-title"><span>Genetic Algorithm (GA)</span><span class="badge">Loaded</span></div>
+          <div id="summary-ga-body" style="color:var(--muted);">Loading ga_metrics.json…</div>
+        </div>
+        <div class="model-summary-card dqn" id="summary-dqn">
+          <div class="m-title"><span>Deep RL (DQN)</span><span class="badge" id="badge-dqn" style="background:rgba(124,58,237,0.12); color:#7c3aed;">Not loaded</span></div>
+          <div id="summary-dqn-body" style="color:var(--muted);">Drop <code>dqn_metrics.json</code> from Notebook 02 to compare side-by-side or overlaid.</div>
+        </div>
       </div>
 
       <div class="kpi-grid" id="kpi-grid">
         <div class="kpi-card"><div class="k">Test Mean Score</div><div class="v" id="kpi-test-mean">—</div><div class="s" id="kpi-test-std">10 unseen seeds</div></div>
         <div class="kpi-card"><div class="k">Min / Max (Test)</div><div class="v" id="kpi-test-minmax">—</div><div class="s">Fixed unseen seeds</div></div>
         <div class="kpi-card"><div class="k">Total Games</div><div class="v" id="kpi-games">—</div><div class="s" id="kpi-gens">Generations × Population</div></div>
-        <div class="kpi-card"><div class="k">Peak Train Score</div><div class="v" id="kpi-train-max">—</div><div class="s" id="kpi-train-mean">Moyenne finale</div></div>
-        <div class="kpi-card"><div class="k">Hyperparameters</div><div class="v" id="kpi-mut" style="font-size:1rem;">—</div><div class="s" id="kpi-arch">Architecture réseau</div></div>
+        <div class="kpi-card"><div class="k">Peak Train Score</div><div class="v" id="kpi-train-max">—</div><div class="s" id="kpi-train-mean">Final mean</div></div>
+        <div class="kpi-card"><div class="k">Hyperparameters</div><div class="v" id="kpi-mut" style="font-size:1rem;">—</div><div class="s" id="kpi-arch">Network</div></div>
       </div>
 
-      <div class="charts-grid">
+      <div id="charts-overlay-wrap" class="charts-grid">
         <div class="chart-box">
           <div class="chart-title">
-            <span>Score vs Total Games</span>
-            <div class="legend">
+            <span>Score vs Games Played</span>
+            <div class="legend" id="legend-scores">
+              <span><i class="dot" style="background:#0f3d5e;"></i>GA</span>
+              <span><i class="dot" style="background:#7c3aed;"></i>DQN</span>
               <span><i class="dot" style="background:#b45309;"></i>Max</span>
-              <span><i class="dot" style="background:#0f3d5e;"></i>Moy</span>
-              <span><i class="dot" style="background:#15803d;"></i>Méd</span>
             </div>
           </div>
-          <canvas id="chart-scores" class="chart-canvas" width="380" height="210"></canvas>
-        </div>
-
-        <div class="chart-box">
-          <div class="chart-title">
-            <span>Fitness per Generation</span>
-            <div class="legend">
-              <span><i class="dot" style="background:#5b21b6;"></i>Max</span>
-              <span><i class="dot" style="background:#be185d;"></i>Moy</span>
-            </div>
-          </div>
-          <canvas id="chart-fitness" class="chart-canvas" width="380" height="210"></canvas>
+          <canvas id="chart-scores" class="chart-canvas"></canvas>
         </div>
 
         <div class="chart-box">
           <div class="chart-title">
             <span>Benchmark: 10 Unseen Test Runs</span>
             <div class="legend">
-              <span><i class="dot" style="background:#0f3d5e;"></i>Score</span>
-              <span><i class="dot" style="background:#b45309;"></i>Moyenne</span>
+              <span><i class="dot" style="background:#0f3d5e;"></i>GA</span>
+              <span><i class="dot" style="background:#7c3aed;"></i>DQN</span>
             </div>
           </div>
-          <canvas id="chart-test" class="chart-canvas" width="380" height="210"></canvas>
+          <canvas id="chart-test" class="chart-canvas"></canvas>
         </div>
+
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>Fitness / Progression</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#0f3d5e;"></i>GA</span>
+              <span><i class="dot" style="background:#7c3aed;"></i>DQN</span>
+            </div>
+          </div>
+          <canvas id="chart-fitness" class="chart-canvas"></canvas>
+        </div>
+      </div>
+
+      <div id="charts-side-wrap" class="side-by-side-grid" style="display:none;">
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>GA — Score vs Games Played</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#b45309;"></i>Max</span>
+              <span><i class="dot" style="background:#0f3d5e;"></i>Mean</span>
+            </div>
+          </div>
+          <canvas id="chart-ga-score" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>DQN — Score vs Games Played</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#a78bfa;"></i>Val Max</span>
+              <span><i class="dot" style="background:#7c3aed;"></i>Val Mean</span>
+            </div>
+          </div>
+          <canvas id="chart-dqn-score" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>GA — 10 Unseen Test Runs</span>
+            <div class="legend"><span><i class="dot" style="background:#0f3d5e;"></i>GA Score</span></div>
+          </div>
+          <canvas id="chart-ga-test" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>DQN — 10 Unseen Test Runs</span>
+            <div class="legend"><span><i class="dot" style="background:#7c3aed;"></i>DQN Score</span></div>
+          </div>
+          <canvas id="chart-dqn-test" class="chart-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
     <!-- VIDEO GALLERY SECTION -->
     <div class="card">
       <div class="dashboard-header" style="margin-bottom:10px;">
@@ -1211,9 +1321,7 @@
     // RENDU TIMELINE / OSCILLOSCOPE DES ACTIONS IA
     // =========================================================================
     function renderTimeline() {
-      const w = tlCanvas.width;
-      const h = tlCanvas.height;
-      tlCtx.clearRect(0, 0, w, h);
+      const { W: w, H: h } = prepHiDPICanvas(tlCanvas);
 
       // Ligne seuil 0
       const midY = h * 0.52;
@@ -1679,53 +1787,92 @@
     }
 
     // =========================================================================
-    // GRAPHIQUES & STATS (ga_metrics.json)
+    // GRAPHIQUES HiDPI RETINA & COMPARAISON GA vs DQN (SUPERPOSÉES / CÔTE À CÔTE)
     // =========================================================================
-    function drawLineChart(canvasId, seriesList, xValues, xLabel) {
-      const c = document.getElementById(canvasId);
-      const g = c.getContext("2d");
-      const W = c.width, H = c.height;
-      g.clearRect(0, 0, W, H);
+    let chartLayout = "overlay";
 
-      const pad = { l: 42, r: 12, t: 14, b: 28 };
+    function prepHiDPICanvas(c) {
+      const rect = c.getBoundingClientRect();
+      const cssW = Math.max(240, Math.round(rect.width || 380));
+      const cssH = Math.max(160, Math.round(rect.height || 230));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (c.width !== Math.round(cssW * dpr) || c.height !== Math.round(cssH * dpr)) {
+        c.width = Math.round(cssW * dpr);
+        c.height = Math.round(cssH * dpr);
+      }
+      const g = c.getContext("2d");
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, cssW, cssH);
+      return { g, W: cssW, H: cssH };
+    }
+
+    function setChartLayout(modeName) {
+      chartLayout = modeName;
+      document.getElementById("btn-view-overlay").classList.toggle("active", modeName === "overlay");
+      document.getElementById("btn-view-side").classList.toggle("active", modeName === "side");
+      document.getElementById("charts-overlay-wrap").style.display = modeName === "overlay" ? "grid" : "none";
+      document.getElementById("charts-side-wrap").style.display = modeName === "side" ? "grid" : "none";
+      redrawAllCharts();
+    }
+
+    function drawEmptyChart(canvasId, message) {
+      const c = document.getElementById(canvasId);
+      if (!c || c.offsetParent === null) return;
+      const { g, W, H } = prepHiDPICanvas(c);
+      g.fillStyle = "#5a6270";
+      g.font = "12px IBM Plex Sans, sans-serif";
+      g.textAlign = "center";
+      g.fillText(message, W / 2, H / 2);
+    }
+
+    function drawLineChart(canvasId, seriesList, xLabel) {
+      const c = document.getElementById(canvasId);
+      if (!c || c.offsetParent === null) return;
+      const { g, W, H } = prepHiDPICanvas(c);
+
+      const pad = { l: 44, r: 14, t: 14, b: 32 };
       const plotW = W - pad.l - pad.r;
       const plotH = H - pad.t - pad.b;
 
-      const allY = seriesList.flatMap(s => s.values);
-      const maxY = Math.max(1, ...allY) * 1.08;
-      const minX = Math.min(...xValues);
-      const maxX = Math.max(...xValues, minX + 1);
+      const allX = seriesList.flatMap(s => s.x);
+      const allY = seriesList.flatMap(s => s.y);
+      if (!allX.length || !allY.length) return;
 
-      // Grille horizontale
+      const minX = Math.min(...allX);
+      const maxX = Math.max(...allX, minX + 1);
+      const maxY = Math.max(5, ...allY) * 1.1;
+
       g.strokeStyle = "rgba(100, 116, 139, 0.18)";
+      g.lineWidth = 1;
       g.fillStyle = "#5a6270";
-      g.font = "10px ui-monospace, monospace";
+      g.font = "11px ui-monospace, monospace";
       g.textAlign = "right";
       for (let i = 0; i <= 4; i++) {
         const yVal = (maxY / 4) * i;
         const y = pad.t + plotH - (yVal / maxY) * plotH;
         g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
-        g.fillText(yVal >= 100 ? Math.round(yVal) : yVal.toFixed(0), pad.l - 6, y + 3);
+        g.fillText(yVal >= 100 ? Math.round(yVal) : yVal.toFixed(0), pad.l - 7, y + 4);
       }
 
-      // Labels X
       g.textAlign = "center";
-      g.fillText(String(minX), pad.l, H - 12);
-      g.fillText(String(Math.round((minX + maxX) / 2)), pad.l + plotW / 2, H - 12);
-      g.fillText(String(maxX), W - pad.r, H - 12);
+      g.fillText(String(minX), pad.l, H - 15);
+      g.fillText(String(Math.round((minX + maxX) / 2)), pad.l + plotW / 2, H - 15);
+      g.fillText(String(maxX), W - pad.r, H - 15);
       g.fillStyle = "#64748b";
+      g.font = "11px IBM Plex Sans, sans-serif";
       g.fillText(xLabel, pad.l + plotW / 2, H - 2);
 
-      // Courbes
       for (const s of seriesList) {
         g.save();
         g.strokeStyle = s.color;
-        g.lineWidth = s.width || 2;
-        if (s.dashed) g.setLineDash([4, 4]);
+        g.lineWidth = s.width || 2.2;
+        g.lineJoin = "round";
+        g.lineCap = "round";
+        if (s.dashed) g.setLineDash([5, 4]);
         g.beginPath();
-        s.values.forEach((v, idx) => {
-          const x = pad.l + ((xValues[idx] - minX) / (maxX - minX)) * plotW;
-          const y = pad.t + plotH - (v / maxY) * plotH;
+        s.x.forEach((xv, idx) => {
+          const x = pad.l + ((xv - minX) / (maxX - minX)) * plotW;
+          const y = pad.t + plotH - (s.y[idx] / maxY) * plotH;
           if (idx === 0) g.moveTo(x, y);
           else g.lineTo(x, y);
         });
@@ -1734,51 +1881,145 @@
       }
     }
 
-    function drawBarChart(canvasId, scores, meanVal) {
+    function drawGroupedBarChart(canvasId, seriesBars) {
       const c = document.getElementById(canvasId);
-      const g = c.getContext("2d");
-      const W = c.width, H = c.height;
-      g.clearRect(0, 0, W, H);
+      if (!c || c.offsetParent === null) return;
+      const { g, W, H } = prepHiDPICanvas(c);
 
-      const pad = { l: 38, r: 12, t: 16, b: 26 };
+      const pad = { l: 40, r: 12, t: 18, b: 28 };
       const plotW = W - pad.l - pad.r;
       const plotH = H - pad.t - pad.b;
-      const maxY = Math.max(10, ...scores) * 1.12;
+
+      const allVals = seriesBars.flatMap(s => s.scores);
+      const maxY = Math.max(10, ...allVals) * 1.15;
+      const nGroups = Math.max(...seriesBars.map(s => s.scores.length));
 
       g.strokeStyle = "rgba(100, 116, 139, 0.18)";
+      g.lineWidth = 1;
       g.fillStyle = "#5a6270";
-      g.font = "10px ui-monospace, monospace";
+      g.font = "11px ui-monospace, monospace";
       g.textAlign = "right";
       for (let i = 0; i <= 4; i++) {
         const yVal = (maxY / 4) * i;
         const y = pad.t + plotH - (yVal / maxY) * plotH;
         g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
-        g.fillText(Math.round(yVal), pad.l - 6, y + 3);
+        g.fillText(Math.round(yVal), pad.l - 6, y + 4);
       }
 
-      const barGap = 6;
-      const barW = (plotW - barGap * (scores.length + 1)) / scores.length;
-      scores.forEach((sc, i) => {
-        const x = pad.l + barGap + i * (barW + barGap);
-        const bh = (sc / maxY) * plotH;
-        const y = pad.t + plotH - bh;
-        g.fillStyle = "#0f3d5e";
-        g.beginPath();
-        g.roundRect(x, y, barW, bh, [4, 4, 0, 0]);
-        g.fill();
+      const groupW = plotW / nGroups;
+      const innerGap = seriesBars.length > 1 ? 2 : 0;
+      const barW = Math.max(6, (groupW - 10 - innerGap * (seriesBars.length - 1)) / seriesBars.length);
+
+      for (let i = 0; i < nGroups; i++) {
+        const gx = pad.l + i * groupW + 5;
+        seriesBars.forEach((s, si) => {
+          const sc = s.scores[i] ?? 0;
+          const bh = (sc / maxY) * plotH;
+          const x = gx + si * (barW + innerGap);
+          const y = pad.t + plotH - bh;
+          g.fillStyle = s.color;
+          g.beginPath();
+          g.roundRect(x, y, barW, bh, [3, 3, 0, 0]);
+          g.fill();
+        });
         g.fillStyle = "#5a6270";
         g.textAlign = "center";
-        g.fillText(`#${i + 1}`, x + barW / 2, H - 10);
-      });
+        g.font = "10px ui-monospace, monospace";
+        g.fillText(`T${i + 1}`, pad.l + i * groupW + groupW / 2, H - 10);
+      }
 
-      // Ligne moyenne
-      const my = pad.t + plotH - (meanVal / maxY) * plotH;
-      g.save();
-      g.strokeStyle = "#b45309";
-      g.lineWidth = 2;
-      g.setLineDash([5, 4]);
-      g.beginPath(); g.moveTo(pad.l, my); g.lineTo(W - pad.r, my); g.stroke();
-      g.restore();
+      seriesBars.forEach((s) => {
+        if (s.mean === undefined) return;
+        const my = pad.t + plotH - (s.mean / maxY) * plotH;
+        g.save();
+        g.strokeStyle = s.meanColor || s.color;
+        g.lineWidth = 1.8;
+        g.setLineDash([5, 4]);
+        g.beginPath(); g.moveTo(pad.l, my); g.lineTo(W - pad.r, my); g.stroke();
+        g.restore();
+      });
+    }
+
+    function updateSummaryBanner() {
+      const ga = loadedMetrics.ga;
+      const dqn = loadedMetrics.dqn;
+      if (ga) {
+        const t = ga.test_summary || {};
+        const totalG = ga.history?.length ? ga.history[ga.history.length - 1].games_played : 1750;
+        document.getElementById("summary-ga-body").innerHTML =
+          `Test mean: <strong>${t.mean?.toFixed(1) ?? "—"} ± ${t.std?.toFixed(1) ?? "—"}</strong> · Max: <strong>${t.max ?? "—"}</strong> · ${totalG} games · 8→16→1`;
+      }
+      if (dqn) {
+        const t = dqn.test_summary || {};
+        const totalG = dqn.history?.length ? dqn.history[dqn.history.length - 1].games_played : 1750;
+        document.getElementById("badge-dqn").textContent = "Loaded";
+        document.getElementById("summary-dqn-body").innerHTML =
+          `Test mean: <strong>${t.mean?.toFixed(1) ?? "—"} ± ${t.std?.toFixed(1) ?? "—"}</strong> · Max: <strong>${t.max ?? "—"}</strong> · ${totalG} games · 8→64→64→2`;
+      }
+    }
+
+    function redrawAllCharts() {
+      const ga = loadedMetrics.ga;
+      const dqn = loadedMetrics.dqn;
+      updateSummaryBanner();
+
+      if (chartLayout === "overlay") {
+        const scoreSeries = [];
+        if (ga?.history?.length) {
+          const x = ga.history.map(h => h.games_played);
+          scoreSeries.push({ x, y: ga.history.map(h => h.mean_score), color: "#0f3d5e", width: 2.5 });
+          scoreSeries.push({ x, y: ga.history.map(h => h.max_score), color: "#b45309", width: 1.6, dashed: true });
+        }
+        if (dqn?.history?.length) {
+          const x = dqn.history.map(h => h.games_played);
+          scoreSeries.push({ x, y: dqn.history.map(h => h.mean_score), color: "#7c3aed", width: 2.6 });
+          scoreSeries.push({ x, y: dqn.history.map(h => h.max_score), color: "#a78bfa", width: 1.6, dashed: true });
+        }
+        if (scoreSeries.length) drawLineChart("chart-scores", scoreSeries, "Games played");
+
+        const barSeries = [];
+        if (ga?.test_summary?.scores?.length) {
+          barSeries.push({ scores: ga.test_summary.scores, mean: ga.test_summary.mean, color: "#0f3d5e", meanColor: "#0f3d5e" });
+        }
+        if (dqn?.test_summary?.scores?.length) {
+          barSeries.push({ scores: dqn.test_summary.scores, mean: dqn.test_summary.mean, color: "#7c3aed", meanColor: "#7c3aed" });
+        }
+        if (barSeries.length) drawGroupedBarChart("chart-test", barSeries);
+
+        const fitSeries = [];
+        if (ga?.history?.length) {
+          const x = ga.history.map(h => h.games_played);
+          fitSeries.push({ x, y: ga.history.map(h => h.max_fitness), color: "#0f3d5e", width: 2.2 });
+        }
+        if (dqn?.history?.length) {
+          const x = dqn.history.map(h => h.games_played);
+          fitSeries.push({ x, y: dqn.history.map(h => h.max_fitness), color: "#7c3aed", width: 2.2 });
+        }
+        if (fitSeries.length) drawLineChart("chart-fitness", fitSeries, "Games played");
+      } else {
+        if (ga?.history?.length) {
+          const x = ga.history.map(h => h.games_played);
+          drawLineChart("chart-ga-score", [
+            { x, y: ga.history.map(h => h.max_score), color: "#b45309", width: 2.2 },
+            { x, y: ga.history.map(h => h.mean_score), color: "#0f3d5e", width: 2.2 },
+          ], "Games played");
+          drawGroupedBarChart("chart-ga-test", [{ scores: ga.test_summary.scores, mean: ga.test_summary.mean, color: "#0f3d5e", meanColor: "#b45309" }]);
+        } else {
+          drawEmptyChart("chart-ga-score", "Drop ga_metrics.json");
+          drawEmptyChart("chart-ga-test", "Drop ga_metrics.json");
+        }
+        if (dqn?.history?.length) {
+          const x = dqn.history.map(h => h.games_played);
+          drawLineChart("chart-dqn-score", [
+            { x, y: dqn.history.map(h => h.max_score), color: "#a78bfa", width: 2.0, dashed: true },
+            { x, y: dqn.history.map(h => h.mean_score), color: "#7c3aed", width: 2.4 },
+          ], "Games played");
+          drawGroupedBarChart("chart-dqn-test", [{ scores: dqn.test_summary.scores, mean: dqn.test_summary.mean, color: "#7c3aed", meanColor: "#b45309" }]);
+        } else {
+          drawEmptyChart("chart-dqn-score", "Drop dqn_metrics.json from Notebook 02");
+          drawEmptyChart("chart-dqn-test", "Drop dqn_metrics.json from Notebook 02");
+        }
+      }
     }
 
     function renderMetricsDashboard(data) {
@@ -1787,23 +2028,25 @@
       const test = data.test_summary || {};
 
       document.getElementById("metrics-subtitle").textContent =
-        `Expérience : ${cfg.experiment_name || "Sans nom"} — Méthode : ${cfg.method || "GA"}`;
+        (loadedMetrics.ga && loadedMetrics.dqn)
+          ? "Comparing Genetic Algorithm vs Deep RL (DQN) on identical 8-input fair vision & 10 test seeds."
+          : `Loaded: ${cfg.experiment_name || "Experiment"} (${cfg.method === "dqn" ? "Deep RL" : "Genetic Algorithm"}). Drop the other model's metrics.json to compare.`;
       document.getElementById("metrics-badges").innerHTML = `
-        <span class="badge">${cfg.method === "dqn" ? "Deep RL (DQN)" : "Genetic Algorithm"}</span>
-        ${cfg.progressive_difficulty ? '<span class="badge gold">Progressive difficulty</span>' : '<span class="badge green">Difficulté fixe</span>'}
+        ${loadedMetrics.ga ? '<span class="badge">GA ✓</span>' : ""}
+        ${loadedMetrics.dqn ? '<span class="badge" style="background:rgba(124,58,237,0.14); color:#7c3aed;">DQN ✓</span>' : ""}
       `;
 
       document.getElementById("kpi-test-mean").textContent =
         test.mean !== undefined ? `${test.mean.toFixed(1)}` : "—";
       document.getElementById("kpi-test-std").textContent =
-        test.std !== undefined ? `± ${test.std.toFixed(1)} (10 parties)` : "10 unseen seeds";
+        test.std !== undefined ? `± ${test.std.toFixed(1)} (10 unseen seeds)` : "10 unseen seeds";
       document.getElementById("kpi-test-minmax").textContent =
         test.min !== undefined ? `${test.min} / ${test.max}` : "—";
 
-      const totalGames = hist.length ? hist[hist.length - 1].games_played : (cfg.generations || 0) * (cfg.population_size || 0);
+      const totalGames = hist.length ? hist[hist.length - 1].games_played : (cfg.episodes || (cfg.generations || 0) * (cfg.population_size || 0));
       document.getElementById("kpi-games").textContent = totalGames || "—";
       document.getElementById("kpi-gens").textContent =
-        cfg.generations ? `${cfg.generations} générations × ${cfg.population_size} oiseaux` : "Total cumulé";
+        cfg.method === "dqn" ? `${cfg.episodes || totalGames} episodes` : `${cfg.generations} gen × ${cfg.population_size} birds`;
 
       const maxTrain = hist.length ? Math.max(...hist.map(h => h.max_score)) : "—";
       const lastMean = hist.length ? hist[hist.length - 1].mean_score.toFixed(1) : "—";
@@ -1811,40 +2054,16 @@
       document.getElementById("kpi-train-mean").textContent = `Final mean: ${lastMean}`;
 
       document.getElementById("kpi-mut").textContent =
-        cfg.mutation_rate !== undefined ? `mut=${cfg.mutation_rate} / σ=${cfg.mutation_std}` : "—";
+        cfg.method === "dqn"
+          ? `lr=${cfg.lr} / γ=${cfg.gamma}`
+          : (cfg.mutation_rate !== undefined ? `mut=${cfg.mutation_rate} / σ=${cfg.mutation_std}` : "—");
       document.getElementById("kpi-arch").textContent =
-        cfg.hidden_size ? `Network: 8 → ${cfg.hidden_size} → 1` : "Architecture";
+        cfg.method === "dqn" ? "Network: 8 → 64 → 64 → 2" : `Network: 8 → ${cfg.hidden_size || 16} → 1`;
 
-      if (hist.length) {
-        const games = hist.map(h => h.games_played);
-        const gens = hist.map(h => h.generation);
-        if (loadedMetrics.ga && loadedMetrics.dqn) {
-          const gH = loadedMetrics.ga.history;
-          const dH = loadedMetrics.dqn.history;
-          const xG = gH.map(h => h.games_played);
-          drawLineChart("chart-scores", [
-            { values: gH.map(h => h.mean_score), color: "#0f3d5e", width: 2.4 },
-            { values: dH.map(h => h.mean_score), color: "#7c3aed", width: 2.4 },
-            { values: gH.map(h => h.max_score), color: "#b45309", width: 1.5, dashed: true },
-          ], xG, "Games played (Blue=GA, Purple=DQN)");
-        } else {
-          drawLineChart("chart-scores", [
-            { values: hist.map(h => h.max_score), color: "#b45309", width: 2.4 },
-            { values: hist.map(h => h.mean_score), color: "#0f3d5e", width: 2 },
-            { values: hist.map(h => h.median_score), color: "#15803d", width: 1.8, dashed: true },
-          ], games, "Games played");
-        }
-
-        drawLineChart("chart-fitness", [
-          { values: hist.map(h => h.max_fitness), color: "#5b21b6", width: 2.4 },
-          { values: hist.map(h => h.mean_fitness), color: "#be185d", width: 2 },
-        ], gens, "Generation");
-      }
-
-      if (test.scores && test.scores.length) {
-        drawBarChart("chart-test", test.scores, test.mean || 0);
-      }
+      redrawAllCharts();
     }
+
+    window.addEventListener("resize", () => redrawAllCharts());
 
     function loadDemoMetrics() {
       const hist = [];
