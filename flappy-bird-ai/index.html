@@ -577,6 +577,20 @@
           <button id="mode-duel" onclick="setMode('duel')">GA vs DQN</button>
         </div>
 
+        <div class="section-title" style="margin-top:10px;">
+          <span>AI Opponent / Model</span>
+          <span style="font-size:0.7rem; color:var(--muted); font-weight:500;">Default: GA vs DQN</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+          <button id="pick-dqn" class="active" style="font-size:0.75rem; padding:7px 8px;" onclick="selectModel('dqn')">Double DQN <span style="opacity:0.75;">(18.9)</span></button>
+          <button id="pick-ga" style="font-size:0.75rem; padding:7px 8px;" onclick="selectModel('ga')">Genetic Algo <span style="opacity:0.75;">(16.2)</span></button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:10px;">
+          <button id="pick-claude" style="font-size:0.72rem; padding:6px 6px;" onclick="selectModel('claude')">Claude <span style="opacity:0.7;">(20.9)</span></button>
+          <button id="pick-gemini" style="font-size:0.72rem; padding:6px 6px;" onclick="selectModel('gemini')">Gemini <span style="opacity:0.7;">(0.0)</span></button>
+          <button id="pick-chatgpt" style="font-size:0.72rem; padding:6px 6px;" onclick="selectModel('chatgpt')">ChatGPT <span style="opacity:0.7;">(0.0)</span></button>
+        </div>
+
         <div class="stats-grid-4">
           <div class="stat-box">
             <div class="stat-label">Your Score</div>
@@ -1185,7 +1199,8 @@
       if (state.ai && state.ai.alive) {
         state.aiAliveFrames += 1;
         const obs = getFairObs8(state.ai);
-        const activeBrain = (mode === "duel" && loadedBrains.ga) ? loadedBrains.ga : loadedBrain;
+        const duelLeftBrain = (activeModelKey === "ga" || activeModelKey === "dqn") ? (loadedBrains.ga || loadedBrain) : loadedBrain;
+        const activeBrain = (mode === "duel") ? duelLeftBrain : loadedBrain;
         const decision = forwardBrain(activeBrain, obs);
         state.lastObs = obs;
         state.lastDecision = decision;
@@ -1577,6 +1592,7 @@
       if (mode === "duel") {
         const gaS = state.ai ? state.ai.score : 0;
         const dqnS = state.ai2 ? state.ai2.score : 0;
+        const leftLbl = (activeModelKey === "ga" || activeModelKey === "dqn") ? "GA" : (MODEL_LABELS[activeModelKey] || "AI");
         ctx.save();
         ctx.translate(WIDTH * 0.34, 58);
         ctx.font = "900 38px sans-serif";
@@ -1584,7 +1600,7 @@
         ctx.strokeText(String(gaS), 0, 0);
         ctx.fillStyle = "#38bdf8"; ctx.fillText(String(gaS), 0, 0);
         ctx.font = "bold 11px sans-serif"; ctx.fillStyle = "#0f172a";
-        ctx.fillText("GA", 0, 16);
+        ctx.fillText(leftLbl, 0, 16);
         ctx.restore();
 
         ctx.save();
@@ -1799,12 +1815,14 @@
         ctx.restore();
       }
 
-      // Oiseaux (IA robotique bleue vs Humain organique jaune)
+      // Oiseaux (IA robotique vs Humain organique jaune)
+      const aiTag = MODEL_LABELS[activeModelKey] || "AI";
+      const duelLeftTag = (activeModelKey === "ga" || activeModelKey === "dqn") ? "GA" : aiTag;
       if (state.ai2 && (state.ai2.alive || state.ai2.dying || state.gameOver)) {
         drawRoboBird(state.ai2, 0.9, "DQN", true);
       }
       if (state.ai && (state.ai.alive || state.ai.dying || state.gameOver)) {
-        drawRoboBird(state.ai, mode === "versus" ? 0.85 : 1.0, mode === "duel" ? "GA" : (mode === "versus" ? "AI" : ""), false);
+        drawRoboBird(state.ai, mode === "versus" ? 0.85 : 1.0, mode === "duel" ? duelLeftTag : aiTag, activeModelKey === "dqn" && mode !== "duel");
       }
       if (state.human && (state.human.alive || state.human.dying || state.gameOver)) {
         drawHumanBird(state.human, 1.0, mode === "versus" ? "TOI" : "");
@@ -1849,8 +1867,9 @@
         } else if (mode === "duel") {
           const gaS = state.ai ? state.ai.score : 0;
           const dqnS = state.ai2 ? state.ai2.score : 0;
-          const winner = dqnS > gaS ? "DQN wins!" : gaS > dqnS ? "GA wins!" : "Dead tie!";
-          ctx.fillText(`${winner}  (GA ${gaS} vs DQN ${dqnS})`, WIDTH / 2, HEIGHT / 2 + 8);
+          const leftName = (activeModelKey === "ga" || activeModelKey === "dqn") ? "GA" : (MODEL_LABELS[activeModelKey] || "AI");
+          const winner = dqnS > gaS ? "DQN wins!" : gaS > dqnS ? `${leftName} wins!` : "Dead tie!";
+          ctx.fillText(`${winner}  (${leftName} ${gaS} vs DQN ${dqnS})`, WIDTH / 2, HEIGHT / 2 + 8);
         } else {
           const s = mode === "ai" ? (state.ai ? state.ai.score : 0) : (state.human ? state.human.score : 0);
           ctx.fillText(`Final score: ${s}`, WIDTH / 2, HEIGHT / 2 + 8);
@@ -2345,28 +2364,77 @@
     });
 
 
-    // Auto-load real trained GA + DQN brains & metrics from this site!
+    const MODEL_LABELS = {
+      dqn: "DQN",
+      ga: "GA",
+      claude: "Claude",
+      gemini: "Gemini",
+      chatgpt: "ChatGPT"
+    };
+    let activeModelKey = "dqn";
+
+    function selectModel(key) {
+      if (!loadedBrains[key]) {
+        alert(`Model "${key}" is not loaded yet.`);
+        return;
+      }
+      activeModelKey = key;
+      loadedBrain = loadedBrains[key];
+      ["dqn", "ga", "claude", "gemini", "chatgpt"].forEach(k => {
+        const el = document.getElementById("pick-" + k);
+        if (el) el.classList.toggle("active", k === key);
+      });
+      const duelBtn = document.getElementById("mode-duel");
+      if (duelBtn) {
+        duelBtn.textContent = (key === "ga" || key === "dqn") ? "GA vs DQN" : `${MODEL_LABELS[key]} vs DQN`;
+      }
+      updateBrainCard();
+      if (mode === "human") {
+        setMode("versus");
+      } else {
+        restartGame();
+      }
+    }
+
+    // Auto-load real trained GA + DQN + LLM Challenge brains & metrics from this site!
     async function loadPretrainedFromSite() {
       try {
-        const [gbRes, gmRes, dbRes, dmRes] = await Promise.all([
+        const [gbRes, gmRes, dbRes, dmRes, clRes, geRes, cgRes] = await Promise.all([
           fetch("./ga_best_brain.json"),
           fetch("./ga_metrics.json"),
           fetch("./dqn_best_brain.json"),
-          fetch("./dqn_metrics.json")
+          fetch("./dqn_metrics.json"),
+          fetch("./claude_brain.json").catch(() => ({ ok: false })),
+          fetch("./gemini_brain.json").catch(() => ({ ok: false })),
+          fetch("./chatgpt_brain.json").catch(() => ({ ok: false }))
         ]);
         if (gbRes.ok) {
           loadedBrains.ga = await gbRes.json();
-          loadedBrain = loadedBrains.ga;
         }
         if (dbRes.ok) {
           loadedBrains.dqn = await dbRes.json();
         }
+        if (clRes.ok) loadedBrains.claude = await clRes.json();
+        if (geRes.ok) loadedBrains.gemini = await geRes.json();
+        if (cgRes.ok) loadedBrains.chatgpt = await cgRes.json();
+
         if (gmRes.ok) {
           loadedMetrics.ga = await gmRes.json();
         }
         if (dmRes.ok) {
           loadedMetrics.dqn = await dmRes.json();
         }
+        if (loadedBrains.dqn) {
+          activeModelKey = "dqn";
+          loadedBrain = loadedBrains.dqn;
+        } else if (loadedBrains.ga) {
+          activeModelKey = "ga";
+          loadedBrain = loadedBrains.ga;
+        }
+        ["dqn", "ga", "claude", "gemini", "chatgpt"].forEach(k => {
+          const el = document.getElementById("pick-" + k);
+          if (el) el.classList.toggle("active", k === activeModelKey);
+        });
         if (loadedBrain) {
           updateBrainCard();
           setMode("versus");

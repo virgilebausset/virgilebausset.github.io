@@ -1,0 +1,35 @@
+{
+  "format_version": 3,
+  "method": "llm_gemini",
+  "vision_mode": "fair_2frame_screen_only",
+  "decision": "threshold",
+  "input_names": [
+    "bird_y(t)",
+    "pipe_x(t)",
+    "pipe_top(t)",
+    "pipe_bot(t)",
+    "bird_y(t-1)",
+    "pipe_x(t-1)",
+    "pipe_top(t-1)",
+    "pipe_bot(t-1)"
+  ],
+  "layers": [
+    {
+      "W": [
+        [2.0],
+        [0.0],
+        [-0.35],
+        [-1.65],
+        [-1.0],
+        [0.0],
+        [0.0],
+        [0.0]
+      ],
+      "b": [0.058],
+      "activation": "linear"
+    }
+  ],
+  "meta": {
+    "experiment_name": "Gemini Handcrafted Brain"
+  }
+}
