@@ -273,8 +273,8 @@ const PROJECT_DOSSIERS = {
       lead: 'An ongoing side project comparing two learning paradigms — neuroevolution (genetic algorithm) and Deep Reinforcement Learning — on the exact same custom Flappy Bird environment, with no hidden cheats.',
       links: [
         { label: 'Play vs the AI →', href: 'flappy-bird-ai/', primary: true },
-        { label: 'Technical Report (LaTeX)', href: 'https://github.com/Virgile2860/flappy-bird-ai/blob/main/report/rapport_flappy_bird_ai.tex', external: true },
-        { label: 'GitHub & Colab', href: 'https://github.com/Virgile2860/flappy-bird-ai', external: true }
+        { label: 'Technical Report (PDF)', href: 'https://virgile2860.github.io/flappy-bird-ai/rapport_flappy_bird_ai.pdf', external: true },
+        { label: 'Open in Colab', href: 'https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb', external: true }
       ],
       specs: [
         { label: 'Stage 1', value: 'Genetic Algo (50 birds)' },
@@ -295,8 +295,8 @@ const PROJECT_DOSSIERS = {
       lead: 'Projet personnel comparant deux approches d’apprentissage — neuroévolution (algorithme génétique) et Deep Reinforcement Learning — sur exactement le même moteur Flappy Bird maison, sans aucune donnée cachée.',
       links: [
         { label: 'Jouer contre l’IA →', href: 'flappy-bird-ai/', primary: true },
-        { label: 'Rapport technique (LaTeX)', href: 'https://github.com/Virgile2860/flappy-bird-ai/blob/main/report/rapport_flappy_bird_ai.tex', external: true },
-        { label: 'GitHub & Colab', href: 'https://github.com/Virgile2860/flappy-bird-ai', external: true }
+        { label: 'Rapport technique (PDF)', href: 'https://virgile2860.github.io/flappy-bird-ai/rapport_flappy_bird_ai.pdf', external: true },
+        { label: 'Ouvrir dans Colab', href: 'https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb', external: true }
       ],
       specs: [
         { label: 'Étape 1', value: 'Algo Génétique (50 oiseaux)' },
