@@ -39,11 +39,10 @@ const TRANSLATIONS = {
     'p4.desc': 'Personal web & mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.',
     'p4.specs': 'AI-Assisted · Garmin .FIT · Python / PWA',
 
-    'p5.meta': 'Personal · Interactive AI Lab',
+    'p5.meta': 'Personal · Machine Learning',
     'p5.title': 'Flappy Bird AI — Genetic Algorithm vs Deep RL',
-    'p5.desc': 'Trained 50 neural-network birds from scratch under strict fair vision (no velocity input, no off-screen pipes) and progressive difficulty. Play directly against the trained AI in your browser and inspect live sensor & action telemetry.',
+    'p5.desc': 'Comparing neuroevolution and Deep RL on a custom Flappy Bird engine with strict fair vision (no velocity input, no off-screen pipes) and progressive difficulty. Includes a playable Human vs AI web build and technical report.',
     'p5.specs': 'Python · NumPy · Colab · Interactive Web',
-    'p5.cta': 'Play vs AI →',
 
     'bg.title': 'Background & Tools',
     'bg.ref': 'Education · Field · Methods',
@@ -129,11 +128,10 @@ const TRANSLATIONS = {
     'p4.desc': 'Application web/mobile personnelle développée en grande partie avec des agents IA pour synchroniser mes données Garmin (VFC, sommeil, laps natation .FIT, traces GPS) et adapter ma prépa Triathlon L de Cannes autour des examens EPFL.',
     'p4.specs': 'Assisté par IA · Garmin .FIT · Python / PWA',
 
-    'p5.meta': 'Perso · Labo IA Interactif',
+    'p5.meta': 'Perso · Machine Learning',
     'p5.title': 'Flappy Bird AI — Algorithme Génétique vs Deep RL',
-    'p5.desc': 'Entraînement de 50 oiseaux par neuroévolution sous vision strictement équitable (zéro vitesse cachée, tuyaux hors écran masqués) et difficulté progressive. Affronte directement l’IA dans ton navigateur et observe ses capteurs en temps réel.',
+    'p5.desc': 'Comparaison entre neuroévolution et Deep RL sur un moteur Flappy Bird maison à vision équitable (zéro vitesse cachée, tuyaux hors écran masqués) et difficulté progressive, avec jeu jouable contre l’IA et rapport technique.',
     'p5.specs': 'Python · NumPy · Colab · Web Interactif',
-    'p5.cta': 'Jouer contre l’IA →',
 
     'bg.title': 'Parcours & Outils',
     'bg.ref': 'Formation · Terrain · Méthodes',
@@ -264,6 +262,54 @@ const PROJECT_DOSSIERS = {
       ],
       gallery: [
         { src: 'assets/binairo-preview.jpg', caption: 'Extrait d’OCR.c et grille 8×8 réellement résolue et exportée par notre script MATLAB' }
+      ]
+    }
+  },
+
+  'flappy-bird-ai': {
+    kicker: 'Personal Project · Machine Learning Benchmark',
+    en: {
+      title: 'Flappy Bird AI — Genetic Algorithm vs Deep RL',
+      lead: 'An ongoing side project comparing two learning paradigms — neuroevolution (genetic algorithm) and Deep Reinforcement Learning — on the exact same custom Flappy Bird environment, with no hidden cheats.',
+      links: [
+        { label: 'Play vs the AI →', href: 'flappy-bird-ai/', primary: true },
+        { label: 'Technical Report (LaTeX)', href: 'https://github.com/Virgile2860/flappy-bird-ai/blob/main/report/rapport_flappy_bird_ai.tex', external: true },
+        { label: 'GitHub & Colab', href: 'https://github.com/Virgile2860/flappy-bird-ai', external: true }
+      ],
+      specs: [
+        { label: 'Stage 1', value: 'Genetic Algo (50 birds)' },
+        { label: 'Inputs', value: '8 (4 screen coords × 2f)' },
+        { label: '10-Seed Test', value: '16.2 ± 6.4 (max 22)' }
+      ],
+      bullets: [
+        'Fair vision rule: after my first prototype trivially hit 100/100 in 2 generations, I removed internal velocity and off-screen pipes. The 8→16→1 network only receives 4 on-screen coordinates stacked across 2 frames (t and t-1) to infer speed on its own.',
+        'Progressive difficulty: horizontal speed ramps from 3.2 to 6.2 px/frame while vertical pipe gaps shrink from 145 px down to 96 px, preventing trivial invincible policies.',
+        'Interactive browser lab: the exact 60 Hz physics runs locally in HTML5 Canvas with the trained JSON brain pre-loaded so you can play Human vs AI, watch live jump telemetry, and inspect the training curves. Next step: Deep RL (DQN) on the exact same setup.'
+      ],
+      gallery: [
+        { src: 'assets/flappy-bird-ai-preview.jpg', caption: 'Trained Robo-Bird (fair 2-frame vision) alongside the 35-generation training curve and 10-seed benchmark' }
+      ]
+    },
+    fr: {
+      title: 'Flappy Bird AI — Algorithme Génétique vs Deep RL',
+      lead: 'Projet personnel comparant deux approches d’apprentissage — neuroévolution (algorithme génétique) et Deep Reinforcement Learning — sur exactement le même moteur Flappy Bird maison, sans aucune donnée cachée.',
+      links: [
+        { label: 'Jouer contre l’IA →', href: 'flappy-bird-ai/', primary: true },
+        { label: 'Rapport technique (LaTeX)', href: 'https://github.com/Virgile2860/flappy-bird-ai/blob/main/report/rapport_flappy_bird_ai.tex', external: true },
+        { label: 'GitHub & Colab', href: 'https://github.com/Virgile2860/flappy-bird-ai', external: true }
+      ],
+      specs: [
+        { label: 'Étape 1', value: 'Algo Génétique (50 oiseaux)' },
+        { label: 'Entrées', value: '8 (4 coords écran × 2f)' },
+        { label: 'Test 10 seeds', value: '16,2 ± 6,4 (max 22)' }
+      ],
+      bullets: [
+        'Principe de vision équitable : après un premier prototype qui atteignait 100/100 dès la génération 2, j’ai supprimé la vitesse interne et les tuyaux hors champ. Le réseau 8→16→1 ne voit que 4 coordonnées visibles sur 2 images successives (t et t-1) pour déduire la vitesse seul.',
+        'Difficulté progressive : la vitesse accélère de 3,2 à 6,2 px/frame et l’ouverture verticale rétrécit de 145 à 96 px pour éviter une IA trivialement imbattable.',
+        'Page interactive : la même physique 60 Hz tourne directement dans le navigateur avec le cerveau entraîné pré-chargé (mode Humain vs IA, oscilloscope des actions, sliders de physique et courbes). Prochaine étape : Deep RL (DQN) sur le même protocole.'
+      ],
+      gallery: [
+        { src: 'assets/flappy-bird-ai-preview.jpg', caption: 'Aperçu du Robo-Bird entraîné (vision 2-frames), courbe d’apprentissage sur 35 générations et résultats sur 10 tests' }
       ]
     }
   },
@@ -955,6 +1001,18 @@ function initModal() {
     modalBody.innerHTML = `
       <h3 class="modal-title" id="modalTitle">${data.title}</h3>
       <p class="modal-lead">${data.lead}</p>
+      ${
+        data.links && data.links.length
+          ? `<div style="display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 20px;">
+              ${data.links
+                .map(
+                  (l) =>
+                    `<a href="${l.href}" ${l.external ? 'target="_blank" rel="noopener"' : ''} style="display:inline-flex; align-items:center; padding:9px 15px; border-radius:4px; font-size:0.88rem; font-weight:600; text-decoration:none; border:1px solid ${l.primary ? 'var(--accent, #0f3d5e)' : 'var(--border, #d4d4d8)'}; background:${l.primary ? 'var(--accent, #0f3d5e)' : 'transparent'}; color:${l.primary ? '#ffffff' : 'inherit'};">${l.label}</a>`
+                )
+                .join('')}
+            </div>`
+          : ''
+      }
       <div class="modal-specs">
         ${data.specs
           .map(
