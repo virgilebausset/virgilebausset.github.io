@@ -39,6 +39,12 @@ const TRANSLATIONS = {
     'p4.desc': 'Personal web & mobile app built heavily with AI coding agents to sync my Garmin data (HRV, sleep, .FIT swim laps, GPS maps) and adapt my training plan for the Cannes L-Distance Triathlon around EPFL exams.',
     'p4.specs': 'AI-Assisted · Garmin .FIT · Python / PWA',
 
+    'p5.meta': 'Personal · Interactive AI Lab',
+    'p5.title': 'Flappy Bird AI — Genetic Algorithm vs Deep RL',
+    'p5.desc': 'Trained 50 neural-network birds from scratch under strict fair vision (no velocity input, no off-screen pipes) and progressive difficulty. Play directly against the trained AI in your browser and inspect live sensor & action telemetry.',
+    'p5.specs': 'Python · NumPy · Colab · Interactive Web',
+    'p5.cta': 'Play vs AI →',
+
     'bg.title': 'Background & Tools',
     'bg.ref': 'Education · Field · Methods',
     'bg.intro': 'Academic progress, hands-on experience, and a clear distinction between core EPFL coursework and AI-assisted prototyping.',
@@ -122,6 +128,12 @@ const TRANSLATIONS = {
     'p4.title': 'ATHLETIC.OS — Suivi Triathlon',
     'p4.desc': 'Application web/mobile personnelle développée en grande partie avec des agents IA pour synchroniser mes données Garmin (VFC, sommeil, laps natation .FIT, traces GPS) et adapter ma prépa Triathlon L de Cannes autour des examens EPFL.',
     'p4.specs': 'Assisté par IA · Garmin .FIT · Python / PWA',
+
+    'p5.meta': 'Perso · Labo IA Interactif',
+    'p5.title': 'Flappy Bird AI — Algorithme Génétique vs Deep RL',
+    'p5.desc': 'Entraînement de 50 oiseaux par neuroévolution sous vision strictement équitable (zéro vitesse cachée, tuyaux hors écran masqués) et difficulté progressive. Affronte directement l’IA dans ton navigateur et observe ses capteurs en temps réel.',
+    'p5.specs': 'Python · NumPy · Colab · Web Interactif',
+    'p5.cta': 'Jouer contre l’IA →',
 
     'bg.title': 'Parcours & Outils',
     'bg.ref': 'Formation · Terrain · Méthodes',

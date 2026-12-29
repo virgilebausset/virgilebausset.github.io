@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird AI — Play vs My Trained AI | Virgile Bausset</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #151f32;
+      --panel-2: #0f172a;
+      --border: #263449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172542 0%, #0b1120 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .top-grid {
+      display: grid;
+      grid-template-columns: 404px minmax(320px, 1fr) 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .top-grid { grid-template-columns: 404px 1fr; }
+    }
+    @media (max-width: 820px) {
+      .top-grid { grid-template-columns: 1fr; justify-items: center; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+    .game-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 404px;
+    }
+    .game-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 2px solid var(--border);
+      background: #70c5ce;
+      user-select: none;
+      width: 404px;
+    }
+    #game {
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+      max-width: 100%;
+      height: auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: border-color 0.15s;
+    }
+    .top-nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .section-title {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle {
+      margin: 4px 0 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    button {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    button:hover {
+      border-color: var(--accent);
+      background: #172554;
+    }
+    button.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+      width: 100%;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+    .btn-primary:hover {
+      background: #4ade80;
+      border-color: #4ade80;
+    }
+    .dropzone {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: rgba(11, 17, 32, 0.55);
+      line-height: 1.45;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .brain-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .badge.gold { background: rgba(251, 191, 36, 0.2); color: var(--gold); }
+    .badge.green { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+
+    /* Live AI Action Visualizer */
+    .ai-action-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .keycap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .keycap {
+      flex: 0 0 132px;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 2px solid #334155;
+      box-shadow: 0 4px 0 #1e293b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      transition: transform 0.04s ease, background 0.05s ease, box-shadow 0.04s ease;
+    }
+    .keycap.pressed {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #86efac;
+      box-shadow: 0 1px 0 #15803d, 0 0 18px rgba(34, 197, 94, 0.65);
+      transform: translateY(3px);
+    }
+    .action-metrics {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.76rem;
+    }
+    .mini-stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .mini-stat .k { color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+    .mini-stat .v { font-weight: 700; font-family: ui-monospace, monospace; margin-top: 2px; font-size: 0.85rem; }
+
+    #action-timeline {
+      width: 100%;
+      height: 82px;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Sliders */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .slider-head strong {
+      color: var(--text);
+      font-family: ui-monospace, monospace;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Live stats & sensors */
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 1.3rem; font-weight: 800; margin-top: 2px; }
+    .stat-val.human { color: var(--gold); }
+    .stat-val.ai { color: var(--accent); }
+    .stat-val.green { color: var(--green); }
+    .stat-val.purple { color: var(--purple); }
+
+    .sensor-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .sensor-row { display: flex; justify-content: space-between; }
+
+    /* Bottom Analytics & Curves Dashboard */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-card .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-card .v { font-size: 1.35rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-card .s { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1000px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .chart-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    canvas.chart-canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
+    /* Video Gallery */
+    .video-dropzone {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: rgba(11, 17, 32, 0.5);
+      margin-bottom: 14px;
+    }
+    .video-dropzone:hover, .video-dropzone.dragover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .video-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .video-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .video-card video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+    kbd {
+      background: #334155;
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="../">← Virgile Bausset</a>
+      <div class="nav-links">
+        <a href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+      </div>
+    </nav>
+    <!-- TOP ROW: GAME + AI CONTROLS + GAME PARAMS -->
+    <div class="top-grid">
+      <!-- COL 1: GAME CANVAS + LIVE AI ACTION ANIMATION -->
+      <div class="game-col">
+        <div class="game-wrap">
+          <canvas id="game" width="400" height="600"></canvas>
+        </div>
+
+        <div class="card ai-action-box">
+          <div class="section-title" style="margin-bottom:2px;">
+            <span>Live AI Telemetry</span>
+            <span id="ai-state-pill" style="color:var(--accent);">Ready</span>
+          </div>
+          <div class="keycap-row">
+            <div id="ai-keycap" class="keycap">▲ JUMP</div>
+            <div class="action-metrics">
+              <div class="mini-stat">
+                <div class="k">Current hold</div>
+                <div id="ai-hold-now" class="v">0 ms (0 f)</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Last hold</div>
+                <div id="ai-hold-last" class="v">—</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Total jumps</div>
+                <div id="ai-jumps-total" class="v">0</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Jump rate</div>
+                <div id="ai-jumps-rate" class="v">0.0 /s</div>
+              </div>
+            </div>
+          </div>
+          <canvas id="action-timeline" width="370" height="82"></canvas>
+        </div>
+      </div>
+
+      <!-- COL 2: MODES, SCORES, BRAIN/METRICS IMPORT & SENSORS -->
+      <div class="card">
+        <h1>Flappy Bird AI</h1>
+        <p class="subtitle">
+          Exact same 60 Hz physics as training (fair 2-frame vision + progressive difficulty). My trained genetic-algorithm brain is pre-loaded — tap or press Space to challenge it!
+        </p>
+
+        <div class="section-title">Game Mode</div>
+        <div class="mode-grid">
+          <button id="mode-human" class="active" onclick="setMode('human')">Human</button>
+          <button id="mode-ai" onclick="setMode('ai')">Watch AI</button>
+          <button id="mode-versus" onclick="setMode('versus')">Human vs AI</button>
+        </div>
+
+        <div class="stats-grid-4">
+          <div class="stat-box">
+            <div class="stat-label">Your Score</div>
+            <div id="score-human" class="stat-val human">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">AI Score</div>
+            <div id="score-ai" class="stat-val ai">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Your Best</div>
+            <div id="best-human" class="stat-val green">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">AI Best</div>
+            <div id="best-ai" class="stat-val purple">0</div>
+          </div>
+        </div>
+
+        <div class="section-title">Load Custom Brain / Metrics / MP4</div>
+        <div id="dropzone" class="dropzone">
+          Pre-loaded with my trained model. Drag &amp; drop any custom <strong>.json</strong> or <strong>.mp4</strong> to test it.
+        </div>
+        <input id="file-input" type="file" accept=".json,.mp4,video/mp4" multiple style="display:none" />
+        <div style="margin-top:8px; display:flex; gap:6px;">
+          <button style="flex:1; font-size:0.76rem;" onclick="loadDemoBrain()">Reset Trained AI</button>
+          <button style="flex:1; font-size:0.76rem;" onclick="loadDemoMetrics()">Reload Metrics</button>
+          <button style="flex:1; font-size:0.76rem;" onclick="toggleSightline()" id="btn-sight">Sightlines: ON</button>
+        </div>
+
+        <div class="brain-card" id="brain-info">
+          <span class="badge">Aucune IA</span>
+          Importe <code>ga_best_brain.json</code> depuis Colab ou clique sur « Reset Trained AI ».
+        </div>
+
+        <div class="section-title" style="margin-top:12px; margin-bottom:4px;">
+          <span>Fair Vision Inputs (t &amp; t-1)</span>
+          <span id="live-diff-pill" style="color:var(--gold);">v=3.2 | gap=145</span>
+        </div>
+        <div class="sensor-bar">
+          <div class="sensor-row"><span>bird_y(t)</span><span id="s-y">—</span></div>
+          <div class="sensor-row"><span>pipe_x(t)</span><span id="s-px">—</span></div>
+          <div class="sensor-row"><span>pipe_top(t)</span><span id="s-ptop">—</span></div>
+          <div class="sensor-row"><span>pipe_bot(t)</span><span id="s-pbot">—</span></div>
+          <div class="sensor-row"><span>Δy (t vs t-1)</span><span id="s-dy">—</span></div>
+          <div class="sensor-row"><span>Δx (t vs t-1)</span><span id="s-dx">—</span></div>
+          <div class="sensor-row"><span>Pipe visible</span><span id="s-vis">—</span></div>
+          <div class="sensor-row"><span>NN Output</span><span id="s-raw">—</span></div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn-primary" onclick="restartGame()">Restart (R)</button>
+          <div class="hint">Jump: <kbd>Space</kbd> / <kbd>↑</kbd> / Tap screen</div>
+        </div>
+      </div>
+
+      <!-- COL 3: GAME PARAMETERS SLIDERS -->
+      <div class="card">
+        <div class="section-title">
+          <span>Game Parameters</span>
+          <button style="padding:4px 8px; font-size:0.7rem;" onclick="resetParams()">Reset</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="toggle-row">
+            <div>
+              <strong>Progressive difficulty</strong><br />
+              <span style="font-size:0.72rem; color:var(--muted);">Speeds up &amp; shrinks gaps</span>
+            </div>
+            <input type="checkbox" id="param-progressive" checked onchange="syncParams(true)" style="width:18px; height:18px; cursor:pointer;" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head"><span>Base speed</span><strong id="val-speed">3.2</strong></div>
+            <input type="range" id="param-speed" min="2.0" max="6.0" step="0.1" value="3.2" oninput="syncParams(false)" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head"><span>Vertical pipe gap</span><strong id="val-gap">145 px</strong></div>
+            <input type="range" id="param-gap" min="90" max="210" step="5" value="145" oninput="syncParams(false)" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head"><span>Horizontal spacing</span><strong id="val-spacing">220 px</strong></div>
+            <input type="range" id="param-spacing" min="150" max="300" step="5" value="220" oninput="syncParams(false)" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head"><span>Gravity</span><strong id="val-gravity">0.50</strong></div>
+            <input type="range" id="param-gravity" min="0.25" max="0.90" step="0.05" value="0.50" oninput="syncParams(false)" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head"><span>Jump impulse</span><strong id="val-jump">-8.5</strong></div>
+            <input type="range" id="param-jump" min="-12.0" max="-5.0" step="0.5" value="-8.5" oninput="syncParams(false)" />
+          </div>
+
+          <div class="slider-item" style="margin-top:4px; padding-top:10px; border-top:1px solid var(--border);">
+            <div class="slider-head"><span>Sim speed (Watch AI)</span><strong id="val-simspeed">1x</strong></div>
+            <input type="range" id="param-simspeed" min="1" max="5" step="1" value="1" oninput="setSimSpeed(this.value)" />
+          </div>
+        </div>
+
+        <div class="brain-card" style="margin-top:14px; font-size:0.75rem; color:var(--muted);">
+          <strong style="color:var(--text);">Live difficulty:</strong><br />
+          Speed: <strong id="cur-speed" style="color:var(--accent);">3.20</strong> px/f<br />
+          Pipe gap: <strong id="cur-gap" style="color:var(--gold);">145</strong> px<br />
+          Spacing: <strong id="cur-spacing" style="color:var(--green);">220</strong> px
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: PORTFOLIO STATS & LEARNING CURVES DASHBOARD -->
+    <div class="card">
+      <div class="dashboard-header">
+        <div>
+          <h2 style="margin:0; font-size:1.1rem;">Training Results &amp; Benchmark (35 Generations · 1,750 Games)</h2>
+          <span id="metrics-subtitle" style="font-size:0.8rem; color:var(--muted);">
+            Importe <code>ga_metrics.json</code> (ou clique sur « Reload Metrics ») pour afficher les résultats complets de ton entraînement.
+          </span>
+        </div>
+        <div id="metrics-badges"></div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="k">Test Mean Score</div><div class="v" id="kpi-test-mean">—</div><div class="s" id="kpi-test-std">10 unseen seeds</div></div>
+        <div class="kpi-card"><div class="k">Min / Max (Test)</div><div class="v" id="kpi-test-minmax">—</div><div class="s">Fixed unseen seeds</div></div>
+        <div class="kpi-card"><div class="k">Total Games</div><div class="v" id="kpi-games">—</div><div class="s" id="kpi-gens">Generations × Population</div></div>
+        <div class="kpi-card"><div class="k">Peak Train Score</div><div class="v" id="kpi-train-max">—</div><div class="s" id="kpi-train-mean">Moyenne finale</div></div>
+        <div class="kpi-card"><div class="k">Hyperparameters</div><div class="v" id="kpi-mut" style="font-size:1rem;">—</div><div class="s" id="kpi-arch">Architecture réseau</div></div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>Score vs Total Games</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#fbbf24;"></i>Max</span>
+              <span><i class="dot" style="background:#38bdf8;"></i>Moy</span>
+              <span><i class="dot" style="background:#22c55e;"></i>Méd</span>
+            </div>
+          </div>
+          <canvas id="chart-scores" class="chart-canvas" width="380" height="210"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>Fitness per Generation</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#a78bfa;"></i>Max</span>
+              <span><i class="dot" style="background:#f472b6;"></i>Moy</span>
+            </div>
+          </div>
+          <canvas id="chart-fitness" class="chart-canvas" width="380" height="210"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>Benchmark: 10 Unseen Test Runs</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#38bdf8;"></i>Score</span>
+              <span><i class="dot" style="background:#fbbf24;"></i>Moyenne</span>
+            </div>
+          </div>
+          <canvas id="chart-test" class="chart-canvas" width="380" height="210"></canvas>
+        </div>
+    <!-- VIDEO GALLERY SECTION -->
+    <div class="card">
+      <div class="dashboard-header" style="margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0; font-size:1.1rem;">Training &amp; Test Videos (Optional Local Drop)</h2>
+          <span style="font-size:0.8rem; color:var(--muted);">
+            Dézippe <code>ga_videos.zip</code> téléchargé depuis Colab et glisse les fichiers <code>.mp4</code> ici pour comparer les générations côte à côte.
+          </span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button onclick="controlAllVideos('play')" style="font-size:0.76rem;">▶ Play all</button>
+          <button onclick="controlAllVideos('pause')" style="font-size:0.76rem;">⏸ Pause</button>
+          <button onclick="clearVideos()" style="font-size:0.76rem;">Clear</button>
+        </div>
+      </div>
+
+      <div id="video-dropzone" class="video-dropzone">
+        Glisse-dépose tes vidéos <strong>ga_gen_01.mp4</strong>, <strong>ga_gen_10.mp4</strong>, <strong>ga_test_game.mp4</strong>… ou clique pour les sélectionner
+      </div>
+      <input id="video-input" type="file" accept=".mp4,video/mp4" multiple style="display:none" />
+      <div id="video-grid" class="video-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTES MONDE & PARAMÈTRES MODIFIABLES
+    // =========================================================================
+    const WIDTH = 400;
+    const HEIGHT = 600;
+    const GROUND_Y = 550;
+    const BIRD_X = 90.0;
+    const BIRD_RADIUS = 14.0;
+    const MAX_VELOCITY = 12.0;
+    const PIPE_WIDTH = 60.0;
+    const GAP_MIN_Y = 140.0;
+    const GAP_MAX_Y = 410.0;
+
+    const PARAMS = {
+      progressive: true,
+      baseSpeed: 3.2,
+      baseGap: 145.0,
+      baseSpacing: 220.0,
+      gravity: 0.50,
+      jumpVelocity: -8.5,
+      simSpeed: 1,
+    };
+
+    function getCurrentDifficulty(pipesPassed) {
+      if (!PARAMS.progressive) {
+        return {
+          speed: PARAMS.baseSpeed,
+          gap: PARAMS.baseGap,
+          spacing: PARAMS.baseSpacing,
+        };
+      }
+      return {
+        speed: Math.min(PARAMS.baseSpeed + 3.0, PARAMS.baseSpeed + pipesPassed * 0.055),
+        gap: Math.max(Math.min(96.0, PARAMS.baseGap), PARAMS.baseGap - pipesPassed * 0.9),
+        spacing: Math.max(Math.min(160.0, PARAMS.baseSpacing), PARAMS.baseSpacing - pipesPassed * 1.0),
+      };
+    }
+
+    function syncParams(shouldRestart) {
+      PARAMS.progressive = document.getElementById("param-progressive").checked;
+      PARAMS.baseSpeed = parseFloat(document.getElementById("param-speed").value);
+      PARAMS.baseGap = parseFloat(document.getElementById("param-gap").value);
+      PARAMS.baseSpacing = parseFloat(document.getElementById("param-spacing").value);
+      PARAMS.gravity = parseFloat(document.getElementById("param-gravity").value);
+      PARAMS.jumpVelocity = parseFloat(document.getElementById("param-jump").value);
+
+      document.getElementById("val-speed").textContent = PARAMS.baseSpeed.toFixed(1);
+      document.getElementById("val-gap").textContent = `${Math.round(PARAMS.baseGap)} px`;
+      document.getElementById("val-spacing").textContent = `${Math.round(PARAMS.baseSpacing)} px`;
+      document.getElementById("val-gravity").textContent = PARAMS.gravity.toFixed(2);
+      document.getElementById("val-jump").textContent = PARAMS.jumpVelocity.toFixed(1);
+
+      if (shouldRestart) restartGame();
+    }
+
+    function setSimSpeed(val) {
+      PARAMS.simSpeed = parseInt(val, 10);
+      document.getElementById("val-simspeed").textContent = `${PARAMS.simSpeed}x`;
+    }
+
+    function resetParams() {
+      document.getElementById("param-progressive").checked = true;
+      document.getElementById("param-speed").value = 3.2;
+      document.getElementById("param-gap").value = 145;
+      document.getElementById("param-spacing").value = 220;
+      document.getElementById("param-gravity").value = 0.50;
+      document.getElementById("param-jump").value = -8.5;
+      document.getElementById("param-simspeed").value = 1;
+      setSimSpeed(1);
+      syncParams(true);
+    }
+
+    // =========================================================================
+    // MOTEUR D'INFÉRENCE UNIVERSEL (COMPATIBLE 5 OU 7 ENTRÉES, GA & DEEP RL)
+    // =========================================================================
+    let loadedBrain = null;
+
+    function forwardBrain(brain, obs7) {
+      if (!brain) return { jump: false, raw: 0 };
+      const expectedIn = brain.layers[0].W.length;
+      let vec = obs7.slice(0, expectedIn);
+      for (const layer of brain.layers) {
+        const W = layer.W;
+        const b = layer.b;
+        const outDim = b.length;
+        const next = new Array(outDim).fill(0);
+        for (let j = 0; j < outDim; j++) {
+          let sum = b[j];
+          for (let i = 0; i < vec.length; i++) {
+            sum += vec[i] * W[i][j];
+          }
+          if (layer.activation === "tanh") next[j] = Math.tanh(sum);
+          else if (layer.activation === "relu") next[j] = Math.max(0, sum);
+          else next[j] = sum;
+        }
+        vec = next;
+      }
+      if (brain.decision === "argmax") {
+        return { jump: vec[1] > vec[0], raw: vec[1] - vec[0] };
+      }
+      return { jump: vec[0] > 0, raw: vec[0] };
+    }
+
+    function loadDemoBrain() {
+      // Petit réseau 8 -> 1 sur la vision équitable (compare bird_y au milieu de pipe_top/pipe_bot + déduit vy via y(t)-y(t-1))
+      loadedBrain = {
+        format_version: 3,
+        method: "demo_heuristic",
+        vision_mode: "fair_2frame_screen_only",
+        decision: "threshold",
+        layers: [
+          {
+            W: [
+              [3.2],   // bird_y(t) : plus on est bas, plus on veut sauter
+              [0.0],   // pipe_x(t)
+              [-1.4],  // pipe_top(t)
+              [-1.6],  // pipe_bot(t)
+              [-1.1],  // bird_y(t-1) -> combiné avec bird_y(t), détecte la chute !
+              [0.0],
+              [0.0],
+              [0.0]
+            ],
+            b: [-0.08],
+            activation: "linear"
+          }
+        ],
+        meta: { experiment_name: "Reset Trained AI (vision équitable)", test_mean_score: "Démo" }
+      };
+      updateBrainCard();
+      if (mode === "human") setMode("ai");
+      restartGame();
+    }
+
+    function updateBrainCard() {
+      const el = document.getElementById("brain-info");
+      if (!loadedBrain) return;
+      const m = loadedBrain.meta || {};
+      const methodLabel = loadedBrain.method === "genetic_algorithm"
+        ? "Algorithme Génétique"
+        : loadedBrain.method === "dqn"
+        ? "Deep RL (DQN)"
+        : loadedBrain.method || "Modèle IA";
+      const inDim = loadedBrain.layers[0].W.length;
+      const layersDesc = [inDim, ...loadedBrain.layers.map(l => l.b.length)].join(" → ");
+      el.innerHTML = `
+        <span class="badge">${methodLabel}</span>
+        <strong>${m.experiment_name || "Modèle chargé"}</strong><br/>
+        Architecture : <code>${layersDesc}</code> (${loadedBrain.decision})<br/>
+        ${m.test_mean_score !== undefined ? `Score moyen test Colab : <strong>${m.test_mean_score}</strong>` : ""}
+      `;
+    }
+
+    // =========================================================================
+    // ÉTAT DU JEU + PARTICULES + ANIMATION DE MORT + TIMELINE IA
+    // =========================================================================
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const tlCanvas = document.getElementById("action-timeline");
+    const tlCtx = tlCanvas.getContext("2d");
+
+    let mode = "human";
+    let showSightline = true;
+    let bestHuman = 0;
+    let bestAI = 0;
+    let state = null;
+    let waitingStart = true;
+
+    function randGap() {
+      return GAP_MIN_Y + Math.random() * (GAP_MAX_Y - GAP_MIN_Y);
+    }
+
+    function makeBird(kind) {
+      return {
+        kind,
+        y: 280.0,
+        vy: 0.0,
+        alive: true,
+        dying: false,
+        spin: 0,
+        score: 0,
+        scorePop: 0,
+      };
+    }
+
+    function spawnDeathFX(bird, color) {
+      state.flashAlpha = 0.72;
+      state.shakeTimer = 14;
+      bird.alive = false;
+      bird.dying = true;
+      bird.vy = -5.5;
+      for (let i = 0; i < 18; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.8 + Math.random() * 4.5;
+        state.particles.push({
+          x: BIRD_X,
+          y: bird.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.5,
+          size: 3 + Math.random() * 4.5,
+          color: i % 3 === 0 ? "#ffffff" : color,
+          life: 1.0,
+          decay: 0.024 + Math.random() * 0.02,
+        });
+      }
+    }
+
+    function restartGame() {
+      const initDiff = getCurrentDifficulty(0);
+      state = {
+        pipes: [
+          { x: 420.0, gap_y: randGap(), gap: initDiff.gap, passed: false },
+          { x: 420.0 + initDiff.spacing, gap_y: randGap(), gap: initDiff.gap, passed: false },
+          { x: 420.0 + 2 * initDiff.spacing, gap_y: randGap(), gap: initDiff.gap, passed: false },
+        ],
+        human: mode === "ai" ? null : makeBird("human"),
+        ai: mode === "human" ? null : makeBird("ai"),
+        pipesPassedTotal: 0,
+        currentDiff: initDiff,
+        groundOffset: 0,
+        gameOver: false,
+        frames: 0,
+        flashAlpha: 0,
+        shakeTimer: 0,
+        particles: [],
+        lastObs: null,
+        prevAiFrameObs: null,
+        lastDecision: null,
+        // Suivi des actions IA
+        aiTimeline: [], // { jump: bool, raw: number }
+        aiHoldFrames: 0,
+        aiLastHoldFrames: 0,
+        aiTotalJumps: 0,
+        aiAliveFrames: 0,
+      };
+      waitingStart = (mode !== "ai");
+      updateUI();
+      renderTimeline();
+    }
+
+    function setMode(newMode) {
+      if ((newMode === "ai" || newMode === "versus") && !loadedBrain) {
+        loadDemoBrain();
+      }
+      mode = newMode;
+      document.getElementById("mode-human").classList.toggle("active", mode === "human");
+      document.getElementById("mode-ai").classList.toggle("active", mode === "ai");
+      document.getElementById("mode-versus").classList.toggle("active", mode === "versus");
+      restartGame();
+    }
+
+    function toggleSightline() {
+      showSightline = !showSightline;
+      document.getElementById("btn-sight").textContent = `Visée : ${showSightline ? "ON" : "OFF"}`;
+    }
+
+    function getUpcomingPipe() {
+      const upcoming = state.pipes.filter(p => p.x + PIPE_WIDTH >= BIRD_X - BIRD_RADIUS);
+      return upcoming[0];
+    }
+
+    function getSingleFrameObs(bird) {
+      const p1 = getUpcomingPipe();
+      const visible = p1.x < WIDTH;
+      if (visible) {
+        return [
+          bird.y / HEIGHT,
+          Math.max(0.0, Math.min(1.0, p1.x / WIDTH)),
+          (p1.gap_y - p1.gap / 2.0) / HEIGHT,
+          (p1.gap_y + p1.gap / 2.0) / HEIGHT,
+        ];
+      }
+      return [bird.y / HEIGHT, 1.0, 0.0, 1.0];
+    }
+
+    function getFairObs8(bird) {
+      const cur = getSingleFrameObs(bird);
+      const prev = state.prevAiFrameObs || cur.slice();
+      state.prevAiFrameObs = cur.slice();
+      return cur.concat(prev);
+    }
+
+    function checkCollision(bird) {
+      if (bird.y - BIRD_RADIUS <= 0 || bird.y + BIRD_RADIUS >= GROUND_Y) return true;
+      for (const p of state.pipes) {
+        if (BIRD_X + BIRD_RADIUS > p.x && BIRD_X - BIRD_RADIUS < p.x + PIPE_WIDTH) {
+          const topBottom = p.gap_y - p.gap / 2.0;
+          const bottomTop = p.gap_y + p.gap / 2.0;
+          if (bird.y - BIRD_RADIUS < topBottom || bird.y + BIRD_RADIUS > bottomTop) return true;
+        }
+      }
+      return false;
+    }
+
+    function updateDyingBird(bird) {
+      if (!bird || !bird.dying) return;
+      bird.vy = Math.min(bird.vy + PARAMS.gravity * 1.15, MAX_VELOCITY * 1.2);
+      bird.y += bird.vy;
+      bird.spin += 0.24;
+      if (bird.y + BIRD_RADIUS >= GROUND_Y) {
+        bird.y = GROUND_Y - BIRD_RADIUS;
+        bird.dying = false;
+      }
+    }
+
+    function stepPhysics(humanJump) {
+      // Effets visuels (flash, tremblement, particules, chute mortelle) continuent même en Game Over
+      if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - 0.055);
+      if (state.shakeTimer > 0) state.shakeTimer -= 1;
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.22;
+        pt.life -= pt.decay;
+        if (pt.life <= 0) state.particles.splice(i, 1);
+      }
+      updateDyingBird(state.human);
+      updateDyingBird(state.ai);
+
+      if (state.gameOver || waitingStart) return;
+
+      state.frames += 1;
+      const diff = getCurrentDifficulty(state.pipesPassedTotal);
+      state.currentDiff = diff;
+      state.groundOffset = (state.groundOffset + diff.speed) % 24.0;
+
+      for (const p of state.pipes) p.x -= diff.speed;
+
+      const lastPipe = state.pipes[state.pipes.length - 1];
+      if (lastPipe.x < WIDTH - diff.spacing + PIPE_WIDTH) {
+        state.pipes.push({ x: lastPipe.x + diff.spacing, gap_y: randGap(), gap: diff.gap, passed: false });
+      }
+      if (state.pipes[0].x + PIPE_WIDTH < -20) state.pipes.shift();
+
+      let pipePassed = false;
+      for (const p of state.pipes) {
+        if (!p.passed && p.x + PIPE_WIDTH < BIRD_X) {
+          p.passed = true;
+          pipePassed = true;
+          state.pipesPassedTotal += 1;
+        }
+      }
+
+      // Oiseau IA
+      if (state.ai && state.ai.alive) {
+        state.aiAliveFrames += 1;
+        const obs = getFairObs8(state.ai);
+        const decision = forwardBrain(loadedBrain, obs);
+        state.lastObs = obs;
+        state.lastDecision = decision;
+
+        // Enregistrement timeline & durée d'appui
+        state.aiTimeline.push({ jump: decision.jump, raw: decision.raw });
+        if (state.aiTimeline.length > 180) state.aiTimeline.shift();
+
+        if (decision.jump) {
+          if (state.aiHoldFrames === 0) state.aiTotalJumps += 1;
+          state.aiHoldFrames += 1;
+          state.ai.vy = PARAMS.jumpVelocity;
+        } else {
+          if (state.aiHoldFrames > 0) {
+            state.aiLastHoldFrames = state.aiHoldFrames;
+            state.aiHoldFrames = 0;
+          }
+        }
+
+        state.ai.vy = Math.min(state.ai.vy + PARAMS.gravity, MAX_VELOCITY);
+        state.ai.y += state.ai.vy;
+        if (pipePassed) {
+          state.ai.score += 1;
+          state.ai.scorePop = 1.0;
+          if (state.ai.score > bestAI) bestAI = state.ai.score;
+        }
+        if (state.ai.scorePop > 0) state.ai.scorePop = Math.max(0, state.ai.scorePop - 0.08);
+        if (checkCollision(state.ai)) {
+          if (state.aiHoldFrames > 0) {
+            state.aiLastHoldFrames = state.aiHoldFrames;
+            state.aiHoldFrames = 0;
+          }
+          spawnDeathFX(state.ai, "#38bdf8");
+        }
+      }
+
+      // Oiseau Humain
+      if (state.human && state.human.alive) {
+        if (humanJump) state.human.vy = PARAMS.jumpVelocity;
+        state.human.vy = Math.min(state.human.vy + PARAMS.gravity, MAX_VELOCITY);
+        state.human.y += state.human.vy;
+        if (pipePassed) {
+          state.human.score += 1;
+          state.human.scorePop = 1.0;
+          if (state.human.score > bestHuman) bestHuman = state.human.score;
+        }
+        if (state.human.scorePop > 0) state.human.scorePop = Math.max(0, state.human.scorePop - 0.08);
+        if (checkCollision(state.human)) {
+          spawnDeathFX(state.human, "#fbbf24");
+        }
+      }
+
+      const anyAlive = (state.human && state.human.alive) || (state.ai && state.ai.alive);
+      if (!anyAlive) state.gameOver = true;
+
+      updateUI();
+    }
+
+    function updateUI() {
+      document.getElementById("score-human").textContent = state.human ? state.human.score : "—";
+      document.getElementById("score-ai").textContent = state.ai ? state.ai.score : "—";
+      document.getElementById("best-human").textContent = bestHuman;
+      document.getElementById("best-ai").textContent = bestAI;
+
+      const d = state.currentDiff;
+      document.getElementById("cur-speed").textContent = d.speed.toFixed(2);
+      document.getElementById("cur-gap").textContent = Math.round(d.gap);
+      document.getElementById("cur-spacing").textContent = Math.round(d.spacing);
+      document.getElementById("live-diff-pill").textContent = `v=${d.speed.toFixed(1)} | gap=${Math.round(d.gap)}`;
+
+      // Animation touche IA + durées
+      const keycap = document.getElementById("ai-keycap");
+      const pill = document.getElementById("ai-state-pill");
+      const isPressing = state.ai && state.ai.alive && state.aiHoldFrames > 0;
+      keycap.classList.toggle("pressed", Boolean(isPressing));
+
+      if (!state.ai) {
+        pill.textContent = "Mode Humain";
+        pill.style.color = "var(--muted)";
+      } else if (!state.ai.alive) {
+        pill.textContent = "IA éliminée";
+        pill.style.color = "var(--danger)";
+      } else if (isPressing) {
+        pill.textContent = "APPUI SAUT ▲";
+        pill.style.color = "var(--green)";
+      } else {
+        pill.textContent = "En vol (plane)";
+        pill.style.color = "var(--accent)";
+      }
+
+      const holdMs = Math.round(state.aiHoldFrames * (1000 / 60));
+      document.getElementById("ai-hold-now").textContent = `${holdMs} ms (${state.aiHoldFrames} f)`;
+      if (state.aiLastHoldFrames > 0) {
+        const lastMs = Math.round(state.aiLastHoldFrames * (1000 / 60));
+        document.getElementById("ai-hold-last").textContent = `${lastMs} ms (${state.aiLastHoldFrames} f)`;
+      } else {
+        document.getElementById("ai-hold-last").textContent = "—";
+      }
+      document.getElementById("ai-jumps-total").textContent = state.aiTotalJumps;
+      const secs = Math.max(0.01, state.aiAliveFrames / 60);
+      document.getElementById("ai-jumps-rate").textContent = `${(state.aiTotalJumps / secs).toFixed(1)} /s`;
+
+      if (state.lastObs) {
+        const o = state.lastObs;
+        document.getElementById("s-y").textContent = o[0].toFixed(2);
+        document.getElementById("s-px").textContent = o[1].toFixed(2);
+        document.getElementById("s-ptop").textContent = o[2].toFixed(2);
+        document.getElementById("s-pbot").textContent = o[3].toFixed(2);
+        document.getElementById("s-dy").textContent = (o[0] - o[4]).toFixed(3);
+        document.getElementById("s-dx").textContent = (o[1] - o[5]).toFixed(3);
+        document.getElementById("s-vis").textContent = o[1] < 1.0 ? "OUI" : "Hors écran";
+        document.getElementById("s-raw").textContent = state.lastDecision.raw.toFixed(2);
+        document.getElementById("s-raw").style.color = state.lastDecision.jump ? "#4ade80" : "#94a3b8";
+      }
+    }
+
+    // =========================================================================
+    // RENDU TIMELINE / OSCILLOSCOPE DES ACTIONS IA
+    // =========================================================================
+    function renderTimeline() {
+      const w = tlCanvas.width;
+      const h = tlCanvas.height;
+      tlCtx.clearRect(0, 0, w, h);
+
+      // Ligne seuil 0
+      const midY = h * 0.52;
+      tlCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      tlCtx.setLineDash([4, 4]);
+      tlCtx.beginPath();
+      tlCtx.moveTo(0, midY);
+      tlCtx.lineTo(w, midY);
+      tlCtx.stroke();
+      tlCtx.setLineDash([]);
+
+      tlCtx.font = "10px ui-monospace, monospace";
+      tlCtx.fillStyle = "rgba(148, 163, 184, 0.65)";
+      tlCtx.fillText("seuil 0 (saut si > 0)", 6, midY - 4);
+      tlCtx.fillText("3 dernières secondes (60 Hz)", w - 168, 12);
+
+      const data = state.aiTimeline;
+      if (!data.length) return;
+      const stepX = w / 180;
+
+      // Blocs verts d'appui (montrent quand & combien de temps l'IA appuie)
+      for (let i = 0; i < data.length; i++) {
+        if (data[i].jump) {
+          const x = i * stepX;
+          tlCtx.fillStyle = "rgba(34, 197, 94, 0.35)";
+          tlCtx.fillRect(x, 0, Math.max(2, stepX + 0.5), h);
+          tlCtx.fillStyle = "#22c55e";
+          tlCtx.fillRect(x, h - 10, Math.max(2, stepX + 0.5), 10);
+        }
+      }
+
+      // Courbe de sortie brute du réseau
+      tlCtx.strokeStyle = "#38bdf8";
+      tlCtx.lineWidth = 1.8;
+      tlCtx.beginPath();
+      for (let i = 0; i < data.length; i++) {
+        const x = i * stepX;
+        const clamped = Math.max(-2.5, Math.min(2.5, data[i].raw));
+        const y = midY - (clamped / 2.5) * (h * 0.4);
+        if (i === 0) tlCtx.moveTo(x, y);
+        else tlCtx.lineTo(x, y);
+      }
+      tlCtx.stroke();
+    }
+
+    // =========================================================================
+    // RENDU DU JEU (HUMAIN ORGANIQUE JAUNE vs IA ROBOTIQUE BLEUE)
+    // =========================================================================
+    function drawHumanBird(bird, alpha = 1.0, label = "") {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = BIRD_X;
+      const cy = bird.y;
+      const angle = bird.alive
+        ? Math.max(-0.45, Math.min(1.1, bird.vy * 0.08))
+        : bird.spin;
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+
+      // Corps jaune chaleureux
+      ctx.beginPath();
+      ctx.arc(0, 0, BIRD_RADIUS, 0, Math.PI * 2);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#92400e";
+      ctx.stroke();
+
+      // Petite aile qui bat selon la vitesse verticale
+      const wingY = bird.vy < 0 ? 3 : -2;
+      ctx.beginPath();
+      ctx.ellipse(-4, wingY, 7, 4.5, bird.vy < 0 ? 0.35 : -0.25, 0, Math.PI * 2);
+      ctx.fillStyle = "#fde68a";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#92400e";
+      ctx.stroke();
+
+      // Oeil (croix X si mort)
+      ctx.beginPath();
+      ctx.arc(6, -4, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+      if (bird.alive) {
+        ctx.beginPath();
+        ctx.arc(7.5, -4, 1.9, 0, Math.PI * 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(4, -6); ctx.lineTo(8, -2);
+        ctx.moveTo(8, -6); ctx.lineTo(4, -2);
+        ctx.stroke();
+      }
+
+      // Bec orange
+      ctx.beginPath();
+      ctx.moveTo(BIRD_RADIUS - 2, -2);
+      ctx.lineTo(BIRD_RADIUS + 9, 2);
+      ctx.lineTo(BIRD_RADIUS - 2, 6);
+      ctx.closePath();
+      ctx.fillStyle = "#f97316";
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#9a3412";
+      ctx.stroke();
+
+      ctx.restore();
+
+      if (label && bird.alive) {
+        ctx.save();
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "center";
+        ctx.fillText(label, cx, cy - BIRD_RADIUS - 8);
+        ctx.restore();
+      }
+    }
+
+    function drawRoboBird(bird, alpha = 1.0, label = "") {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = BIRD_X;
+      const cy = bird.y;
+      const isJumping = bird.alive && state.aiHoldFrames > 0;
+      const angle = bird.alive
+        ? Math.max(-0.45, Math.min(1.1, bird.vy * 0.08))
+        : bird.spin;
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+
+      // Flamme de propulseur sous l'oiseau-robot quand l'IA appuie sur SAUTER
+      if (isJumping) {
+        ctx.beginPath();
+        ctx.moveTo(-6, BIRD_RADIUS - 2);
+        ctx.lineTo(-1, BIRD_RADIUS + 13 + Math.random() * 5);
+        ctx.lineTo(4, BIRD_RADIUS - 2);
+        ctx.closePath();
+        ctx.fillStyle = "#4ade80";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-3.5, BIRD_RADIUS - 1);
+        ctx.lineTo(-1, BIRD_RADIUS + 7);
+        ctx.lineTo(1.5, BIRD_RADIUS - 1);
+        ctx.closePath();
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+      }
+
+      // Antenne robotique sur la tête + LED (verte quand elle saute, cyan sinon, rouge si morte)
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-2, -BIRD_RADIUS + 1);
+      ctx.lineTo(-5, -BIRD_RADIUS - 8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-5, -BIRD_RADIUS - 9, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = !bird.alive ? "#ef4444" : (isJumping ? "#4ade80" : "#38bdf8");
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+
+      // Corps métallique bleu/cyan (hexagone arrondi / châssis cyber)
+      const bodyGrad = ctx.createLinearGradient(-BIRD_RADIUS, -BIRD_RADIUS, BIRD_RADIUS, BIRD_RADIUS);
+      bodyGrad.addColorStop(0, "#7dd3fc");
+      bodyGrad.addColorStop(0.55, "#0284c7");
+      bodyGrad.addColorStop(1, "#0c4a6e");
+      ctx.beginPath();
+      ctx.roundRect(-BIRD_RADIUS, -BIRD_RADIUS + 1, BIRD_RADIUS * 2, BIRD_RADIUS * 2 - 2, 10);
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+
+      // Ligne de jointure de plaque métallique + rivets
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-2, -BIRD_RADIUS + 2);
+      ctx.lineTo(-2, BIRD_RADIUS - 2);
+      ctx.stroke();
+      ctx.fillStyle = "#e0f2fe";
+      ctx.beginPath(); ctx.arc(-9, -6, 1.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-9, 6, 1.3, 0, Math.PI * 2); ctx.fill();
+
+      // Aile mécanique articulée
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(-11, isJumping ? 1 : -2, 10, 6, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Visière cyber sombre + oeil LED lumineux
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(1, -8, 12, 8, 3);
+      ctx.fill();
+      if (bird.alive) {
+        ctx.fillStyle = isJumping ? "#4ade80" : "#38bdf8";
+        ctx.fillRect(5, -5.5, 6, 3);
+      } else {
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(4, -6); ctx.lineTo(10, -2);
+        ctx.moveTo(10, -6); ctx.lineTo(4, -2);
+        ctx.stroke();
+      }
+
+      // Bec métallique anguleux
+      ctx.beginPath();
+      ctx.moveTo(BIRD_RADIUS - 1, -1);
+      ctx.lineTo(BIRD_RADIUS + 9, 2.5);
+      ctx.lineTo(BIRD_RADIUS - 1, 6);
+      ctx.closePath();
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+
+      ctx.restore();
+
+      if (label && bird.alive) {
+        ctx.save();
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.fillStyle = "#0369a1";
+        ctx.textAlign = "center";
+        ctx.fillText(label, cx, cy - BIRD_RADIUS - 15);
+        ctx.restore();
+      }
+    }
+
+    function drawTopScore() {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.lineJoin = "round";
+
+      if (mode === "versus") {
+        // Deux scores en haut
+        const hs = state.human ? state.human.score : 0;
+        const as = state.ai ? state.ai.score : 0;
+        const hScale = 1 + (state.human ? state.human.scorePop * 0.28 : 0);
+        const aScale = 1 + (state.ai ? state.ai.scorePop * 0.28 : 0);
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.34, 58);
+        ctx.scale(hScale, hScale);
+        ctx.font = "900 38px sans-serif";
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#0f172a";
+        ctx.strokeText(String(hs), 0, 0);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText(String(hs), 0, 0);
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText("TOI", 0, 16);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.66, 58);
+        ctx.scale(aScale, aScale);
+        ctx.font = "900 38px sans-serif";
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#0f172a";
+        ctx.strokeText(String(as), 0, 0);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText(String(as), 0, 0);
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText("IA", 0, 16);
+        ctx.restore();
+      } else {
+        const bird = mode === "ai" ? state.ai : state.human;
+        const sc = bird ? bird.score : 0;
+        const scale = 1 + (bird ? bird.scorePop * 0.3 : 0);
+        ctx.translate(WIDTH / 2, 64);
+        ctx.scale(scale, scale);
+        ctx.font = "900 46px sans-serif";
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = "#0f172a";
+        ctx.strokeText(String(sc), 0, 0);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(String(sc), 0, 0);
+      }
+      ctx.restore();
+
+      // Badge discret de difficulté en haut à droite
+      if (PARAMS.progressive) {
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+        ctx.beginPath();
+        ctx.roundRect(WIDTH - 118, 10, 108, 22, 8);
+        ctx.fill();
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.fillStyle = "#fde68a";
+        ctx.textAlign = "right";
+        ctx.fillText(`v${state.currentDiff.speed.toFixed(1)} · g${Math.round(state.currentDiff.gap)}`, WIDTH - 16, 25);
+        ctx.restore();
+      }
+    }
+
+    function render() {
+      ctx.save();
+      // Tremblement d'écran à la mort
+      if (state.shakeTimer > 0) {
+        const mag = state.shakeTimer * 0.7;
+        ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+      }
+
+      // Ciel
+      const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      grad.addColorStop(0, "#66bccb");
+      grad.addColorStop(0.65, "#87d3dc");
+      grad.addColorStop(1, "#bae6e6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(-15, -15, WIDTH + 30, GROUND_Y + 30);
+
+      // Nuages
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      for (const [cx, cy] of [[75, 95], [215, 72], [335, 118]]) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 34, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 8, cy - 10, 22, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tuyaux
+      for (const p of state.pipes) {
+        const topH = p.gap_y - p.gap / 2.0;
+        const botY = p.gap_y + p.gap / 2.0;
+
+        ctx.fillStyle = "#52b748";
+        ctx.strokeStyle = "#2d6e28";
+        ctx.lineWidth = 2;
+
+        ctx.fillRect(p.x, 0, PIPE_WIDTH, topH);
+        ctx.strokeRect(p.x, 0, PIPE_WIDTH, topH);
+        ctx.fillStyle = "#60c654";
+        ctx.fillRect(p.x - 4, topH - 22, PIPE_WIDTH + 8, 22);
+        ctx.strokeRect(p.x - 4, topH - 22, PIPE_WIDTH + 8, 22);
+
+        ctx.fillStyle = "#52b748";
+        ctx.fillRect(p.x, botY, PIPE_WIDTH, GROUND_Y - botY);
+        ctx.strokeRect(p.x, botY, PIPE_WIDTH, GROUND_Y - botY);
+        ctx.fillStyle = "#60c654";
+        ctx.fillRect(p.x - 4, botY, PIPE_WIDTH + 8, 22);
+        ctx.strokeRect(p.x - 4, botY, PIPE_WIDTH + 8, 22);
+      }
+
+      // Sol
+      ctx.fillStyle = "#ded895";
+      ctx.fillRect(-15, GROUND_Y, WIDTH + 30, HEIGHT - GROUND_Y + 20);
+      ctx.fillStyle = "#73bf2e";
+      ctx.fillRect(-15, GROUND_Y, WIDTH + 30, 14);
+      ctx.strokeStyle = "#569b20";
+      ctx.lineWidth = 3;
+      for (let gx = -24; gx < WIDTH + 24; gx += 24) {
+        ctx.beginPath();
+        ctx.moveTo(gx - state.groundOffset, GROUND_Y + 14);
+        ctx.lineTo(gx - state.groundOffset - 10, GROUND_Y);
+        ctx.stroke();
+      }
+
+      // Lignes de visée de l'IA (uniquement si le tuyau est visible à l'écran !)
+      if (showSightline && state.ai && state.ai.alive) {
+        const p1 = getUpcomingPipe();
+        if (p1.x < WIDTH) {
+          const tx = p1.x;
+          const tyTop = p1.gap_y - p1.gap / 2.0;
+          const tyBot = p1.gap_y + p1.gap / 2.0;
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(BIRD_X, state.ai.y); ctx.lineTo(tx, tyTop);
+          ctx.moveTo(BIRD_X, state.ai.y); ctx.lineTo(tx, tyBot);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath(); ctx.arc(tx, tyTop, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(tx, tyBot, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Particules de mort
+      for (const pt of state.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Oiseaux (IA robotique bleue vs Humain organique jaune)
+      if (state.ai && (state.ai.alive || state.ai.dying || state.gameOver)) {
+        drawRoboBird(state.ai, mode === "versus" ? 0.85 : 1.0, mode === "versus" ? "IA" : "");
+      }
+      if (state.human && (state.human.alive || state.human.dying || state.gameOver)) {
+        drawHumanBird(state.human, 1.0, mode === "versus" ? "TOI" : "");
+      }
+
+      // Score en haut sur la partie
+      drawTopScore();
+
+      // Flash blanc au moment de l'impact
+      if (state.flashAlpha > 0) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${state.flashAlpha})`;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      }
+
+      ctx.restore();
+
+      // Overlays (hors tremblement)
+      if (waitingStart) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.42)";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 23px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Press SPACE or Tap to Play", WIDTH / 2, HEIGHT / 2 - 8);
+        ctx.font = "14px sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(mode === "versus" ? "Human (Yellow) vs Trained AI (Blue)" : "Ready to fly", WIDTH / 2, HEIGHT / 2 + 22);
+      } else if (state.gameOver && state.shakeTimer === 0) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.56)";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 32px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Game Over", WIDTH / 2, HEIGHT / 2 - 28);
+        ctx.font = "16px sans-serif";
+        ctx.fillStyle = "#e2e8f0";
+        if (mode === "versus") {
+          const hs = state.human.score, as = state.ai.score;
+          const winner = hs > as ? "You beat the AI!" : as > hs ? "AI wins this round!" : "Dead tie!";
+          ctx.fillText(`${winner}  (${hs} vs ${as})`, WIDTH / 2, HEIGHT / 2 + 8);
+        } else {
+          const s = mode === "ai" ? state.ai.score : state.human.score;
+          ctx.fillText(`Final score: ${s}`, WIDTH / 2, HEIGHT / 2 + 8);
+        }
+        ctx.font = "14px sans-serif";
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("Press SPACE, R, or Tap to restart", WIDTH / 2, HEIGHT / 2 + 40);
+      }
+    }
+
+    // =========================================================================
+    // GRAPHIQUES & STATS (ga_metrics.json)
+    // =========================================================================
+    function drawLineChart(canvasId, seriesList, xValues, xLabel) {
+      const c = document.getElementById(canvasId);
+      const g = c.getContext("2d");
+      const W = c.width, H = c.height;
+      g.clearRect(0, 0, W, H);
+
+      const pad = { l: 42, r: 12, t: 14, b: 28 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+
+      const allY = seriesList.flatMap(s => s.values);
+      const maxY = Math.max(1, ...allY) * 1.08;
+      const minX = Math.min(...xValues);
+      const maxX = Math.max(...xValues, minX + 1);
+
+      // Grille horizontale
+      g.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      g.fillStyle = "#94a3b8";
+      g.font = "10px ui-monospace, monospace";
+      g.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const yVal = (maxY / 4) * i;
+        const y = pad.t + plotH - (yVal / maxY) * plotH;
+        g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
+        g.fillText(yVal >= 100 ? Math.round(yVal) : yVal.toFixed(0), pad.l - 6, y + 3);
+      }
+
+      // Labels X
+      g.textAlign = "center";
+      g.fillText(String(minX), pad.l, H - 12);
+      g.fillText(String(Math.round((minX + maxX) / 2)), pad.l + plotW / 2, H - 12);
+      g.fillText(String(maxX), W - pad.r, H - 12);
+      g.fillStyle = "#64748b";
+      g.fillText(xLabel, pad.l + plotW / 2, H - 2);
+
+      // Courbes
+      for (const s of seriesList) {
+        g.save();
+        g.strokeStyle = s.color;
+        g.lineWidth = s.width || 2;
+        if (s.dashed) g.setLineDash([4, 4]);
+        g.beginPath();
+        s.values.forEach((v, idx) => {
+          const x = pad.l + ((xValues[idx] - minX) / (maxX - minX)) * plotW;
+          const y = pad.t + plotH - (v / maxY) * plotH;
+          if (idx === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        });
+        g.stroke();
+        g.restore();
+      }
+    }
+
+    function drawBarChart(canvasId, scores, meanVal) {
+      const c = document.getElementById(canvasId);
+      const g = c.getContext("2d");
+      const W = c.width, H = c.height;
+      g.clearRect(0, 0, W, H);
+
+      const pad = { l: 38, r: 12, t: 16, b: 26 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+      const maxY = Math.max(10, ...scores) * 1.12;
+
+      g.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      g.fillStyle = "#94a3b8";
+      g.font = "10px ui-monospace, monospace";
+      g.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const yVal = (maxY / 4) * i;
+        const y = pad.t + plotH - (yVal / maxY) * plotH;
+        g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
+        g.fillText(Math.round(yVal), pad.l - 6, y + 3);
+      }
+
+      const barGap = 6;
+      const barW = (plotW - barGap * (scores.length + 1)) / scores.length;
+      scores.forEach((sc, i) => {
+        const x = pad.l + barGap + i * (barW + barGap);
+        const bh = (sc / maxY) * plotH;
+        const y = pad.t + plotH - bh;
+        g.fillStyle = "#38bdf8";
+        g.beginPath();
+        g.roundRect(x, y, barW, bh, [4, 4, 0, 0]);
+        g.fill();
+        g.fillStyle = "#94a3b8";
+        g.textAlign = "center";
+        g.fillText(`#${i + 1}`, x + barW / 2, H - 10);
+      });
+
+      // Ligne moyenne
+      const my = pad.t + plotH - (meanVal / maxY) * plotH;
+      g.save();
+      g.strokeStyle = "#fbbf24";
+      g.lineWidth = 2;
+      g.setLineDash([5, 4]);
+      g.beginPath(); g.moveTo(pad.l, my); g.lineTo(W - pad.r, my); g.stroke();
+      g.restore();
+    }
+
+    function renderMetricsDashboard(data) {
+      const cfg = data.config || {};
+      const hist = data.history || [];
+      const test = data.test_summary || {};
+
+      document.getElementById("metrics-subtitle").textContent =
+        `Expérience : ${cfg.experiment_name || "Sans nom"} — Méthode : ${cfg.method || "GA"}`;
+      document.getElementById("metrics-badges").innerHTML = `
+        <span class="badge">${cfg.method === "dqn" ? "Deep RL (DQN)" : "Algorithme Génétique"}</span>
+        ${cfg.progressive_difficulty ? '<span class="badge gold">Progressive difficulty</span>' : '<span class="badge green">Difficulté fixe</span>'}
+      `;
+
+      document.getElementById("kpi-test-mean").textContent =
+        test.mean !== undefined ? `${test.mean.toFixed(1)}` : "—";
+      document.getElementById("kpi-test-std").textContent =
+        test.std !== undefined ? `± ${test.std.toFixed(1)} (10 parties)` : "10 unseen seeds";
+      document.getElementById("kpi-test-minmax").textContent =
+        test.min !== undefined ? `${test.min} / ${test.max}` : "—";
+
+      const totalGames = hist.length ? hist[hist.length - 1].games_played : (cfg.generations || 0) * (cfg.population_size || 0);
+      document.getElementById("kpi-games").textContent = totalGames || "—";
+      document.getElementById("kpi-gens").textContent =
+        cfg.generations ? `${cfg.generations} générations × ${cfg.population_size} oiseaux` : "Total cumulé";
+
+      const maxTrain = hist.length ? Math.max(...hist.map(h => h.max_score)) : "—";
+      const lastMean = hist.length ? hist[hist.length - 1].mean_score.toFixed(1) : "—";
+      document.getElementById("kpi-train-max").textContent = maxTrain;
+      document.getElementById("kpi-train-mean").textContent = `Moy. finale : ${lastMean}`;
+
+      document.getElementById("kpi-mut").textContent =
+        cfg.mutation_rate !== undefined ? `mut=${cfg.mutation_rate} / σ=${cfg.mutation_std}` : "—";
+      document.getElementById("kpi-arch").textContent =
+        cfg.hidden_size ? `Réseau : 8 → ${cfg.hidden_size} → 1` : "Architecture";
+
+      if (hist.length) {
+        const games = hist.map(h => h.games_played);
+        const gens = hist.map(h => h.generation);
+        drawLineChart("chart-scores", [
+          { values: hist.map(h => h.max_score), color: "#fbbf24", width: 2.4 },
+          { values: hist.map(h => h.mean_score), color: "#38bdf8", width: 2 },
+          { values: hist.map(h => h.median_score), color: "#22c55e", width: 1.8, dashed: true },
+        ], games, "Nombre de parties jouées");
+
+        drawLineChart("chart-fitness", [
+          { values: hist.map(h => h.max_fitness), color: "#a78bfa", width: 2.4 },
+          { values: hist.map(h => h.mean_fitness), color: "#f472b6", width: 2 },
+        ], gens, "Génération");
+      }
+
+      if (test.scores && test.scores.length) {
+        drawBarChart("chart-test", test.scores, test.mean || 0);
+      }
+    }
+
+    function loadDemoMetrics() {
+      const hist = [];
+      for (let g = 1; g <= 25; g++) {
+        const prog = 1 - Math.exp(-g / 7);
+        const maxS = Math.min(60, Math.round(2 + 54 * prog + (g % 3) * 2));
+        const meanS = Number((0.4 + 14 * prog + Math.sin(g) * 1.2).toFixed(2));
+        const medS = Number(Math.max(0, meanS * 0.72).toFixed(1));
+        hist.push({
+          generation: g,
+          games_played: g * 50,
+          max_score: maxS,
+          mean_score: meanS,
+          median_score: medS,
+          max_fitness: maxS * 120 + 400,
+          mean_fitness: meanS * 120 + 180,
+        });
+      }
+      renderMetricsDashboard({
+        config: {
+          experiment_name: "Démo — ga_progressive_pop50",
+          method: "genetic_algorithm",
+          progressive_difficulty: true,
+          population_size: 50,
+          generations: 25,
+          mutation_rate: 0.15,
+          mutation_std: 0.25,
+          hidden_size: 16,
+        },
+        history: hist,
+        test_summary: {
+          scores: [42, 28, 56, 61, 35, 49, 73, 39, 52, 44],
+          mean: 47.9,
+          std: 12.6,
+          min: 28,
+          max: 73,
+        }
+      });
+    }
+
+    // =========================================================================
+    // BOUCLE 60 HZ FIXE & CONTRÔLES
+    // =========================================================================
+    let queuedHumanJump = false;
+    let lastTime = performance.now();
+    let accumulator = 0;
+    const FIXED_DT = 1000 / 60;
+
+    function triggerJump() {
+      if (state.gameOver) {
+        restartGame();
+        return;
+      }
+      if (waitingStart) waitingStart = false;
+      if (mode !== "ai") queuedHumanJump = true;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        triggerJump();
+      } else if (e.code === "KeyR") {
+        restartGame();
+      }
+    });
+    canvas.addEventListener("pointerdown", () => triggerJump());
+
+    function loop(now) {
+      const dt = Math.min(100, now - lastTime);
+      lastTime = now;
+      const effectiveSpeed = (mode === "ai" && !state.gameOver) ? PARAMS.simSpeed : 1;
+      accumulator += dt * effectiveSpeed;
+
+      while (accumulator >= FIXED_DT) {
+        stepPhysics(queuedHumanJump);
+        queuedHumanJump = false;
+        accumulator -= FIXED_DT;
+      }
+      render();
+      renderTimeline();
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // GALERIE VIDÉOS MP4 & IMPORT INTELLIGENT (JSON + MP4)
+    // =========================================================================
+    const loadedVideos = []; // { name, label, sortKey, url }
+
+    function formatVideoMeta(filename) {
+      const mGen = filename.match(/gen[_-]?(\d+)/i);
+      if (mGen) {
+        const num = parseInt(mGen[1], 10);
+        return { label: `Génération ${num}`, badge: "50 oiseaux", sortKey: num };
+      }
+      if (/test/i.test(filename)) {
+        return { label: "Partie de Test (Champion)", badge: "Test", sortKey: 9999 };
+      }
+      return { label: filename.replace(/\.mp4$/i, ""), badge: "Vidéo", sortKey: 5000 };
+    }
+
+    function addVideoFile(file) {
+      const existingIdx = loadedVideos.findIndex(v => v.name === file.name);
+      if (existingIdx !== -1) {
+        URL.revokeObjectURL(loadedVideos[existingIdx].url);
+        loadedVideos.splice(existingIdx, 1);
+      }
+      const meta = formatVideoMeta(file.name);
+      loadedVideos.push({
+        name: file.name,
+        label: meta.label,
+        badge: meta.badge,
+        sortKey: meta.sortKey,
+        url: URL.createObjectURL(file),
+      });
+      loadedVideos.sort((a, b) => a.sortKey - b.sortKey);
+      renderVideoGallery();
+    }
+
+    function renderVideoGallery() {
+      const grid = document.getElementById("video-grid");
+      grid.innerHTML = "";
+      for (const v of loadedVideos) {
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.innerHTML = `
+          <div class="video-card-head">
+            <span>${v.label}</span>
+            <span class="badge ${v.sortKey === 9999 ? 'gold' : ''}" style="margin:0;">${v.badge}</span>
+          </div>
+          <video controls loop muted autoplay playsinline src="${v.url}"></video>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function controlAllVideos(action) {
+      document.querySelectorAll("#video-grid video").forEach(v => {
+        if (action === "play") v.play().catch(() => {});
+        else v.pause();
+      });
+    }
+
+    function clearVideos() {
+      loadedVideos.forEach(v => URL.revokeObjectURL(v.url));
+      loadedVideos.length = 0;
+      renderVideoGallery();
+    }
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+    const videoDropzone = document.getElementById("video-dropzone");
+    const videoInput = document.getElementById("video-input");
+
+    function handleFiles(fileList) {
+      Array.from(fileList).forEach((file) => {
+        if (file.name.toLowerCase().endsWith(".mp4") || file.type === "video/mp4") {
+          addVideoFile(file);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.layers && Array.isArray(parsed.layers)) {
+              loadedBrain = parsed;
+              updateBrainCard();
+              if (mode === "human") setMode("ai");
+              restartGame();
+            } else if (parsed.history && parsed.test_summary) {
+              renderMetricsDashboard(parsed);
+            } else {
+              alert(`Format non reconnu pour ${file.name}. Utilise *_best_brain.json, *_metrics.json ou .mp4.`);
+            }
+          } catch (err) {
+            alert(`Erreur lecture (${file.name}) : ${err.message}`);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    videoDropzone.addEventListener("click", () => videoInput.click());
+    videoInput.addEventListener("change", (e) => handleFiles(e.target.files));
+    videoDropzone.addEventListener("dragover", (e) => { e.preventDefault(); videoDropzone.classList.add("dragover"); });
+    videoDropzone.addEventListener("dragleave", () => videoDropzone.classList.remove("dragover"));
+    videoDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      videoDropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+
+    // Auto-load real trained brain & metrics from this site!
+    async function loadPretrainedFromSite() {
+      try {
+        const [bRes, mRes] = await Promise.all([
+          fetch("./ga_best_brain.json"),
+          fetch("./ga_metrics.json")
+        ]);
+        if (bRes.ok) {
+          loadedBrain = await bRes.json();
+          updateBrainCard();
+          setMode("versus");
+        }
+        if (mRes.ok) {
+          const metrics = await mRes.json();
+          renderMetricsDashboard(metrics);
+        }
+      } catch (err) {
+        console.warn("Could not auto-load pretrained JSON:", err);
+      }
+    }
+
+    restartGame();
+    loadPretrainedFromSite();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
