@@ -1374,21 +1374,47 @@
     }
 
     function downloadJSON(obj, filename) {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const jsonStr = JSON.stringify(obj, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
       a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 400);
     }
 
     function exportBestBrain() {
-      if (!session.bestBrain) return;
+      // If paused mid-generation in GA, capture current best bird if it beat session.bestBrain
+      if (algo === "ga" && session.env && session.pop.length) {
+        let bestIdx = 0;
+        for (let i = 1; i < session.env.birds.length; i++) {
+          if (session.env.birds[i].fitness > session.env.birds[bestIdx].fitness) bestIdx = i;
+        }
+        if (session.env.birds[bestIdx].score >= session.bestScore) {
+          session.bestBrain = session.pop[bestIdx].clone();
+          session.bestScore = session.env.birds[bestIdx].score;
+        }
+      } else if (algo === "dqn" && session.qNet && !session.bestBrain) {
+        session.bestBrain = session.qNet.clone();
+      }
+      if (!session.bestBrain) {
+        alert("Aucun cerveau à exporter pour l'instant.");
+        return;
+      }
+      const fname = `studio_${algo}_${session.games}g_best${session.bestScore}.json`;
       const obj = session.bestBrain.toJSON({
         experiment_name: `Studio ${algo.toUpperCase()} (${session.games} games)`,
         games_played: session.games,
         best_score: session.bestScore,
       });
-      downloadJSON(obj, `studio_${algo}_${session.games}g_brain.json`);
+      downloadJSON(obj, fname);
+      document.getElementById("warmstart-status").textContent = `Téléchargé : ${fname}`;
     }
 
     const HIST_KEY = "flappy_studio_history_v1";
