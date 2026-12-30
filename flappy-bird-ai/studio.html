@@ -6,7 +6,7 @@
   <title>AI Training Studio — Flappy Bird (GA & Double DQN)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -26,6 +26,7 @@
     body {
       margin: 0;
       font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
@@ -51,7 +52,6 @@
       background: #eff6ff;
       color: var(--accent);
       border: 1px solid #bfdbfe;
-      font-family: "IBM Plex Mono", monospace;
     }
     .nav-links { display: flex; gap: 8px; align-items: center; }
     .nav-btn {
@@ -153,7 +153,7 @@
       padding: 9px 11px;
     }
     .kpi-lbl { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-    .kpi-val { font-family: "IBM Plex Mono", monospace; font-size: 1.18rem; font-weight: 600; margin-top: 2px; }
+    .kpi-val { font-size: 1.22rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
     .field { margin-bottom: 10px; }
     .field label {
@@ -164,7 +164,7 @@
       margin-bottom: 4px;
       color: #334155;
     }
-    .field label span.val { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+    .field label span.val { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
     select, input[type="range"] { width: 100%; }
     select {
       font-family: inherit;
@@ -194,8 +194,8 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
     }
     .q-bar-wrap { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
     .q-bar-bg { flex: 1; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
@@ -220,7 +220,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); position: sticky; top: 0; }
-    td.mono { font-family: "IBM Plex Mono", monospace; }
+    td.mono { font-variant-numeric: tabular-nums; font-weight: 500; }
     .tag-ga { color: var(--accent); font-weight: 700; }
     .tag-dqn { color: var(--purple); font-weight: 700; }
     .mini-btn { padding: 4px 7px; font-size: 0.72rem; border-radius: 6px; }
@@ -257,7 +257,7 @@
       <div style="margin-top:10px;">
         <div class="card-title" style="margin-bottom:6px;">
           <span>Vitesse de simulation</span>
-          <span id="speed-label" style="font-family:'IBM Plex Mono',monospace; color:var(--accent);">1x (Temps réel)</span>
+          <span id="speed-label" style="color:var(--accent); font-weight:700;">1x (Temps réel)</span>
         </div>
         <div class="seg-4">
           <button id="spd-1" class="active" onclick="setSimSpeed(1)">1x</button>
@@ -311,9 +311,10 @@
       </div>
 
       <div class="field">
-        <label>Environnement (modulaire)</label>
-        <select id="env-select">
-          <option value="flappy">Flappy Bird V3 (8 entrées • 2 actions)</option>
+        <label>Environnement &amp; Vision</label>
+        <select id="env-select" onchange="resetSession()">
+          <option value="v4_14">Flappy Bird V4 — 2 tuyaux visibles (14 entrées)</option>
+          <option value="v3_8">Flappy Bird V3 — 1 tuyau visible (8 entrées • anciens cerveaux)</option>
         </select>
       </div>
 
@@ -396,10 +397,6 @@
       <div class="check-row">
         <span>Difficulté progressive</span>
         <input type="checkbox" id="p-prog" checked />
-      </div>
-      <div class="check-row">
-        <span>Anti tuyaux impossibles (écart borné)</span>
-        <input type="checkbox" id="p-fairgap" />
       </div>
       <div class="check-row">
         <span>Afficher lignes de visée</span>
@@ -489,32 +486,21 @@
         create(numBirds, opts) {
           const rng = mulberry32(opts.seed || Math.floor(Math.random() * 1e9));
           const progressive = !!opts.progressive;
-          const fairGap = !!opts.fairGap;
+          const visionMode = opts.visionMode || "v4_14"; // "v4_14" (2 pipes, 14 inputs) or "v3_8" (1 pipe, 8 inputs)
           const initD = flappyDiff(0, progressive);
 
-          const randGapY = (prevY) => {
-            if (!fairGap || prevY === null) {
-              return FLAPPY_CONST.GAP_MIN_Y + rng() * (FLAPPY_CONST.GAP_MAX_Y - FLAPPY_CONST.GAP_MIN_Y);
-            }
-            const lo = Math.max(FLAPPY_CONST.GAP_MIN_Y, prevY - 155);
-            const hi = Math.min(FLAPPY_CONST.GAP_MAX_Y, prevY + 155);
-            return lo + rng() * (hi - lo);
-          };
-
-          const p0y = randGapY(null);
-          const p1y = randGapY(p0y);
-          const p2y = randGapY(p1y);
+          const randGapY = () => FLAPPY_CONST.GAP_MIN_Y + rng() * (FLAPPY_CONST.GAP_MAX_Y - FLAPPY_CONST.GAP_MIN_Y);
 
           const env = {
-            progressive, fairGap, rng, randGapY,
+            progressive, visionMode, rng, randGapY,
             pipes: [
-              { x: 420, gap_y: p0y, gap: initD.gap, passed: false },
-              { x: 420 + initD.spacing, gap_y: p1y, gap: initD.gap, passed: false },
-              { x: 420 + 2 * initD.spacing, gap_y: p2y, gap: initD.gap, passed: false },
+              { x: 420, gap_y: randGapY(), gap: initD.gap, passed: false },
+              { x: 420 + initD.spacing, gap_y: randGapY(), gap: initD.gap, passed: false },
+              { x: 420 + 2 * initD.spacing, gap_y: randGapY(), gap: initD.gap, passed: false },
             ],
             birds: Array.from({ length: numBirds }, (_, i) => ({
               id: i, y: 280, vy: 0, alive: true, score: 0, frames: 0, fitness: 0,
-              jumped: false, prevObs4: null,
+              jumped: false, prevFrameObs: null,
               color: `hsl(${(i * 137.508) % 360}, 78%, 54%)`,
             })),
             pipesPassedTotal: 0,
@@ -527,34 +513,38 @@
             done: false,
           };
 
-          env.getUpcomingPipe = () => {
-            for (const p of env.pipes) {
-              if (p.x + FLAPPY_CONST.PIPE_WIDTH >= FLAPPY_CONST.BIRD_X - FLAPPY_CONST.BIRD_RADIUS) return p;
+          env.getUpcomingPipes = () => {
+            const up = env.pipes.filter(p => p.x + FLAPPY_CONST.PIPE_WIDTH >= FLAPPY_CONST.BIRD_X - FLAPPY_CONST.BIRD_RADIUS);
+            return up.length ? up : [env.pipes[0]];
+          };
+          env.getUpcomingPipe = () => env.getUpcomingPipes()[0];
+
+          env.getFrameObs = (b) => {
+            const up = env.getUpcomingPipes();
+            const p1 = up[0];
+            const p1v = p1 && p1.x < FLAPPY_CONST.WIDTH;
+            const o1 = p1v
+              ? [Math.max(0, Math.min(1, p1.x / FLAPPY_CONST.WIDTH)), (p1.gap_y - p1.gap / 2) / FLAPPY_CONST.HEIGHT, (p1.gap_y + p1.gap / 2) / FLAPPY_CONST.HEIGHT]
+              : [1.0, 0.0, 1.0];
+            if (env.visionMode === "v3_8") {
+              return [b.y / FLAPPY_CONST.HEIGHT, ...o1];
             }
-            return env.pipes[0];
+            const p2 = up[1];
+            const p2v = p2 && p2.x < FLAPPY_CONST.WIDTH;
+            const o2 = p2v
+              ? [Math.max(0, Math.min(1, p2.x / FLAPPY_CONST.WIDTH)), (p2.gap_y - p2.gap / 2) / FLAPPY_CONST.HEIGHT, (p2.gap_y + p2.gap / 2) / FLAPPY_CONST.HEIGHT]
+              : [1.0, 0.0, 1.0];
+            return [b.y / FLAPPY_CONST.HEIGHT, ...o1, ...o2];
           };
 
-          env.getObs4 = (b) => {
-            const p1 = env.getUpcomingPipe();
-            if (p1.x < FLAPPY_CONST.WIDTH) {
-              return [
-                b.y / FLAPPY_CONST.HEIGHT,
-                Math.max(0, Math.min(1, p1.x / FLAPPY_CONST.WIDTH)),
-                (p1.gap_y - p1.gap / 2) / FLAPPY_CONST.HEIGHT,
-                (p1.gap_y + p1.gap / 2) / FLAPPY_CONST.HEIGHT,
-              ];
-            }
-            return [b.y / FLAPPY_CONST.HEIGHT, 1.0, 0.0, 1.0];
-          };
-
-          env.getAllObs8 = () => env.birds.map(b => {
-            const cur = env.getObs4(b);
-            if (!b.prevObs4) b.prevObs4 = cur.slice();
-            return cur.concat(b.prevObs4);
+          env.getAllObs = () => env.birds.map(b => {
+            const cur = env.getFrameObs(b);
+            if (!b.prevFrameObs) b.prevFrameObs = cur.slice();
+            return cur.concat(b.prevFrameObs);
           });
 
           env.step = (actions, shaping) => {
-            const prevs = env.birds.map(b => b.alive ? env.getObs4(b) : null);
+            const prevs = env.birds.map(b => b.alive ? env.getFrameObs(b) : null);
             env.frameCount++;
             const d = flappyDiff(env.pipesPassedTotal, env.progressive);
             env.currentSpeed = d.speed;
@@ -566,7 +556,7 @@
             for (const p of env.pipes) p.x -= d.speed;
             const last = env.pipes[env.pipes.length - 1];
             if (last.x < FLAPPY_CONST.WIDTH - d.spacing + FLAPPY_CONST.PIPE_WIDTH) {
-              env.pipes.push({ x: last.x + d.spacing, gap_y: env.randGapY(last.gap_y), gap: d.gap, passed: false });
+              env.pipes.push({ x: last.x + d.spacing, gap_y: env.randGapY(), gap: d.gap, passed: false });
             }
             if (env.pipes[0].x + FLAPPY_CONST.PIPE_WIDTH < -20) env.pipes.shift();
 
@@ -619,14 +609,14 @@
                 }
                 rewards[i] = r;
               }
-              b.prevObs4 = prevs[i];
+              b.prevFrameObs = prevs[i];
               if (b.score > maxScore) maxScore = b.score;
             }
             env.done = (aliveCount === 0);
-            return { obs8: env.getAllObs8(), rewards, done: env.done, aliveCount, maxScore };
+            return { obs: env.getAllObs(), rewards, done: env.done, aliveCount, maxScore };
           };
 
-          env.getAllObs8();
+          env.getAllObs();
           return env;
         },
 
@@ -687,16 +677,27 @@
             ctx.beginPath(); ctx.moveTo(x0 + 4, GY + 1); ctx.lineTo(x0 + 8, GY - 7); ctx.lineTo(x0 + 12, GY + 1); ctx.fill();
           }
 
-          // Sightlines
+          // Sightlines (p1 in gold + p2 in soft cyan when v4_14 is active and p2 is on screen)
           const alive = env.birds.filter(b => b.alive);
           const leader = alive.length ? alive.reduce((a, b) => (b.fitness > a.fitness ? b : a), alive[0]) : null;
           if (opts.sightline && leader) {
-            const p1 = env.getUpcomingPipe();
-            if (p1.x < W) {
-              ctx.strokeStyle = "rgba(250,204,21,0.75)";
+            const up = env.getUpcomingPipes();
+            const p1 = up[0];
+            if (p1 && p1.x < W) {
+              ctx.strokeStyle = "rgba(250,204,21,0.8)";
               ctx.lineWidth = 1.5;
               ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p1.x, p1.gap_y - p1.gap / 2); ctx.stroke();
               ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p1.x, p1.gap_y + p1.gap / 2); ctx.stroke();
+            }
+            const p2 = up[1];
+            if (env.visionMode === "v4_14" && p2 && p2.x < W) {
+              ctx.save();
+              ctx.strokeStyle = "rgba(56,189,248,0.65)";
+              ctx.lineWidth = 1.2;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p2.x, p2.gap_y - p2.gap / 2); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p2.x, p2.gap_y + p2.gap / 2); ctx.stroke();
+              ctx.restore();
             }
           }
 
@@ -725,11 +726,11 @@
           ctx.fillStyle = "rgba(15,23,42,0.82)";
           ctx.fillRect(0, 0, W, 34);
           ctx.fillStyle = "#f8fafc";
-          ctx.font = "600 12px 'IBM Plex Mono', monospace";
-          ctx.fillText(isDQN ? `DQN EP #${opts.iter}` : `GA GEN #${opts.iter} | Alive ${alive.length}/${env.birds.length}`, 12, 21);
+          ctx.font = "600 12px 'IBM Plex Sans', sans-serif";
+          ctx.fillText(isDQN ? `DQN Ép. ${opts.iter}` : `GA Gén. ${opts.iter} • Vivants ${alive.length}/${env.birds.length}`, 12, 21);
           ctx.fillStyle = "#facc15";
           ctx.textAlign = "right";
-          ctx.fillText(`Score ${leader ? leader.score : 0} | v=${env.currentSpeed.toFixed(1)}`, W - 12, 21);
+          ctx.fillText(`Score ${leader ? leader.score : 0} • v=${env.currentSpeed.toFixed(1)}`, W - 12, 21);
           ctx.textAlign = "left";
         },
       },
@@ -795,9 +796,13 @@
         for (let i = 0; i < this.inSize; i++) W1m.push(Array.from(this.W1.slice(i * this.hidSize, (i + 1) * this.hidSize)));
         for (let j = 0; j < this.hidSize; j++) W2m.push([this.W2[j]]);
         return {
-          format_version: 3, method: "genetic_algorithm", vision_mode: "fair_2frame_screen_only",
+          format_version: this.inSize === 14 ? 4 : 3,
+          method: "genetic_algorithm",
+          vision_mode: this.inSize === 14 ? "fair_2frame_2pipes_screen_only" : "fair_2frame_screen_only",
           decision: "threshold",
-          input_names: ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
+          input_names: this.inSize === 14
+            ? ["bird_y(t)", "p1_x(t)", "p1_top(t)", "p1_bot(t)", "p2_x(t)", "p2_top(t)", "p2_bot(t)", "bird_y(t-1)", "p1_x(t-1)", "p1_top(t-1)", "p1_bot(t-1)", "p2_x(t-1)", "p2_top(t-1)", "p2_bot(t-1)"]
+            : ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
           layers: [
             { W: W1m, b: Array.from(this.b1), activation: "tanh" },
             { W: W2m, b: Array.from(this.b2), activation: "linear" },
@@ -941,9 +946,13 @@
       toJSON(meta = {}) {
         const mat = (arr, r, c) => Array.from({ length: r }, (_, i) => Array.from(arr.slice(i * c, (i + 1) * c)));
         return {
-          format_version: 3, method: "double_dqn_studio", vision_mode: "fair_2frame_screen_only",
+          format_version: this.inS === 14 ? 4 : 3,
+          method: "double_dqn_studio",
+          vision_mode: this.inS === 14 ? "fair_2frame_2pipes_screen_only" : "fair_2frame_screen_only",
           decision: "argmax",
-          input_names: ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
+          input_names: this.inS === 14
+            ? ["bird_y(t)", "p1_x(t)", "p1_top(t)", "p1_bot(t)", "p2_x(t)", "p2_top(t)", "p2_bot(t)", "bird_y(t-1)", "p1_x(t-1)", "p1_top(t-1)", "p1_bot(t-1)", "p2_x(t-1)", "p2_top(t-1)", "p2_bot(t-1)"]
+            : ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
           layers: [
             { W: mat(this.W1, this.inS, this.h1), b: Array.from(this.b1), activation: "relu" },
             { W: mat(this.W2, this.h1, this.h2), b: Array.from(this.b2), activation: "relu" },
@@ -988,6 +997,7 @@
 
     function getUIParams() {
       return {
+        visionMode: document.getElementById("env-select").value,
         pop: parseInt(document.getElementById("p-pop").value, 10),
         elite: parseInt(document.getElementById("p-elite").value, 10),
         mrate: parseFloat(document.getElementById("p-mrate").value),
@@ -998,7 +1008,6 @@
         tau: parseFloat(document.getElementById("p-tau").value),
         shaping: document.getElementById("p-shaping").checked,
         progressive: document.getElementById("p-prog").checked,
-        fairGap: document.getElementById("p-fairgap").checked,
         sightline: document.getElementById("p-sight").checked,
       };
     }
@@ -1086,6 +1095,15 @@
       updateToggleBtn();
       const p = getUIParams();
       const warm = getWarmSourceJSON();
+      let visionMode = p.visionMode;
+      // Auto-match vision mode if resuming from an 8-input or 14-input brain!
+      if (warm && warm.layers && warm.layers[0] && warm.layers[0].W) {
+        const wIn = warm.layers[0].W.length;
+        visionMode = (wIn === 14) ? "v4_14" : "v3_8";
+        document.getElementById("env-select").value = visionMode;
+      }
+      const inDim = (visionMode === "v4_14") ? 14 : 8;
+
       session.iter = 1;
       session.games = 0;
       session.bestScore = 0;
@@ -1105,26 +1123,26 @@
             session.pop.push(c);
           }
           session.bestBrain = base.clone();
-          document.getElementById("warmstart-status").textContent = "Warm Start GA actif : 1 élite intacte + clones mutés.";
+          document.getElementById("warmstart-status").textContent = `Warm Start GA (${inDim} entrées) : 1 élite intacte + clones mutés.`;
         } else {
-          session.pop = Array.from({ length: p.pop }, () => new GABrain(8, 16));
+          session.pop = Array.from({ length: p.pop }, () => new GABrain(inDim, 16));
           session.bestBrain = session.pop[0].clone();
-          document.getElementById("warmstart-status").textContent = "GA depuis zéro : population aléatoire (8 → 16 → 1).";
+          document.getElementById("warmstart-status").textContent = `GA depuis zéro : ${inDim} → 16 → 1 (${inDim === 14 ? "2 tuyaux visibles" : "1 tuyau visible"}).`;
         }
-        session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 1000 + Math.floor(Math.random() * 99999), progressive: p.progressive, fairGap: p.fairGap });
-        session.obs8 = session.env.getAllObs8();
+        session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 1000 + Math.floor(Math.random() * 99999), progressive: p.progressive, visionMode });
+        session.obs = session.env.getAllObs();
       } else {
         if (warm && warm.layers && warm.layers.length === 3) {
           session.qNet = DQNNet.fromJSON(warm);
-          document.getElementById("warmstart-status").textContent = "Warm Start Double DQN actif (8 → 64 → 64 → 2).";
+          document.getElementById("warmstart-status").textContent = `Warm Start Double DQN (${inDim} → 64 → 64 → 2).`;
         } else {
-          session.qNet = new DQNNet(8, 64, 64, 2);
-          document.getElementById("warmstart-status").textContent = "Double DQN depuis zéro (4 866 paramètres).";
+          session.qNet = new DQNNet(inDim, 64, 64, 2);
+          document.getElementById("warmstart-status").textContent = `Double DQN depuis zéro : ${inDim} → 64 → 64 → 2 (${inDim === 14 ? "2 tuyaux visibles" : "1 tuyau visible"}).`;
         }
         session.tgtNet = session.qNet.clone();
         session.bestBrain = session.qNet.clone();
-        session.env = ENV_REGISTRY.flappy.create(1, { seed: 2000 + Math.floor(Math.random() * 99999), progressive: p.progressive, fairGap: p.fairGap });
-        session.obs8 = session.env.getAllObs8();
+        session.env = ENV_REGISTRY.flappy.create(1, { seed: 2000 + Math.floor(Math.random() * 99999), progressive: p.progressive, visionMode });
+        session.obs = session.env.getAllObs();
       }
       updateHUD();
       drawChart();
@@ -1154,10 +1172,11 @@
 
     function stepSimulationOnce() {
       const p = getUIParams();
+      const visionMode = session.env.visionMode;
       if (algo === "ga") {
-        const actions = session.env.birds.map((b, i) => b.alive ? session.pop[i].predict(session.obs8[i]) : false);
+        const actions = session.env.birds.map((b, i) => b.alive ? session.pop[i].predict(session.obs[i]) : false);
         const res = session.env.step(actions, false);
-        session.obs8 = res.obs8;
+        session.obs = res.obs;
         if (res.maxScore > session.bestScore) session.bestScore = res.maxScore;
 
         if (res.done || res.maxScore >= 120) {
@@ -1173,7 +1192,6 @@
           session.games += birds.length;
           session.historyPts.push({ games: session.games, max: genMax, mean: genMean });
 
-          // Next generation
           const eliteN = Math.min(p.elite, p.pop);
           const nextPop = idx.slice(0, eliteN).map(i => session.pop[i].clone());
           const pool = idx.slice(0, Math.max(eliteN * 2, 10)).map(i => session.pop[i]);
@@ -1191,26 +1209,25 @@
           }
           session.pop = nextPop;
           session.iter++;
-          session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 42 + session.iter * 37, progressive: p.progressive, fairGap: p.fairGap });
-          session.obs8 = session.env.getAllObs8();
+          session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 42 + session.iter * 37, progressive: p.progressive, visionMode });
+          session.obs = session.env.getAllObs();
           drawChart();
         }
       } else {
-        // Double DQN single step
         const eps = Math.max(0.01, p.epsStart * Math.pow(0.996, session.iter - 1));
-        const obs = session.obs8[0];
+        const obs = session.obs[0];
         const pred = session.qNet.predict(obs);
         session.lastQ = [pred.q[0], pred.q[1]];
         const action = (Math.random() < eps) ? (Math.random() < 0.12 ? 1 : 0) : pred.action;
 
         const res = session.env.step([action === 1], p.shaping);
-        const nextObs = res.obs8[0];
+        const nextObs = res.obs[0];
         const tr = { s: obs, a: action, r: res.rewards[0], ns: nextObs, done: res.done };
         if (session.buffer.length < 30000) session.buffer.push(tr);
         else session.buffer[session.bufPos] = tr;
         session.bufPos = (session.bufPos + 1) % 30000;
 
-        session.obs8 = res.obs8;
+        session.obs = res.obs;
         session.dqnStep++;
 
         if (session.buffer.length >= 256 && session.dqnStep % 4 === 0) {
@@ -1236,8 +1253,8 @@
             drawChart();
           }
           session.iter++;
-          session.env = ENV_REGISTRY.flappy.create(1, { seed: 99 + session.iter * 19, progressive: p.progressive, fairGap: p.fairGap });
-          session.obs8 = session.env.getAllObs8();
+          session.env = ENV_REGISTRY.flappy.create(1, { seed: 99 + session.iter * 19, progressive: p.progressive, visionMode });
+          session.obs = session.env.getAllObs();
         }
       }
     }
@@ -1281,7 +1298,7 @@
 
       // Grid
       g.strokeStyle = "#e2e8f0"; g.lineWidth = 1;
-      g.font = "500 11px 'IBM Plex Mono', monospace"; g.fillStyle = "#64748b";
+      g.font = "500 11px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#64748b";
       for (let i = 0; i <= 4; i++) {
         const yv = (maxY * i) / 4;
         const yy = pad.t + ph - (yv / maxY) * ph;
@@ -1337,13 +1354,14 @@
         seeds = activeTestSeeds;
       }
       const scores = [];
+      const visionMode = session.env.visionMode;
       for (const sd of seeds) {
-        const e = ENV_REGISTRY.flappy.create(1, { seed: sd, progressive: p.progressive, fairGap: p.fairGap });
-        let obs8 = e.getAllObs8();
+        const e = ENV_REGISTRY.flappy.create(1, { seed: sd, progressive: p.progressive, visionMode });
+        let obs = e.getAllObs();
         for (let f = 0; f < 8000; f++) {
-          const act = algo === "ga" ? session.bestBrain.predict(obs8[0]) : (session.bestBrain.predict(obs8[0]).action === 1);
+          const act = algo === "ga" ? session.bestBrain.predict(obs[0]) : (session.bestBrain.predict(obs[0]).action === 1);
           const res = e.step([act], false);
-          obs8 = res.obs8;
+          obs = res.obs;
           if (res.done) break;
         }
         scores.push(e.birds[0].score);
