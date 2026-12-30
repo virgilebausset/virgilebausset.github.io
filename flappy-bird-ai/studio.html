@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Training Studio — Flappy Bird (GA & Double DQN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --amber: #d97706;
+      --green: #16a34a;
+      --red: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 22px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
+    .pill-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-btn {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 9px;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: #e2e8f0; }
+
+    .layout {
+      max-width: 1420px;
+      margin: 18px auto;
+      padding: 0 18px 36px;
+      display: grid;
+      grid-template-columns: 420px 350px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 420px 1fr; }
+      .col-analytics { grid-column: 1 / -1; }
+    }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #game-canvas {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #70c5ce;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    button:hover { background: #e2e8f0; }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.primary:hover { background: #1e293b; }
+    button.running { background: var(--amber); color: #fff; border-color: var(--amber); }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.purple.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+    button.green { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    button.green:hover { background: #dcfce7; }
+    button.danger { background: #fef2f2; color: var(--red); border-color: #fecaca; }
+
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .kpi-lbl { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-family: "IBM Plex Mono", monospace; font-size: 1.18rem; font-weight: 600; margin-top: 2px; }
+
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .field label span.val { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+    select, input[type="range"] { width: 100%; }
+    select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-meter {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+    }
+    .q-bar-wrap { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .q-bar-bg { flex: 1; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .q-bar-fill { height: 100%; width: 50%; border-radius: 99px; transition: width 0.06s; }
+
+    #chart-canvas {
+      width: 100%;
+      height: 250px;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .history-wrap {
+      max-height: 320px;
+      overflow-y: auto;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); position: sticky; top: 0; }
+    td.mono { font-family: "IBM Plex Mono", monospace; }
+    .tag-ga { color: var(--accent); font-weight: 700; }
+    .tag-dqn { color: var(--purple); font-weight: 700; }
+    .mini-btn { padding: 4px 7px; font-size: 0.72rem; border-radius: 6px; }
+    .hint { font-size: 0.74rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>AI Training Studio</h1>
+      <span class="pill-tag">LOCAL 60 FPS • MODULAR ENV</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-btn" href="./index.html">← Retour au jeu &amp; Duels</a>
+      <a class="nav-btn" href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- COL 1: LIVE VIEWPORT & PLAYBACK CONTROLS -->
+    <section class="card">
+      <div class="card-title">
+        <span>Simulation en direct</span>
+        <span id="live-status" style="color:var(--muted);">EN PAUSE</span>
+      </div>
+
+      <canvas id="game-canvas" width="400" height="600"></canvas>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button id="btn-toggle" class="primary" style="flex:2;" onclick="toggleTraining()">▶ Démarrer l'entraînement</button>
+        <button style="flex:1;" onclick="resetSession()">↺ Reset</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="card-title" style="margin-bottom:6px;">
+          <span>Vitesse de simulation</span>
+          <span id="speed-label" style="font-family:'IBM Plex Mono',monospace; color:var(--accent);">1x (Temps réel)</span>
+        </div>
+        <div class="seg-4">
+          <button id="spd-1" class="active" onclick="setSimSpeed(1)">1x</button>
+          <button id="spd-5" onclick="setSimSpeed(5)">5x</button>
+          <button id="spd-20" onclick="setSimSpeed(20)">20x</button>
+          <button id="spd-100" onclick="setSimSpeed(100)">TURBO</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl" id="kpi-iter-lbl">Génération</div>
+          <div class="kpi-val" id="kpi-iter">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Parties jouées</div>
+          <div class="kpi-val" id="kpi-games">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Score Live</div>
+          <div class="kpi-val" id="kpi-live" style="color:var(--accent);">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Record Session</div>
+          <div class="kpi-val" id="kpi-best" style="color:var(--green);">0</div>
+        </div>
+      </div>
+
+      <div id="dqn-q-box" class="q-meter" style="display:none;">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Q-Values en direct</span>
+          <span id="dqn-meta-txt" style="color:var(--muted);">eps=0.50 | buf=0</span>
+        </div>
+        <div class="q-bar-wrap">
+          <span style="width:58px;">WAIT</span>
+          <div class="q-bar-bg"><div id="qbar-0" class="q-bar-fill" style="background:#64748b;"></div></div>
+          <span id="qval-0" style="width:48px; text-align:right;">0.00</span>
+        </div>
+        <div class="q-bar-wrap">
+          <span style="width:58px;">JUMP</span>
+          <div class="q-bar-bg"><div id="qbar-1" class="q-bar-fill" style="background:var(--purple);"></div></div>
+          <span id="qval-1" style="width:48px; text-align:right;">0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COL 2: MODEL, WARM START & HYPERPARAMETERS -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Environnement &amp; Algorithme</span>
+      </div>
+
+      <div class="field">
+        <label>Environnement (modulaire)</label>
+        <select id="env-select">
+          <option value="flappy">Flappy Bird V3 (8 entrées • 2 actions)</option>
+        </select>
+      </div>
+
+      <div class="seg-2">
+        <button id="algo-ga" class="active" onclick="selectAlgo('ga')">Algo Génétique (GA)</button>
+        <button id="algo-dqn" class="purple" onclick="selectAlgo('dqn')">Deep RL (Double DQN)</button>
+      </div>
+
+      <div class="card-title" style="margin-top:14px;">
+        <span>2. Point de départ (Warm Start)</span>
+      </div>
+      <div class="field">
+        <select id="warmstart-select" onchange="onWarmStartChange()">
+          <option value="scratch">Partir de zéro (poids aléatoires)</option>
+          <option value="ga_pretrained">Reprendre mon GA (35 gén. • 16.2 moy.)</option>
+          <option value="dqn_pretrained">Reprendre mon DQN (1 750 ep • 18.9 moy.)</option>
+          <option value="dqn15k_pretrained">Reprendre mon DQN 15k (28 max)</option>
+        </select>
+      </div>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button style="flex:1; font-size:0.76rem;" onclick="document.getElementById('import-brain').click()">Importer un .json</button>
+        <input id="import-brain" type="file" accept=".json" style="display:none" onchange="handleImportBrain(event)" />
+        <button class="green" style="flex:1; font-size:0.76rem;" onclick="exportBestBrain()">Exporter Champion .json</button>
+      </div>
+      <div id="warmstart-status" class="hint" style="margin-top:-6px; margin-bottom:12px;">
+        Prêt : poids aléatoires (architecture 8 → 16 → 1).
+      </div>
+
+      <div class="card-title" style="margin-top:12px;">
+        <span>3. Hyperparamètres</span>
+      </div>
+
+      <!-- GA PARAMS -->
+      <div id="params-ga">
+        <div class="field">
+          <label>Taille population (oiseaux) <span class="val" id="v-pop">50</span></label>
+          <input type="range" id="p-pop" min="15" max="100" step="5" value="50" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Élites conservées intactes <span class="val" id="v-elite">5</span></label>
+          <input type="range" id="p-elite" min="1" max="12" step="1" value="5" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Taux de mutation <span class="val" id="v-mrate">0.20</span></label>
+          <input type="range" id="p-mrate" min="0.05" max="0.50" step="0.01" value="0.20" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Bruit gaussien (std) <span class="val" id="v-mstd">0.22</span></label>
+          <input type="range" id="p-mstd" min="0.02" max="0.50" step="0.01" value="0.22" oninput="syncParamLabels()" />
+        </div>
+      </div>
+
+      <!-- DQN PARAMS -->
+      <div id="params-dqn" style="display:none;">
+        <div class="field">
+          <label>Learning rate (Adam) <span class="val" id="v-lr">0.0005</span></label>
+          <input type="range" id="p-lr" min="0.00005" max="0.0015" step="0.00005" value="0.0005" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Facteur futur (gamma) <span class="val" id="v-gamma">0.97</span></label>
+          <input type="range" id="p-gamma" min="0.90" max="0.99" step="0.01" value="0.97" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Exploration initiale (eps) <span class="val" id="v-eps">0.60</span></label>
+          <input type="range" id="p-eps" min="0.02" max="1.00" step="0.02" value="0.60" oninput="syncParamLabels()" />
+        </div>
+        <div class="field">
+          <label>Polyak Soft Target (tau) <span class="val" id="v-tau">0.005</span></label>
+          <input type="range" id="p-tau" min="0.001" max="0.020" step="0.001" value="0.005" oninput="syncParamLabels()" />
+        </div>
+        <div class="check-row">
+          <span>Bonus de centrage (Reward Shaping)</span>
+          <input type="checkbox" id="p-shaping" checked />
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:12px;">
+        <span>4. Règles du jeu</span>
+      </div>
+      <div class="check-row">
+        <span>Difficulté progressive</span>
+        <input type="checkbox" id="p-prog" checked />
+      </div>
+      <div class="check-row">
+        <span>Anti tuyaux impossibles (écart borné)</span>
+        <input type="checkbox" id="p-fairgap" />
+      </div>
+      <div class="check-row">
+        <span>Afficher lignes de visée</span>
+        <input type="checkbox" id="p-sight" checked />
+      </div>
+    </section>
+
+    <!-- COL 3: LIVE CURVES & RUN HISTORY -->
+    <section class="card col-analytics">
+      <div class="card-title">
+        <span>Courbe d'apprentissage en direct</span>
+        <span style="font-size:0.72rem; color:#d97757; font-weight:600;">--- Claude (20.9)</span>
+      </div>
+      <canvas id="chart-canvas"></canvas>
+
+      <div class="btn-row" style="margin-top:10px; justify-content:space-between; align-items:center;">
+        <span id="bench-msg" class="hint" style="margin:0;">Lance l'entraînement puis teste ou sauvegarde ton champion.</span>
+        <div class="btn-row">
+          <button onclick="run10SeedBenchmark()">Benchmark 10 maps</button>
+          <button class="green" onclick="saveCurrentToHistory()">+ Sauvegarder dans l'historique</button>
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:18px;">
+        <span>Historique des sessions (sauvegardé localement)</span>
+        <button class="mini-btn danger" onclick="clearHistory()">Vider</button>
+      </div>
+      <div class="history-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Modèle</th>
+              <th>Parties</th>
+              <th>Record</th>
+              <th>10-Maps</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="6" style="color:var(--muted); text-align:center; padding:16px;">Aucune session sauvegardée pour l'instant.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MODULAR ENVIRONMENT REGISTRY (Gymnasium-style: spec, reset, step, render)
+    // =========================================================================
+    const FLAPPY_CONST = {
+      WIDTH: 400, HEIGHT: 600, GROUND_Y: 550,
+      BIRD_X: 90, BIRD_RADIUS: 14,
+      GRAVITY: 0.5, JUMP_VELOCITY: -8.5, MAX_VELOCITY: 12.0,
+      PIPE_WIDTH: 60,
+      BASE_GAP: 145, MIN_GAP: 96,
+      BASE_SPEED: 3.2, MAX_SPEED: 6.2,
+      BASE_SPACING: 220, MIN_SPACING: 160,
+      GAP_MIN_Y: 140, GAP_MAX_Y: 410,
+    };
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function flappyDiff(score, progressive) {
+      if (!progressive) return { speed: FLAPPY_CONST.BASE_SPEED, gap: FLAPPY_CONST.BASE_GAP, spacing: FLAPPY_CONST.BASE_SPACING };
+      return {
+        speed: Math.min(FLAPPY_CONST.MAX_SPEED, FLAPPY_CONST.BASE_SPEED + score * 0.055),
+        gap: Math.max(FLAPPY_CONST.MIN_GAP, FLAPPY_CONST.BASE_GAP - score * 0.9),
+        spacing: Math.max(FLAPPY_CONST.MIN_SPACING, FLAPPY_CONST.BASE_SPACING - score * 1.0),
+      };
+    }
+
+    const ENV_REGISTRY = {
+      flappy: {
+        spec: { id: "flappy", name: "Flappy Bird V3", obsSize: 8, numActions: 2 },
+        create(numBirds, opts) {
+          const rng = mulberry32(opts.seed || Math.floor(Math.random() * 1e9));
+          const progressive = !!opts.progressive;
+          const fairGap = !!opts.fairGap;
+          const initD = flappyDiff(0, progressive);
+
+          const randGapY = (prevY) => {
+            if (!fairGap || prevY === null) {
+              return FLAPPY_CONST.GAP_MIN_Y + rng() * (FLAPPY_CONST.GAP_MAX_Y - FLAPPY_CONST.GAP_MIN_Y);
+            }
+            const lo = Math.max(FLAPPY_CONST.GAP_MIN_Y, prevY - 155);
+            const hi = Math.min(FLAPPY_CONST.GAP_MAX_Y, prevY + 155);
+            return lo + rng() * (hi - lo);
+          };
+
+          const p0y = randGapY(null);
+          const p1y = randGapY(p0y);
+          const p2y = randGapY(p1y);
+
+          const env = {
+            progressive, fairGap, rng, randGapY,
+            pipes: [
+              { x: 420, gap_y: p0y, gap: initD.gap, passed: false },
+              { x: 420 + initD.spacing, gap_y: p1y, gap: initD.gap, passed: false },
+              { x: 420 + 2 * initD.spacing, gap_y: p2y, gap: initD.gap, passed: false },
+            ],
+            birds: Array.from({ length: numBirds }, (_, i) => ({
+              id: i, y: 280, vy: 0, alive: true, score: 0, frames: 0, fitness: 0,
+              jumped: false, prevObs4: null,
+              color: `hsl(${(i * 137.508) % 360}, 78%, 54%)`,
+            })),
+            pipesPassedTotal: 0,
+            groundOffset: 0,
+            cloudOffset: 0,
+            hillOffset: 0,
+            frameCount: 0,
+            currentSpeed: initD.speed,
+            currentGap: initD.gap,
+            done: false,
+          };
+
+          env.getUpcomingPipe = () => {
+            for (const p of env.pipes) {
+              if (p.x + FLAPPY_CONST.PIPE_WIDTH >= FLAPPY_CONST.BIRD_X - FLAPPY_CONST.BIRD_RADIUS) return p;
+            }
+            return env.pipes[0];
+          };
+
+          env.getObs4 = (b) => {
+            const p1 = env.getUpcomingPipe();
+            if (p1.x < FLAPPY_CONST.WIDTH) {
+              return [
+                b.y / FLAPPY_CONST.HEIGHT,
+                Math.max(0, Math.min(1, p1.x / FLAPPY_CONST.WIDTH)),
+                (p1.gap_y - p1.gap / 2) / FLAPPY_CONST.HEIGHT,
+                (p1.gap_y + p1.gap / 2) / FLAPPY_CONST.HEIGHT,
+              ];
+            }
+            return [b.y / FLAPPY_CONST.HEIGHT, 1.0, 0.0, 1.0];
+          };
+
+          env.getAllObs8 = () => env.birds.map(b => {
+            const cur = env.getObs4(b);
+            if (!b.prevObs4) b.prevObs4 = cur.slice();
+            return cur.concat(b.prevObs4);
+          });
+
+          env.step = (actions, shaping) => {
+            const prevs = env.birds.map(b => b.alive ? env.getObs4(b) : null);
+            env.frameCount++;
+            const d = flappyDiff(env.pipesPassedTotal, env.progressive);
+            env.currentSpeed = d.speed;
+            env.currentGap = d.gap;
+            env.groundOffset = (env.groundOffset + d.speed) % 24;
+            env.cloudOffset = (env.cloudOffset + d.speed * 0.14) % (FLAPPY_CONST.WIDTH + 160);
+            env.hillOffset = (env.hillOffset + d.speed * 0.30) % (FLAPPY_CONST.WIDTH + 200);
+
+            for (const p of env.pipes) p.x -= d.speed;
+            const last = env.pipes[env.pipes.length - 1];
+            if (last.x < FLAPPY_CONST.WIDTH - d.spacing + FLAPPY_CONST.PIPE_WIDTH) {
+              env.pipes.push({ x: last.x + d.spacing, gap_y: env.randGapY(last.gap_y), gap: d.gap, passed: false });
+            }
+            if (env.pipes[0].x + FLAPPY_CONST.PIPE_WIDTH < -20) env.pipes.shift();
+
+            let pipePassed = false;
+            for (const p of env.pipes) {
+              if (!p.passed && p.x + FLAPPY_CONST.PIPE_WIDTH < FLAPPY_CONST.BIRD_X) {
+                p.passed = true;
+                pipePassed = true;
+                env.pipesPassedTotal++;
+              }
+            }
+
+            const p1 = env.getUpcomingPipe();
+            let aliveCount = 0;
+            let maxScore = 0;
+            const rewards = new Array(env.birds.length).fill(0);
+
+            for (let i = 0; i < env.birds.length; i++) {
+              const b = env.birds[i];
+              if (!b.alive) continue;
+              b.jumped = !!actions[i];
+              if (actions[i]) b.vy = FLAPPY_CONST.JUMP_VELOCITY;
+              b.vy = Math.min(b.vy + FLAPPY_CONST.GRAVITY, FLAPPY_CONST.MAX_VELOCITY);
+              b.y += b.vy;
+              b.frames++;
+              if (pipePassed) b.score++;
+
+              let dead = (b.y - FLAPPY_CONST.BIRD_RADIUS <= 0 || b.y + FLAPPY_CONST.BIRD_RADIUS >= FLAPPY_CONST.GROUND_Y);
+              if (!dead) {
+                for (const p of env.pipes) {
+                  if (FLAPPY_CONST.BIRD_X + FLAPPY_CONST.BIRD_RADIUS > p.x && FLAPPY_CONST.BIRD_X - FLAPPY_CONST.BIRD_RADIUS < p.x + FLAPPY_CONST.PIPE_WIDTH) {
+                    if (b.y - FLAPPY_CONST.BIRD_RADIUS < p.gap_y - p.gap / 2 || b.y + FLAPPY_CONST.BIRD_RADIUS > p.gap_y + p.gap / 2) {
+                      dead = true; break;
+                    }
+                  }
+                }
+              }
+
+              if (dead) {
+                b.alive = false;
+                const distPen = Math.abs(b.y - p1.gap_y) / FLAPPY_CONST.HEIGHT * 30;
+                b.fitness = b.frames + b.score * 120 - distPen;
+                rewards[i] = -1.0;
+              } else {
+                aliveCount++;
+                b.fitness = b.frames + b.score * 120;
+                let r = pipePassed ? 1.0 : 0.05;
+                if (shaping && p1.x < FLAPPY_CONST.WIDTH) {
+                  r += 0.04 * (1.0 - Math.min(1.0, Math.abs(b.y - p1.gap_y) / 260));
+                }
+                rewards[i] = r;
+              }
+              b.prevObs4 = prevs[i];
+              if (b.score > maxScore) maxScore = b.score;
+            }
+            env.done = (aliveCount === 0);
+            return { obs8: env.getAllObs8(), rewards, done: env.done, aliveCount, maxScore };
+          };
+
+          env.getAllObs8();
+          return env;
+        },
+
+        render(ctx, env, opts) {
+          const W = FLAPPY_CONST.WIDTH, H = FLAPPY_CONST.HEIGHT, GY = FLAPPY_CONST.GROUND_Y;
+          // Sky bands
+          ctx.fillStyle = "#5cb4cc"; ctx.fillRect(0, 0, W, 140);
+          ctx.fillStyle = "#70c5d4"; ctx.fillRect(0, 140, W, 140);
+          ctx.fillStyle = "#8cd6dc"; ctx.fillRect(0, 280, W, 140);
+          ctx.fillStyle = "#ace5e0"; ctx.fillRect(0, 420, W, GY - 420);
+
+          // Sun
+          ctx.fillStyle = "rgba(255,250,215,0.32)";
+          ctx.beginPath(); ctx.arc(335, 78, 46, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(255,252,228,0.75)";
+          ctx.beginPath(); ctx.arc(335, 78, 22, 0, Math.PI * 2); ctx.fill();
+
+          // Parallax clouds
+          ctx.fillStyle = "rgba(248,252,255,0.88)";
+          for (const [bx, cy, sc] of [[60, 90, 1], [220, 68, 0.85], [370, 118, 1.1]]) {
+            const cx = ((bx - env.cloudOffset) % (W + 160) + (W + 160)) % (W + 160) - 80;
+            ctx.beginPath(); ctx.ellipse(cx, cy, 30 * sc, 13 * sc, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(cx + 8 * sc, cy - 8 * sc, 18 * sc, 13 * sc, 0, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Parallax hills
+          for (const [bx, hr, col] of [[60, 88, "rgba(124,198,148,0.85)"], [195, 110, "rgba(112,188,138,0.85)"], [340, 82, "rgba(124,198,148,0.85)"]]) {
+            const hx = ((bx - env.hillOffset) % (W + 200) + (W + 200)) % (W + 200) - 100;
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(hx, GY + 15, hr, Math.PI, 0); ctx.fill();
+          }
+
+          // Pipes
+          for (const p of env.pipes) {
+            const topH = p.gap_y - p.gap / 2;
+            const botY = p.gap_y + p.gap / 2;
+            ctx.fillStyle = "#4eb644";
+            ctx.strokeStyle = "#2a6824";
+            ctx.lineWidth = 2;
+            ctx.fillRect(p.x, 0, 60, topH); ctx.strokeRect(p.x, 0, 60, topH);
+            ctx.fillRect(p.x, botY, 60, GY - botY); ctx.strokeRect(p.x, botY, 60, GY - botY);
+            ctx.fillStyle = "rgba(142,232,126,0.55)";
+            ctx.fillRect(p.x + 6, 0, 9, topH);
+            ctx.fillRect(p.x + 6, botY, 9, GY - botY);
+            ctx.fillStyle = "#5ec652";
+            ctx.fillRect(p.x - 4, topH - 20, 68, 20); ctx.strokeRect(p.x - 4, topH - 20, 68, 20);
+            ctx.fillRect(p.x - 4, botY, 68, 20); ctx.strokeRect(p.x - 4, botY, 68, 20);
+          }
+
+          // Ground + grass tufts
+          ctx.fillStyle = "#ded895"; ctx.fillRect(0, GY, W, H - GY);
+          ctx.fillStyle = "#73bf2e"; ctx.fillRect(0, GY, W, 14);
+          for (let gx = -24; gx < W + 36; gx += 24) {
+            const x0 = gx - env.groundOffset;
+            ctx.strokeStyle = "#54981e"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(x0, GY + 14); ctx.lineTo(x0 - 10, GY); ctx.stroke();
+            ctx.fillStyle = "#60ae26";
+            ctx.beginPath(); ctx.moveTo(x0 + 4, GY + 1); ctx.lineTo(x0 + 8, GY - 7); ctx.lineTo(x0 + 12, GY + 1); ctx.fill();
+          }
+
+          // Sightlines
+          const alive = env.birds.filter(b => b.alive);
+          const leader = alive.length ? alive.reduce((a, b) => (b.fitness > a.fitness ? b : a), alive[0]) : null;
+          if (opts.sightline && leader) {
+            const p1 = env.getUpcomingPipe();
+            if (p1.x < W) {
+              ctx.strokeStyle = "rgba(250,204,21,0.75)";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p1.x, p1.gap_y - p1.gap / 2); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(FLAPPY_CONST.BIRD_X, leader.y); ctx.lineTo(p1.x, p1.gap_y + p1.gap / 2); ctx.stroke();
+            }
+          }
+
+          // Birds
+          const isDQN = opts.algo === "dqn";
+          for (const b of alive) {
+            const isLeader = (b === leader && alive.length > 1);
+            const cx = FLAPPY_CONST.BIRD_X, cy = b.y, r = FLAPPY_CONST.BIRD_RADIUS;
+            ctx.save();
+            ctx.fillStyle = isDQN ? "#7c3aed" : (isLeader ? "#facc15" : b.color);
+            ctx.strokeStyle = isLeader ? "#0f172a" : "rgba(15,23,42,0.75)";
+            ctx.lineWidth = isLeader ? 3 : 1.6;
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Visor
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(cx + 2, cy - 6, 10, 7);
+            ctx.fillStyle = b.jumped ? "#4ade80" : "#38bdf8";
+            ctx.fillRect(cx + 6, cy - 4, 5, 3);
+            // Beak
+            ctx.fillStyle = "#f97316";
+            ctx.beginPath(); ctx.moveTo(cx + r - 2, cy - 1); ctx.lineTo(cx + r + 8, cy + 3); ctx.lineTo(cx + r - 2, cy + 7); ctx.fill();
+            ctx.restore();
+          }
+
+          // Top HUD bar
+          ctx.fillStyle = "rgba(15,23,42,0.82)";
+          ctx.fillRect(0, 0, W, 34);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "600 12px 'IBM Plex Mono', monospace";
+          ctx.fillText(isDQN ? `DQN EP #${opts.iter}` : `GA GEN #${opts.iter} | Alive ${alive.length}/${env.birds.length}`, 12, 21);
+          ctx.fillStyle = "#facc15";
+          ctx.textAlign = "right";
+          ctx.fillText(`Score ${leader ? leader.score : 0} | v=${env.currentSpeed.toFixed(1)}`, W - 12, 21);
+          ctx.textAlign = "left";
+        },
+      },
+    };
+
+    // =========================================================================
+    // 2. AGENT 1: GENETIC ALGORITHM (8 -> 16 -> 1 tanh, 161 params)
+    // =========================================================================
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    class GABrain {
+      constructor(inSize = 8, hidSize = 16, weights = null) {
+        this.inSize = inSize;
+        this.hidSize = hidSize;
+        if (weights) {
+          this.W1 = new Float32Array(weights.W1);
+          this.b1 = new Float32Array(weights.b1);
+          this.W2 = new Float32Array(weights.W2);
+          this.b2 = new Float32Array(weights.b2);
+        } else {
+          this.W1 = Float32Array.from({ length: inSize * hidSize }, () => randn() * 0.6);
+          this.b1 = new Float32Array(hidSize);
+          this.W2 = Float32Array.from({ length: hidSize }, () => randn() * 0.6);
+          this.b2 = new Float32Array(1);
+        }
+      }
+      predict(obs) {
+        const H = this.hidSize, I = this.inSize;
+        let out = this.b2[0];
+        for (let j = 0; j < H; j++) {
+          let s = this.b1[j];
+          for (let i = 0; i < I; i++) s += obs[i] * this.W1[i * H + j];
+          out += Math.tanh(s) * this.W2[j];
+        }
+        return out > 0;
+      }
+      clone() { return new GABrain(this.inSize, this.hidSize, this); }
+      mutate(rate, std) {
+        for (const arr of [this.W1, this.b1, this.W2, this.b2]) {
+          for (let i = 0; i < arr.length; i++) {
+            if (Math.random() < rate) arr[i] += randn() * std;
+          }
+        }
+      }
+      static crossover(a, b) {
+        const mix = (x, y) => {
+          const r = new Float32Array(x.length);
+          for (let i = 0; i < x.length; i++) r[i] = Math.random() < 0.5 ? x[i] : y[i];
+          return r;
+        };
+        return new GABrain(a.inSize, a.hidSize, {
+          W1: mix(a.W1, b.W1), b1: mix(a.b1, b.b1),
+          W2: mix(a.W2, b.W2), b2: mix(a.b2, b.b2),
+        });
+      }
+      toJSON(meta = {}) {
+        const W1m = [], W2m = [];
+        for (let i = 0; i < this.inSize; i++) W1m.push(Array.from(this.W1.slice(i * this.hidSize, (i + 1) * this.hidSize)));
+        for (let j = 0; j < this.hidSize; j++) W2m.push([this.W2[j]]);
+        return {
+          format_version: 3, method: "genetic_algorithm", vision_mode: "fair_2frame_screen_only",
+          decision: "threshold",
+          input_names: ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
+          layers: [
+            { W: W1m, b: Array.from(this.b1), activation: "tanh" },
+            { W: W2m, b: Array.from(this.b2), activation: "linear" },
+          ],
+          meta,
+        };
+      }
+      static fromJSON(obj) {
+        const l0 = obj.layers[0], l1 = obj.layers[1];
+        const inSize = l0.W.length, hidSize = l0.W[0].length;
+        const W1 = new Float32Array(inSize * hidSize);
+        for (let i = 0; i < inSize; i++) for (let j = 0; j < hidSize; j++) W1[i * hidSize + j] = l0.W[i][j];
+        const W2 = new Float32Array(hidSize);
+        for (let j = 0; j < hidSize; j++) W2[j] = l1.W[j][0];
+        return new GABrain(inSize, hidSize, { W1, b1: l0.b, W2, b2: l1.b });
+      }
+    }
+
+    // =========================================================================
+    // 3. AGENT 2: REAL IN-BROWSER DOUBLE DQN (8 -> 64 -> 64 -> 2 ReLU, Adam + Polyak)
+    // =========================================================================
+    class DQNNet {
+      constructor(inS = 8, h1 = 64, h2 = 64, outS = 2) {
+        this.inS = inS; this.h1 = h1; this.h2 = h2; this.outS = outS;
+        const kaiming = (n, fanIn) => Float32Array.from({ length: n }, () => randn() * Math.sqrt(2 / fanIn));
+        this.W1 = kaiming(inS * h1, inS); this.b1 = new Float32Array(h1);
+        this.W2 = kaiming(h1 * h2, h1);   this.b2 = new Float32Array(h2);
+        this.W3 = kaiming(h2 * outS, h2); this.b3 = new Float32Array(outS);
+        this.resetAdam();
+      }
+      resetAdam() {
+        this.t = 0;
+        this.m = [this.W1, this.b1, this.W2, this.b2, this.W3, this.b3].map(a => new Float32Array(a.length));
+        this.v = [this.W1, this.b1, this.W2, this.b2, this.W3, this.b3].map(a => new Float32Array(a.length));
+      }
+      params() { return [this.W1, this.b1, this.W2, this.b2, this.W3, this.b3]; }
+      clone() {
+        const c = new DQNNet(this.inS, this.h1, this.h2, this.outS);
+        c.copyFrom(this);
+        return c;
+      }
+      copyFrom(o) {
+        const dst = this.params(), src = o.params();
+        for (let k = 0; k < dst.length; k++) dst[k].set(src[k]);
+      }
+      softUpdateFrom(o, tau) {
+        const dst = this.params(), src = o.params(), omt = 1 - tau;
+        for (let k = 0; k < dst.length; k++) {
+          const d = dst[k], s = src[k];
+          for (let i = 0; i < d.length; i++) d[i] = omt * d[i] + tau * s[i];
+        }
+      }
+      forward(x) {
+        const { inS, h1, h2, outS, W1, b1, W2, b2, W3, b3 } = this;
+        const a1 = new Float32Array(h1);
+        for (let j = 0; j < h1; j++) {
+          let s = b1[j];
+          for (let i = 0; i < inS; i++) s += x[i] * W1[i * h1 + j];
+          a1[j] = s > 0 ? s : 0;
+        }
+        const a2 = new Float32Array(h2);
+        for (let j = 0; j < h2; j++) {
+          let s = b2[j];
+          for (let i = 0; i < h1; i++) s += a1[i] * W2[i * h2 + j];
+          a2[j] = s > 0 ? s : 0;
+        }
+        const q = new Float32Array(outS);
+        for (let j = 0; j < outS; j++) {
+          let s = b3[j];
+          for (let i = 0; i < h2; i++) s += a2[i] * W3[i * outS + j];
+          q[j] = s;
+        }
+        return { a1, a2, q };
+      }
+      predict(obs) {
+        const { q } = this.forward(obs);
+        return { action: q[1] > q[0] ? 1 : 0, q };
+      }
+      trainBatch(batch, targetNet, gamma, lr) {
+        const B = batch.length;
+        const { inS, h1, h2, outS, W1, W2, W3 } = this;
+        const gW1 = new Float32Array(W1.length), gb1 = new Float32Array(h1);
+        const gW2 = new Float32Array(W2.length), gb2 = new Float32Array(h2);
+        const gW3 = new Float32Array(W3.length), gb3 = new Float32Array(outS);
+        const dh2 = new Float32Array(h2), dh1 = new Float32Array(h1);
+
+        for (let b = 0; b < B; b++) {
+          const tr = batch[b];
+          const { a1, a2, q } = this.forward(tr.s);
+          let target = tr.r;
+          if (!tr.done) {
+            const nOnline = this.forward(tr.ns).q;
+            const bestA = nOnline[1] > nOnline[0] ? 1 : 0;
+            const nTgt = targetNet.forward(tr.ns).q;
+            target += gamma * nTgt[bestA];
+          }
+          const diff = q[tr.a] - target;
+          const dq = Math.max(-1, Math.min(1, diff)) / B;
+
+          gb3[tr.a] += dq;
+          for (let i = 0; i < h2; i++) {
+            gW3[i * outS + tr.a] += a2[i] * dq;
+            dh2[i] = W3[i * outS + tr.a] * dq;
+          }
+          dh1.fill(0);
+          for (let j = 0; j < h2; j++) {
+            if (a2[j] <= 0) continue;
+            const g = dh2[j];
+            gb2[j] += g;
+            for (let i = 0; i < h1; i++) {
+              gW2[i * h2 + j] += a1[i] * g;
+              dh1[i] += W2[i * h2 + j] * g;
+            }
+          }
+          for (let j = 0; j < h1; j++) {
+            if (a1[j] <= 0) continue;
+            const g = dh1[j];
+            gb1[j] += g;
+            for (let i = 0; i < inS; i++) gW1[i * h1 + j] += tr.s[i] * g;
+          }
+        }
+
+        const grads = [gW1, gb1, gW2, gb2, gW3, gb3];
+        let norm2 = 0;
+        for (const g of grads) for (let i = 0; i < g.length; i++) norm2 += g[i] * g[i];
+        const scale = Math.sqrt(norm2) > 5.0 ? 5.0 / Math.sqrt(norm2) : 1.0;
+
+        this.t++;
+        const stepLr = lr * Math.sqrt(1 - Math.pow(0.999, this.t)) / (1 - Math.pow(0.9, this.t));
+        const ps = this.params();
+        for (let k = 0; k < ps.length; k++) {
+          const w = ps[k], g = grads[k], m = this.m[k], v = this.v[k];
+          for (let i = 0; i < w.length; i++) {
+            const gi = g[i] * scale;
+            m[i] = 0.9 * m[i] + 0.1 * gi;
+            v[i] = 0.999 * v[i] + 0.001 * gi * gi;
+            w[i] -= stepLr * m[i] / (Math.sqrt(v[i]) + 1e-8);
+          }
+        }
+      }
+      toJSON(meta = {}) {
+        const mat = (arr, r, c) => Array.from({ length: r }, (_, i) => Array.from(arr.slice(i * c, (i + 1) * c)));
+        return {
+          format_version: 3, method: "double_dqn_studio", vision_mode: "fair_2frame_screen_only",
+          decision: "argmax",
+          input_names: ["bird_y(t)", "pipe_x(t)", "pipe_top(t)", "pipe_bot(t)", "bird_y(t-1)", "pipe_x(t-1)", "pipe_top(t-1)", "pipe_bot(t-1)"],
+          layers: [
+            { W: mat(this.W1, this.inS, this.h1), b: Array.from(this.b1), activation: "relu" },
+            { W: mat(this.W2, this.h1, this.h2), b: Array.from(this.b2), activation: "relu" },
+            { W: mat(this.W3, this.h2, this.outS), b: Array.from(this.b3), activation: "linear" },
+          ],
+          meta,
+        };
+      }
+      static fromJSON(obj) {
+        const l0 = obj.layers[0], l1 = obj.layers[1], l2 = obj.layers[2];
+        const net = new DQNNet(l0.W.length, l0.W[0].length, l1.W[0].length, l2.W[0].length);
+        const flat = (m) => Float32Array.from(m.flat());
+        net.W1.set(flat(l0.W)); net.b1.set(l0.b);
+        net.W2.set(flat(l1.W)); net.b2.set(l1.b);
+        net.W3.set(flat(l2.W)); net.b3.set(l2.b);
+        net.resetAdam();
+        return net;
+      }
+    }
+
+    // =========================================================================
+    // 4. STUDIO STATE & LOOP
+    // =========================================================================
+    const PRELOADED = {};
+    let algo = "ga";
+    let running = false;
+    let simSpeed = 1;
+    let customWarmBrain = null;
+
+    let session = {
+      iter: 0, games: 0, bestScore: 0, bestBrain: null,
+      historyPts: [], // { games, max, mean }
+      env: null, obs8: null,
+      // GA
+      pop: [],
+      // DQN
+      qNet: null, tgtNet: null, buffer: [], bufPos: 0, dqnStep: 0, recentScores: [], lastQ: [0, 0],
+    };
+
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function getUIParams() {
+      return {
+        pop: parseInt(document.getElementById("p-pop").value, 10),
+        elite: parseInt(document.getElementById("p-elite").value, 10),
+        mrate: parseFloat(document.getElementById("p-mrate").value),
+        mstd: parseFloat(document.getElementById("p-mstd").value),
+        lr: parseFloat(document.getElementById("p-lr").value),
+        gamma: parseFloat(document.getElementById("p-gamma").value),
+        epsStart: parseFloat(document.getElementById("p-eps").value),
+        tau: parseFloat(document.getElementById("p-tau").value),
+        shaping: document.getElementById("p-shaping").checked,
+        progressive: document.getElementById("p-prog").checked,
+        fairGap: document.getElementById("p-fairgap").checked,
+        sightline: document.getElementById("p-sight").checked,
+      };
+    }
+
+    function syncParamLabels() {
+      const p = getUIParams();
+      document.getElementById("v-pop").textContent = p.pop;
+      document.getElementById("v-elite").textContent = p.elite;
+      document.getElementById("v-mrate").textContent = p.mrate.toFixed(2);
+      document.getElementById("v-mstd").textContent = p.mstd.toFixed(2);
+      document.getElementById("v-lr").textContent = p.lr.toFixed(5);
+      document.getElementById("v-gamma").textContent = p.gamma.toFixed(2);
+      document.getElementById("v-eps").textContent = p.epsStart.toFixed(2);
+      document.getElementById("v-tau").textContent = p.tau.toFixed(3);
+    }
+
+    function selectAlgo(newAlgo) {
+      algo = newAlgo;
+      document.getElementById("algo-ga").classList.toggle("active", algo === "ga");
+      document.getElementById("algo-dqn").classList.toggle("active", algo === "dqn");
+      document.getElementById("params-ga").style.display = algo === "ga" ? "block" : "none";
+      document.getElementById("params-dqn").style.display = algo === "dqn" ? "block" : "none";
+      document.getElementById("dqn-q-box").style.display = algo === "dqn" ? "block" : "none";
+      document.getElementById("kpi-iter-lbl").textContent = algo === "ga" ? "Génération" : "Épisode";
+      resetSession();
+    }
+
+    function setSimSpeed(s) {
+      simSpeed = s;
+      [1, 5, 20, 100].forEach(v => document.getElementById("spd-" + v).classList.toggle("active", v === s));
+      document.getElementById("speed-label").textContent = s === 1 ? "1x (Temps réel)" : (s === 100 ? "TURBO (100x)" : `${s}x`);
+    }
+
+    function onWarmStartChange() {
+      customWarmBrain = null;
+      const v = document.getElementById("warmstart-select").value;
+      if (v === "ga_pretrained" && algo !== "ga") selectAlgo("ga");
+      else if ((v === "dqn_pretrained" || v === "dqn15k_pretrained") && algo !== "dqn") selectAlgo("dqn");
+      else resetSession();
+    }
+
+    function handleImportBrain(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          customWarmBrain = obj;
+          if (obj.decision === "argmax" && obj.layers.length === 3) {
+            algo = "dqn";
+            document.getElementById("algo-ga").classList.remove("active");
+            document.getElementById("algo-dqn").classList.add("active");
+            document.getElementById("params-ga").style.display = "none";
+            document.getElementById("params-dqn").style.display = "block";
+            document.getElementById("dqn-q-box").style.display = "block";
+          } else {
+            algo = "ga";
+            document.getElementById("algo-ga").classList.add("active");
+            document.getElementById("algo-dqn").classList.remove("active");
+            document.getElementById("params-ga").style.display = "block";
+            document.getElementById("params-dqn").style.display = "none";
+            document.getElementById("dqn-q-box").style.display = "none";
+          }
+          resetSession();
+          document.getElementById("warmstart-status").textContent = `Cerveau importé : ${f.name}`;
+        } catch (err) {
+          alert("Fichier JSON invalide : " + err.message);
+        }
+      };
+      reader.readAsText(f);
+    }
+
+    function getWarmSourceJSON() {
+      if (customWarmBrain) return customWarmBrain;
+      const v = document.getElementById("warmstart-select").value;
+      if (v === "ga_pretrained") return PRELOADED.ga || null;
+      if (v === "dqn_pretrained") return PRELOADED.dqn || null;
+      if (v === "dqn15k_pretrained") return PRELOADED.dqn15k || null;
+      return null;
+    }
+
+    function resetSession() {
+      running = false;
+      updateToggleBtn();
+      const p = getUIParams();
+      const warm = getWarmSourceJSON();
+      session.iter = 1;
+      session.games = 0;
+      session.bestScore = 0;
+      session.historyPts = [];
+      session.recentScores = [];
+      session.buffer = [];
+      session.bufPos = 0;
+      session.dqnStep = 0;
+
+      if (algo === "ga") {
+        if (warm && warm.layers && warm.layers.length === 2) {
+          const base = GABrain.fromJSON(warm);
+          session.pop = [base.clone()];
+          for (let i = 1; i < p.pop; i++) {
+            const c = base.clone();
+            c.mutate(p.mrate, Math.min(p.mstd, 0.12));
+            session.pop.push(c);
+          }
+          session.bestBrain = base.clone();
+          document.getElementById("warmstart-status").textContent = "Warm Start GA actif : 1 élite intacte + clones mutés.";
+        } else {
+          session.pop = Array.from({ length: p.pop }, () => new GABrain(8, 16));
+          session.bestBrain = session.pop[0].clone();
+          document.getElementById("warmstart-status").textContent = "GA depuis zéro : population aléatoire (8 → 16 → 1).";
+        }
+        session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 1000 + Math.floor(Math.random() * 99999), progressive: p.progressive, fairGap: p.fairGap });
+        session.obs8 = session.env.getAllObs8();
+      } else {
+        if (warm && warm.layers && warm.layers.length === 3) {
+          session.qNet = DQNNet.fromJSON(warm);
+          document.getElementById("warmstart-status").textContent = "Warm Start Double DQN actif (8 → 64 → 64 → 2).";
+        } else {
+          session.qNet = new DQNNet(8, 64, 64, 2);
+          document.getElementById("warmstart-status").textContent = "Double DQN depuis zéro (4 866 paramètres).";
+        }
+        session.tgtNet = session.qNet.clone();
+        session.bestBrain = session.qNet.clone();
+        session.env = ENV_REGISTRY.flappy.create(1, { seed: 2000 + Math.floor(Math.random() * 99999), progressive: p.progressive, fairGap: p.fairGap });
+        session.obs8 = session.env.getAllObs8();
+      }
+      updateHUD();
+      drawChart();
+      ENV_REGISTRY.flappy.render(ctx, session.env, { algo, iter: session.iter, sightline: p.sightline });
+    }
+
+    function toggleTraining() {
+      running = !running;
+      updateToggleBtn();
+    }
+
+    function updateToggleBtn() {
+      const btn = document.getElementById("btn-toggle");
+      const st = document.getElementById("live-status");
+      if (running) {
+        btn.textContent = "⏸ Mettre en pause";
+        btn.className = "running";
+        st.textContent = "ENTRAÎNEMENT ACTIF";
+        st.style.color = "var(--green)";
+      } else {
+        btn.textContent = "▶ Démarrer l'entraînement";
+        btn.className = "primary";
+        st.textContent = "EN PAUSE";
+        st.style.color = "var(--muted)";
+      }
+    }
+
+    function stepSimulationOnce() {
+      const p = getUIParams();
+      if (algo === "ga") {
+        const actions = session.env.birds.map((b, i) => b.alive ? session.pop[i].predict(session.obs8[i]) : false);
+        const res = session.env.step(actions, false);
+        session.obs8 = res.obs8;
+        if (res.maxScore > session.bestScore) session.bestScore = res.maxScore;
+
+        if (res.done || res.maxScore >= 120) {
+          const birds = session.env.birds;
+          const idx = birds.map((_, i) => i).sort((a, b) => birds[b].fitness - birds[a].fitness);
+          const scores = birds.map(b => b.score);
+          const genMax = Math.max(...scores);
+          const genMean = scores.reduce((a, b) => a + b, 0) / scores.length;
+          if (genMax >= session.bestScore) {
+            session.bestScore = genMax;
+            session.bestBrain = session.pop[idx[0]].clone();
+          }
+          session.games += birds.length;
+          session.historyPts.push({ games: session.games, max: genMax, mean: genMean });
+
+          // Next generation
+          const eliteN = Math.min(p.elite, p.pop);
+          const nextPop = idx.slice(0, eliteN).map(i => session.pop[i].clone());
+          const pool = idx.slice(0, Math.max(eliteN * 2, 10)).map(i => session.pop[i]);
+          while (nextPop.length < p.pop) {
+            let child;
+            if (Math.random() < 0.6) {
+              child = pool[Math.floor(Math.random() * pool.length)].clone();
+            } else {
+              const p1 = pool[Math.floor(Math.random() * pool.length)];
+              const p2 = pool[Math.floor(Math.random() * pool.length)];
+              child = GABrain.crossover(p1, p2);
+            }
+            child.mutate(p.mrate, p.mstd);
+            nextPop.push(child);
+          }
+          session.pop = nextPop;
+          session.iter++;
+          session.env = ENV_REGISTRY.flappy.create(p.pop, { seed: 42 + session.iter * 37, progressive: p.progressive, fairGap: p.fairGap });
+          session.obs8 = session.env.getAllObs8();
+          drawChart();
+        }
+      } else {
+        // Double DQN single step
+        const eps = Math.max(0.01, p.epsStart * Math.pow(0.996, session.iter - 1));
+        const obs = session.obs8[0];
+        const pred = session.qNet.predict(obs);
+        session.lastQ = [pred.q[0], pred.q[1]];
+        const action = (Math.random() < eps) ? (Math.random() < 0.12 ? 1 : 0) : pred.action;
+
+        const res = session.env.step([action === 1], p.shaping);
+        const nextObs = res.obs8[0];
+        const tr = { s: obs, a: action, r: res.rewards[0], ns: nextObs, done: res.done };
+        if (session.buffer.length < 30000) session.buffer.push(tr);
+        else session.buffer[session.bufPos] = tr;
+        session.bufPos = (session.bufPos + 1) % 30000;
+
+        session.obs8 = res.obs8;
+        session.dqnStep++;
+
+        if (session.buffer.length >= 256 && session.dqnStep % 4 === 0) {
+          const batch = [];
+          for (let i = 0; i < 32; i++) batch.push(session.buffer[Math.floor(Math.random() * session.buffer.length)]);
+          session.qNet.trainBatch(batch, session.tgtNet, p.gamma, p.lr);
+          session.tgtNet.softUpdateFrom(session.qNet, p.tau);
+        }
+
+        const sc = session.env.birds[0].score;
+        if (sc > session.bestScore) {
+          session.bestScore = sc;
+          session.bestBrain = session.qNet.clone();
+        }
+
+        if (res.done || sc >= 120) {
+          session.games++;
+          session.recentScores.push(sc);
+          if (session.recentScores.length > 20) session.recentScores.shift();
+          const avg20 = session.recentScores.reduce((a, b) => a + b, 0) / session.recentScores.length;
+          if (session.games % 5 === 0 || session.games === 1) {
+            session.historyPts.push({ games: session.games, max: session.bestScore, mean: avg20 });
+            drawChart();
+          }
+          session.iter++;
+          session.env = ENV_REGISTRY.flappy.create(1, { seed: 99 + session.iter * 19, progressive: p.progressive, fairGap: p.fairGap });
+          session.obs8 = session.env.getAllObs8();
+        }
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById("kpi-iter").textContent = session.iter;
+      document.getElementById("kpi-games").textContent = session.games;
+      const alive = session.env.birds.filter(b => b.alive);
+      const liveMax = alive.length ? Math.max(...alive.map(b => b.score)) : 0;
+      document.getElementById("kpi-live").textContent = liveMax;
+      document.getElementById("kpi-best").textContent = session.bestScore;
+
+      if (algo === "dqn") {
+        const p = getUIParams();
+        const eps = Math.max(0.01, p.epsStart * Math.pow(0.996, session.iter - 1));
+        document.getElementById("dqn-meta-txt").textContent = `eps=${eps.toFixed(2)} | buf=${session.buffer.length}`;
+        const q0 = session.lastQ[0], q1 = session.lastQ[1];
+        document.getElementById("qval-0").textContent = q0.toFixed(2);
+        document.getElementById("qval-1").textContent = q1.toFixed(2);
+        const mx = Math.max(Math.abs(q0), Math.abs(q1), 0.5);
+        document.getElementById("qbar-0").style.width = `${Math.max(5, Math.min(100, 50 + (q0 / mx) * 45))}%`;
+        document.getElementById("qbar-1").style.width = `${Math.max(5, Math.min(100, 50 + (q1 / mx) * 45))}%`;
+      }
+    }
+
+    function drawChart() {
+      const c = document.getElementById("chart-canvas");
+      const rect = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const W = Math.max(300, rect.width), H = 250;
+      c.width = W * dpr; c.height = H * dpr;
+      const g = c.getContext("2d");
+      g.scale(dpr, dpr);
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+
+      const pad = { l: 42, r: 16, t: 18, b: 30 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const pts = session.historyPts;
+      const maxY = Math.max(25, ...pts.map(p => p.max)) * 1.1;
+      const maxX = Math.max(50, pts.length ? pts[pts.length - 1].games : 50);
+
+      // Grid
+      g.strokeStyle = "#e2e8f0"; g.lineWidth = 1;
+      g.font = "500 11px 'IBM Plex Mono', monospace"; g.fillStyle = "#64748b";
+      for (let i = 0; i <= 4; i++) {
+        const yv = (maxY * i) / 4;
+        const yy = pad.t + ph - (yv / maxY) * ph;
+        g.beginPath(); g.moveTo(pad.l, yy); g.lineTo(W - pad.r, yy); g.stroke();
+        g.fillText(Math.round(yv), 8, yy + 4);
+      }
+
+      // Claude 20.9 reference line
+      const yCl = pad.t + ph - (20.9 / maxY) * ph;
+      g.save();
+      g.strokeStyle = "#d97757"; g.lineWidth = 1.6; g.setLineDash([6, 5]);
+      g.beginPath(); g.moveTo(pad.l, yCl); g.lineTo(W - pad.r, yCl); g.stroke();
+      g.restore();
+
+      if (pts.length < 2) {
+        g.fillStyle = "#94a3b8"; g.font = "500 13px 'IBM Plex Sans', sans-serif";
+        g.fillText("Démarre l'entraînement pour tracer la courbe en direct...", pad.l + 16, pad.t + ph / 2);
+        return;
+      }
+
+      const drawLine = (key, color, width) => {
+        g.strokeStyle = color; g.lineWidth = width; g.beginPath();
+        pts.forEach((pt, idx) => {
+          const x = pad.l + (pt.games / maxX) * pw;
+          const y = pad.t + ph - (pt[key] / maxY) * ph;
+          if (idx === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        });
+        g.stroke();
+      };
+      drawLine("max", algo === "ga" ? "#0284c7" : "#7c3aed", 2.4);
+      drawLine("mean", "#16a34a", 2.0);
+
+      g.fillStyle = "#64748b";
+      g.fillText(`0`, pad.l, H - 8);
+      g.fillText(`${maxX} parties`, W - pad.r - 78, H - 8);
+    }
+
+    // =========================================================================
+    // 5. BENCHMARK, EXPORT & LOCALSTORAGE HISTORY
+    // =========================================================================
+    const TEST_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010];
+    let lastBenchMean = null;
+
+    function run10SeedBenchmark() {
+      if (!session.bestBrain) return;
+      const p = getUIParams();
+      const scores = [];
+      for (const sd of TEST_SEEDS) {
+        const e = ENV_REGISTRY.flappy.create(1, { seed: sd, progressive: p.progressive, fairGap: p.fairGap });
+        let obs8 = e.getAllObs8();
+        for (let f = 0; f < 8000; f++) {
+          const act = algo === "ga" ? session.bestBrain.predict(obs8[0]) : (session.bestBrain.predict(obs8[0]).action === 1);
+          const res = e.step([act], false);
+          obs8 = res.obs8;
+          if (res.done) break;
+        }
+        scores.push(e.birds[0].score);
+      }
+      const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+      lastBenchMean = Number(mean.toFixed(1));
+      document.getElementById("bench-msg").innerHTML = `<strong>Benchmark 10 maps :</strong> moy = <strong>${lastBenchMean}</strong> | max = <strong>${Math.max(...scores)}</strong> [${scores.join(", ")}]`;
+    }
+
+    function downloadJSON(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function exportBestBrain() {
+      if (!session.bestBrain) return;
+      const obj = session.bestBrain.toJSON({
+        experiment_name: `Studio ${algo.toUpperCase()} (${session.games} games)`,
+        games_played: session.games,
+        best_score: session.bestScore,
+      });
+      downloadJSON(obj, `studio_${algo}_${session.games}g_brain.json`);
+    }
+
+    const HIST_KEY = "flappy_studio_history_v1";
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch { return []; }
+    }
+    function renderHistory() {
+      const list = loadHistory();
+      const tb = document.getElementById("history-body");
+      if (!list.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:16px;">Aucune session sauvegardée pour l\'instant.</td></tr>';
+        return;
+      }
+      tb.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td class="mono">${item.date}</td>
+          <td class="${item.algo === 'ga' ? 'tag-ga' : 'tag-dqn'}">${item.algo.toUpperCase()}</td>
+          <td class="mono">${item.games}</td>
+          <td class="mono"><strong>${item.bestScore}</strong></td>
+          <td class="mono">${item.benchMean !== null ? item.benchMean : "—"}</td>
+          <td>
+            <button class="mini-btn" onclick="loadFromHistory(${idx})">Reprendre</button>
+            <button class="mini-btn green" onclick="exportFromHistory(${idx})">.json</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+    function saveCurrentToHistory() {
+      if (!session.bestBrain) return;
+      const list = loadHistory();
+      const now = new Date();
+      const pad2 = n => String(n).padStart(2, "0");
+      list.unshift({
+        date: `${pad2(now.getDate())}/${pad2(now.getMonth() + 1)} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
+        algo,
+        games: session.games,
+        bestScore: session.bestScore,
+        benchMean: lastBenchMean,
+        brain: session.bestBrain.toJSON({ games_played: session.games, best_score: session.bestScore }),
+      });
+      localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 15)));
+      renderHistory();
+    }
+    function loadFromHistory(idx) {
+      const item = loadHistory()[idx];
+      if (!item) return;
+      customWarmBrain = item.brain;
+      selectAlgo(item.algo);
+      document.getElementById("warmstart-status").textContent = `Rechargé depuis l'historique (${item.date}, record ${item.bestScore}).`;
+    }
+    function exportFromHistory(idx) {
+      const item = loadHistory()[idx];
+      if (item) downloadJSON(item.brain, `studio_${item.algo}_${item.games}g.json`);
+    }
+    function clearHistory() {
+      localStorage.removeItem(HIST_KEY);
+      renderHistory();
+    }
+
+    // =========================================================================
+    // 6. MAIN LOOP & PRELOAD EXISTING BRAINS
+    // =========================================================================
+    function loop() {
+      if (running) {
+        for (let k = 0; k < simSpeed; k++) stepSimulationOnce();
+        updateHUD();
+      }
+      if (session.env) {
+        ENV_REGISTRY.flappy.render(ctx, session.env, { algo, iter: session.iter, sightline: getUIParams().sightline });
+      }
+      requestAnimationFrame(loop);
+    }
+
+    async function preloadBrains() {
+      const pairs = [
+        ["ga", "./ga_best_brain.json"],
+        ["dqn", "./dqn_best_brain.json"],
+        ["dqn15k", "./dqn_15k_best_brain.json"],
+      ];
+      await Promise.all(pairs.map(async ([k, url]) => {
+        try {
+          const r = await fetch(url);
+          if (r.ok) PRELOADED[k] = await r.json();
+        } catch {}
+      }));
+    }
+
+    syncParamLabels();
+    renderHistory();
+    resetSession();
+    preloadBrains();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
