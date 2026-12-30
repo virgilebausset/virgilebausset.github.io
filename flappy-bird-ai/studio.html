@@ -418,7 +418,9 @@
       <div class="btn-row" style="margin-top:10px; justify-content:space-between; align-items:center;">
         <span id="bench-msg" class="hint" style="margin:0;">Lance l'entraînement puis teste ou sauvegarde ton champion.</span>
         <div class="btn-row">
-          <button onclick="run10SeedBenchmark()">Benchmark 10 maps</button>
+          <button onclick="runSeedBenchmark(10, false)">Benchmark 10 maps</button>
+          <button onclick="runSeedBenchmark(10, true)">🎲 10 nouvelles maps</button>
+          <button onclick="runSeedBenchmark(50, true)">50 maps (fiable)</button>
           <button class="green" onclick="saveCurrentToHistory()">+ Sauvegarder dans l'historique</button>
         </div>
       </div>
@@ -1320,14 +1322,22 @@
     // =========================================================================
     // 5. BENCHMARK, EXPORT & LOCALSTORAGE HISTORY
     // =========================================================================
-    const TEST_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010];
+    let activeTestSeeds = [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010];
     let lastBenchMean = null;
 
-    function run10SeedBenchmark() {
+    function runSeedBenchmark(count = 10, reroll = false) {
       if (!session.bestBrain) return;
       const p = getUIParams();
+      let seeds;
+      if (reroll) {
+        const base = Math.floor(Math.random() * 800000) + 10000;
+        seeds = Array.from({ length: count }, (_, i) => base + i * 97);
+        if (count === 10) activeTestSeeds = seeds;
+      } else {
+        seeds = activeTestSeeds;
+      }
       const scores = [];
-      for (const sd of TEST_SEEDS) {
+      for (const sd of seeds) {
         const e = ENV_REGISTRY.flappy.create(1, { seed: sd, progressive: p.progressive, fairGap: p.fairGap });
         let obs8 = e.getAllObs8();
         for (let f = 0; f < 8000; f++) {
@@ -1339,8 +1349,10 @@
         scores.push(e.birds[0].score);
       }
       const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+      const std = Math.sqrt(scores.reduce((a, s) => a + (s - mean) ** 2, 0) / scores.length);
       lastBenchMean = Number(mean.toFixed(1));
-      document.getElementById("bench-msg").innerHTML = `<strong>Benchmark 10 maps :</strong> moy = <strong>${lastBenchMean}</strong> | max = <strong>${Math.max(...scores)}</strong> [${scores.join(", ")}]`;
+      const detail = count <= 10 ? ` [${scores.join(", ")}]` : ` (min ${Math.min(...scores)}, max ${Math.max(...scores)})`;
+      document.getElementById("bench-msg").innerHTML = `<strong>Benchmark ${count} maps${reroll ? " (nouvelles)" : ""} :</strong> moy = <strong>${lastBenchMean} ± ${std.toFixed(1)}</strong> | max = <strong>${Math.max(...scores)}</strong>${detail}`;
     }
 
     function downloadJSON(obj, filename) {
