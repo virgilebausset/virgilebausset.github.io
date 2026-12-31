@@ -293,8 +293,8 @@
   <main id="f1-play-view" class="layout layout-play">
     <section class="card">
       <div class="card-title">
-        <span>Circuit officiel de la vidéo</span>
-        <span style="color:var(--amber);">Record IA : 10.63 s</span>
+        <span id="play-track-title">Circuit officiel de la vidéo</span>
+        <span id="play-track-badge" style="color:var(--amber);">Record IA : 10.63 s</span>
       </div>
       <canvas id="play-canvas" class="sim-canvas" width="920" height="1120"></canvas>
       <div class="touch-pad">
@@ -307,18 +307,28 @@
 
     <section class="card">
       <div class="card-title">
-        <span>Toi vs l'IA F1 (Gen 75)</span>
+        <span>Toi vs l'IA F1</span>
       </div>
-      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
-        Affronte le champion entraîné par Algorithme Génétique sur le circuit exact de la vidéo. En cas de crash, la voiture se réinitialise automatiquement.
-      </p>
-      <div class="btn-row" style="margin-bottom:10px;">
+      <div class="field">
+        <label>Grand Prix / Circuit</label>
+        <select id="play-track-select" onchange="selectPlayTrack(this.value)">
+          <option value="video" selected>🏁 Circuit de la vidéo (Officiel)</option>
+          <option value="monaco">🇲🇨 GP de Monaco — Monte-Carlo</option>
+          <option value="spa">🇧🇪 GP de Belgique — Spa-Francorchamps</option>
+          <option value="monza">🇮🇹 GP d'Italie — Monza</option>
+          <option value="silverstone">🇬🇧 GP de Grande-Bretagne — Silverstone</option>
+          <option value="interlagos">🇧🇷 GP du Brésil — Interlagos</option>
+        </select>
+      </div>
+      <div class="btn-row" style="margin-bottom:8px;">
         <button id="pm-versus" class="btn active-mode" onclick="setPlayMode('versus')">Toi vs IA</button>
         <button id="pm-ai" class="btn" onclick="setPlayMode('ai')">IA seule</button>
         <button id="pm-solo" class="btn" onclick="setPlayMode('solo')">Solo</button>
       </div>
       <div class="btn-row">
         <button class="btn primary" onclick="restartPlay()">↺ Recommencer (R)</button>
+        <button class="btn" onclick="document.getElementById('play-brain-file').click()">Importer mon IA (.json)</button>
+        <input type="file" id="play-brain-file" accept=".json" style="display:none;" onchange="importPlayBrain(event)" />
       </div>
 
       <div class="verdict" id="play-verdict">
@@ -446,8 +456,8 @@
 
       <div class="sub-head">4. Règles &amp; Visuel</div>
       <div class="field">
-        <label>Largeur de piste (demi-largeur) <span class="val" id="v-hw">38 px</span></label>
-        <input type="range" id="r-hw" min="32" max="48" step="2" value="38" oninput="syncHP()" />
+        <label>Largeur de piste (demi-largeur) <span class="val" id="v-hw">33 px</span></label>
+        <input type="range" id="r-hw" min="28" max="44" step="1" value="33" oninput="syncHP()" />
       </div>
       <label class="check-row">
         <span>Afficher rayons LiDAR (vert → rouge)</span>
@@ -577,32 +587,12 @@
       return out;
     }
 
-    function generateProceduralTrack(seed, halfW = 38) {
-      const rng = mulberry32(seed);
-      const nCtrl = 16;
-      const radii = new Float64Array(nCtrl);
-      for (let i = 0; i < nCtrl; i++) radii[i] = 325.0;
-      const harm = [[2, 74], [3, 60], [4, 42], [5, 22]];
-      for (const [k, amp] of harm) {
-        const ak = (rng() * 2 - 1) * amp, bk = (rng() * 2 - 1) * amp;
-        for (let i = 0; i < nCtrl; i++) {
-          const th = (i / nCtrl) * Math.PI * 2;
-          radii[i] += ak * Math.cos(k * th) + bk * Math.sin(k * th);
-        }
-      }
-      const ctrl = [];
-      for (let i = 0; i < nCtrl; i++) {
-        const th = (i / nCtrl) * Math.PI * 2;
-        const r = Math.max(150, Math.min(410, radii[i]));
-        ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.92, WORLD_H * 0.5 + r * Math.sin(th) * 1.10]);
-      }
-      if (rng() < 0.5) ctrl.reverse();
-
-      // Catmull-Rom closed spline
+    function buildTrackFromControlPoints(ctrlPts, halfW = 34, numPts = 240, label = "") {
+      const nCtrl = ctrlPts.length;
       const raw = [];
-      const spp = 16;
+      const spp = 18;
       for (let i = 0; i < nCtrl; i++) {
-        const p0 = ctrl[(i - 1 + nCtrl) % nCtrl], p1 = ctrl[i], p2 = ctrl[(i + 1) % nCtrl], p3 = ctrl[(i + 2) % nCtrl];
+        const p0 = ctrlPts[(i - 1 + nCtrl) % nCtrl], p1 = ctrlPts[i], p2 = ctrlPts[(i + 1) % nCtrl], p3 = ctrlPts[(i + 2) % nCtrl];
         for (let s = 0; s < spp; s++) {
           const t = s / spp, t2 = t * t, t3 = t2 * t;
           const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
@@ -610,14 +600,12 @@
           raw.push([x, y]);
         }
       }
-      // Uniform arc-length resampling (220 checkpoints)
       const cum = [0];
       for (let i = 0; i < raw.length; i++) {
         const a = raw[i], b = raw[(i + 1) % raw.length];
         cum.push(cum[i] + Math.hypot(b[0] - a[0], b[1] - a[1]));
       }
       const totalLen = cum[cum.length - 1];
-      const numPts = 220;
       const cl = [];
       let j = 0;
       for (let i = 0; i < numPts; i++) {
@@ -637,10 +625,100 @@
         normals.push([-ty / L, tx / L]);
       }
       return {
-        seed, half_w: halfW, centerline: cl, tangents, normals,
+        label, half_w: halfW, centerline: cl, tangents, normals,
         occ: buildOccupancyGrid(cl, halfW),
         bgCanvas: renderTrackLayer(cl, tangents, normals, halfW),
       };
+    }
+
+    // Real-world Iconic F1 Grand Prix Circuits (faithful non-crossing layouts fitted to 920x1120)
+    const REAL_GP_DEFS = {
+      monaco: {
+        name: "🇲🇨 GP de Monaco — Monte-Carlo",
+        halfW: 32,
+        pts: [
+          [210, 960], [210, 720], [235, 520], [260, 310], // Main straight -> Sainte-Dévote -> Beau Rivage
+          [420, 175], [630, 145], [760, 210], [720, 330], // Massenet -> Casino -> Mirabeau Haute
+          [560, 330], [670, 435], [785, 505], [795, 675], // Grand Hotel Hairpin -> Portier -> Tunnel
+          [660, 790], [565, 735], [490, 825], [385, 795], // Nouvelle Chicane -> Tabac -> Piscine S
+          [355, 920], [295, 1005],                        // La Rascasse -> Anthony Noghes
+        ],
+      },
+      spa: {
+        name: "🇧🇪 GP de Belgique — Spa-Francorchamps",
+        halfW: 35,
+        pts: [
+          [220, 935], [140, 820], [240, 690], [320, 585], // La Source Hairpin -> Eau Rouge / Raidillon
+          [430, 355], [560, 165], [730, 185], [685, 310], // Kemmel Straight -> Les Combes -> Malmedy
+          [790, 435], [680, 550], [520, 525], [610, 675], // Rivage -> Pouhon -> Fagnes
+          [765, 760], [715, 920], [530, 985], [380, 925], // Stavelot -> Blanchimont -> Bus Stop Chicane
+          [320, 990],
+        ],
+      },
+      monza: {
+        name: "🇮🇹 GP d'Italie — Monza",
+        halfW: 36,
+        pts: [
+          [210, 965], [560, 965], [745, 955], [780, 870], // Main straight -> Prima Variante Chicane
+          [725, 810], [785, 645], [765, 440], [670, 365], // Curva Grande -> Variante della Roggia
+          [745, 240], [640, 145], [475, 195], [420, 345], // Lesmo 1 & 2 -> Serraglio straight
+          [265, 445], [315, 560], [200, 660], [185, 835], // Variante Ascari -> Back straight
+          [145, 945],                                     // Curva Parabolica (Alboreto)
+        ],
+      },
+      silverstone: {
+        name: "🇬🇧 GP de Grande-Bretagne — Silverstone",
+        halfW: 36,
+        pts: [
+          [250, 960], [450, 950], [620, 880], [520, 770], // Hamilton Straight -> Abbey -> Village -> Loop
+          [690, 680], [785, 510], [650, 420], [745, 280], // Wellington -> Brooklands -> Luffield -> Copse
+          [610, 165], [490, 265], [390, 175], [275, 295], // Maggotts -> Becketts -> Chapel
+          [175, 535], [160, 765], [260, 845], [175, 935], // Hangar Straight -> Stowe -> Vale -> Club
+        ],
+      },
+      interlagos: {
+        name: "🇧🇷 GP du Brésil — Interlagos",
+        halfW: 35,
+        pts: [
+          [220, 955], [510, 980], [755, 910], [780, 740], // Main straight -> Senna S -> Curva do Sol
+          [770, 460], [730, 210], [520, 155], [380, 275], // Reta Oposta -> Descida do Lago -> Ferradura
+          [530, 395], [420, 520], [585, 615], [470, 720], // Laranjinha -> Pinheirinho -> Bico de Pato -> Mergulho
+          [290, 650], [210, 765], [150, 895],             // Junção -> Subida dos Boxes
+        ],
+      },
+    };
+
+    function generateProceduralTrack(seed, halfW = 33) {
+      const rng = mulberry32(seed);
+      const nCtrl = 20;
+      const radii = new Float64Array(nCtrl);
+      for (let i = 0; i < nCtrl; i++) radii[i] = 315.0;
+      // Richer F1 harmonics (k=2..7) -> real technical curves, chicanes & fast sweeps!
+      const harm = [[2, 82], [3, 68], [4, 52], [5, 36], [6, 26], [7, 18]];
+      for (const [k, amp] of harm) {
+        const ak = (rng() * 2 - 1) * amp, bk = (rng() * 2 - 1) * amp;
+        for (let i = 0; i < nCtrl; i++) {
+          const th = (i / nCtrl) * Math.PI * 2;
+          radii[i] += ak * Math.cos(k * th) + bk * Math.sin(k * th);
+        }
+      }
+      // Inject 2 sharp F1 hairpins / chicanes (deep radial indents)
+      for (let h = 0; h < 2; h++) {
+        const idx = Math.floor(rng() * nCtrl);
+        radii[idx] -= 115 + rng() * 45;
+        radii[(idx + 1) % nCtrl] -= 45;
+        radii[(idx - 1 + nCtrl) % nCtrl] -= 45;
+      }
+      const ctrl = [];
+      for (let i = 0; i < nCtrl; i++) {
+        const th = (i / nCtrl) * Math.PI * 2;
+        const r = Math.max(125, Math.min(415, radii[i]));
+        ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.94, WORLD_H * 0.5 + r * Math.sin(th) * 1.12]);
+      }
+      if (rng() < 0.5) ctrl.reverse();
+      const tr = buildTrackFromControlPoints(ctrl, halfW, 240, `Aléatoire #${seed}`);
+      tr.seed = seed;
+      return tr;
     }
 
     function renderTrackLayer(cl, tangents, normals, halfW) {
@@ -766,10 +844,66 @@
     // =========================================================================
     const playCanvas = document.getElementById("play-canvas");
     const pctx = playCanvas.getContext("2d");
-    let videoTrack = null, videoChampBrain = null;
+    let videoTrack = null, playTrack = null, playTrackKey = "video";
+    const gpTrackCache = {};
+    let videoChampBrain = null, activePlayBrain = null, activePlayBrainType = "ga9";
     let playMode = "versus", playFrame = 0, playWaiting = true;
-    let pHuman = null, pAI = null, pParticles = [], bestHumanLap = null, crashTimer = null;
+    let pHuman = null, pAI = null, pParticles = [], bestHumanByTrack = {}, crashTimer = null;
     const keys = { up: false, down: false, left: false, right: false };
+
+    function selectPlayTrack(key) {
+      playTrackKey = key;
+      if (key === "video") {
+        playTrack = videoTrack;
+        document.getElementById("play-track-title").textContent = "Circuit officiel de la vidéo";
+        document.getElementById("play-track-badge").textContent = "Record IA : 10.63 s";
+        document.getElementById("pk-ai").textContent = "10.63 s";
+      } else {
+        const def = REAL_GP_DEFS[key];
+        if (!gpTrackCache[key]) gpTrackCache[key] = buildTrackFromControlPoints(def.pts, def.halfW, 240, def.name);
+        playTrack = gpTrackCache[key];
+        document.getElementById("play-track-title").textContent = def.name;
+        document.getElementById("play-track-badge").textContent = "Circuit F1 réel";
+        document.getElementById("pk-ai").textContent = activePlayBrainType === "ga9" ? "IA Gen 75" : "Ton IA";
+      }
+      const b = bestHumanByTrack[key];
+      document.getElementById("pk-best").textContent = b ? b.toFixed(2) + " s" : "—";
+      restartPlay();
+    }
+
+    function importPlayBrain(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.W1 && data.W2 && data.W1.length === 18) {
+            activePlayBrain = data; activePlayBrainType = "ga18";
+            document.getElementById("pk-ai").textContent = "Ton IA (GA 18)";
+            document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--green);">IA importée (${file.name}) !</strong> Prête à courir sur tous les GP réels.`;
+            restartPlay();
+          } else if (data.l1 && data.l2 && data.l3 && data.l1.W.length === 18 * 64) {
+            activePlayBrain = {
+              l1: { ni: 18, no: 64, W: new Float32Array(data.l1.W), b: new Float32Array(data.l1.b) },
+              l2: { ni: 64, no: 64, W: new Float32Array(data.l2.W), b: new Float32Array(data.l2.b) },
+              l3: { ni: 64, no: 9,  W: new Float32Array(data.l3.W), b: new Float32Array(data.l3.b) },
+            };
+            activePlayBrainType = "dqn18";
+            document.getElementById("pk-ai").textContent = "Ton IA (DQN)";
+            document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--purple);">IA DQN importée (${file.name}) !</strong> Prête à courir.`;
+            restartPlay();
+          } else if (data.W1 && data.W2 && data.W1.length === 9) {
+            activePlayBrain = data; activePlayBrainType = "ga9";
+            document.getElementById("pk-ai").textContent = "IA importée";
+            restartPlay();
+          }
+        } catch (err) {
+          document.getElementById("play-verdict").textContent = "Erreur JSON : " + err.message;
+        }
+      };
+      reader.readAsText(file);
+    }
 
     window.addEventListener("keydown", (e) => {
       if (activeView !== "play") return;
@@ -796,9 +930,9 @@
     bindTouch("t-left", "left"); bindTouch("t-right", "right"); bindTouch("t-up", "up"); bindTouch("t-down", "down");
 
     function makePlayCar(isAI) {
-      const p0 = videoTrack.centerline[0], t0 = videoTrack.tangents[0];
+      const p0 = playTrack.centerline[0], t0 = playTrack.tangents[0];
       const ang = Math.atan2(t0[1], t0[0]);
-      return { isAI, x: p0[0], y: p0[1], ang, spd: 3.2, vx: Math.cos(ang) * 3.2, vy: Math.sin(ang) * 3.2, av: 0, alive: true, finished: false, finT: null, cp: 0, rays: null, trail: [] };
+      return { isAI, x: p0[0], y: p0[1], ang, spd: 3.2, vx: Math.cos(ang) * 3.2, vy: Math.sin(ang) * 3.2, av: 0, alive: true, finished: false, finT: null, cp: 0, rays: null, prevRays: null, trail: [] };
     }
     function setPlayMode(m) {
       playMode = m;
@@ -807,14 +941,14 @@
     }
     function restartPlay() {
       if (crashTimer) { clearTimeout(crashTimer); crashTimer = null; }
-      if (!videoTrack) return;
+      if (!playTrack) return;
       playFrame = 0; pParticles = [];
       pHuman = (playMode === "versus" || playMode === "solo") ? makePlayCar(false) : null;
       pAI = (playMode === "versus" || playMode === "ai") ? makePlayCar(true) : null;
       playWaiting = (playMode !== "ai");
       document.getElementById("play-verdict").innerHTML = playWaiting
         ? "Appuie sur <strong>↑ / W</strong> (ou <strong>GAZ</strong>) pour partir !"
-        : "Le Champion IA (Gen 75) s'élance sur le circuit…";
+        : "L'IA s'élance sur le circuit…";
     }
     function forwardMLP(obs, brain) {
       const hLen = brain.b1.length, oLen = brain.b2.length;
@@ -846,7 +980,7 @@
       car.trail.push([car.x, car.y]);
       if (car.trail.length > 45) car.trail.shift();
 
-      if (!isOnGrid(videoTrack.occ, car.x, car.y)) {
+      if (!isOnGrid(playTrack.occ, car.x, car.y)) {
         car.alive = false;
         for (let i = 0; i < 16; i++) {
           const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
@@ -855,10 +989,12 @@
         if (!car.isAI) {
           document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--red);">Crash dans le mur !</strong> Réinitialisation automatique…`;
           if (!crashTimer) crashTimer = setTimeout(() => { crashTimer = null; restartPlay(); }, 750);
+        } else if (playMode === "ai") {
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--amber);">L'IA a touché un mur !</strong> Entraîne une IA généraliste dans le Mode Studio et importe-la ici.`;
         }
         return;
       }
-      const cl = videoTrack.centerline, nCp = cl.length, thr2 = (videoTrack.half_w * 1.15) ** 2;
+      const cl = playTrack.centerline, nCp = cl.length, thr2 = (playTrack.half_w * 1.15) ** 2;
       for (let k = 1; k <= 6; k++) {
         const cand = (car.cp + k) % nCp;
         const dx = car.x - cl[cand][0], dy = car.y - cl[cand][1];
@@ -867,19 +1003,19 @@
       if (car.cp >= nCp) {
         car.finished = true; car.finT = playFrame / 30.0;
         if (!car.isAI) {
-          if (bestHumanLap === null || car.finT < bestHumanLap) {
-            bestHumanLap = car.finT;
-            document.getElementById("pk-best").textContent = bestHumanLap.toFixed(2) + " s";
+          if (!bestHumanByTrack[playTrackKey] || car.finT < bestHumanByTrack[playTrackKey]) {
+            bestHumanByTrack[playTrackKey] = car.finT;
+            document.getElementById("pk-best").textContent = car.finT.toFixed(2) + " s";
           }
-          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--green);">Tour bouclé en ${car.finT.toFixed(2)} s !</strong> (Record IA : 10.63 s)`;
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--green);">Tour bouclé en ${car.finT.toFixed(2)} s !</strong>`;
         } else if (playMode === "ai") {
-          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--amber);">Champion IA : ${car.finT.toFixed(2)} s !</strong> Passe en mode « Toi vs IA » pour le défier.`;
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--amber);">Chrono IA : ${car.finT.toFixed(2)} s !</strong> Passe en mode « Toi vs IA » pour le défier.`;
         }
       }
     }
 
     function tickPlay() {
-      if (!videoTrack) return;
+      if (!playTrack) return;
       if (!playWaiting) {
         playFrame++;
         if (pHuman && pHuman.alive && !pHuman.finished) {
@@ -887,17 +1023,33 @@
           const th = keys.up ? 1 : (keys.down ? -1 : -0.1);
           stepPlayCar(pHuman, st, th);
         }
-        if (pAI && pAI.alive && !pAI.finished && videoChampBrain) {
-          pAI.rays = castRays(videoTrack.occ, pAI.x, pAI.y, pAI.ang, PLAY_RAY_ANGLES, MAX_RAY_PLAY);
-          const obs = new Float32Array(9);
-          for (let i = 0; i < 7; i++) obs[i] = pAI.rays[i];
-          obs[7] = pAI.spd / MAX_SPD; obs[8] = Math.max(-1, Math.min(1, pAI.av / 0.14));
-          const act = forwardMLP(obs, videoChampBrain);
-          stepPlayCar(pAI, act[0], act[1]);
+        if (pAI && pAI.alive && !pAI.finished && activePlayBrain) {
+          if (activePlayBrainType === "ga9") {
+            pAI.rays = castRays(playTrack.occ, pAI.x, pAI.y, pAI.ang, PLAY_RAY_ANGLES, MAX_RAY_PLAY);
+            const obs = new Float32Array(9);
+            for (let i = 0; i < 7; i++) obs[i] = pAI.rays[i];
+            obs[7] = pAI.spd / MAX_SPD; obs[8] = Math.max(-1, Math.min(1, pAI.av / 0.14));
+            const act = forwardMLP(obs, activePlayBrain);
+            stepPlayCar(pAI, act[0], act[1]);
+          } else {
+            const curR = castRays(playTrack.occ, pAI.x, pAI.y, pAI.ang, STUDIO_RAY_ANGLES, MAX_RAY_STUDIO);
+            const prevR = pAI.prevRays || curR;
+            const obs = new Float32Array(18);
+            for (let i = 0; i < 9; i++) { obs[i] = curR[i]; obs[9 + i] = prevR[i]; }
+            pAI.prevRays = pAI.rays ? new Float32Array(pAI.rays) : new Float32Array(curR);
+            pAI.rays = curR;
+            if (activePlayBrainType === "ga18") {
+              const act = forwardMLP(obs, activePlayBrain);
+              stepPlayCar(pAI, act[0], act[1]);
+            } else {
+              const [st, th] = DQN_ACTIONS[argmax(dqnForward(activePlayBrain, obs).q)];
+              stepPlayCar(pAI, st, th);
+            }
+          }
         }
       }
       // Draw
-      pctx.drawImage(videoTrack.bgCanvas, 0, 0);
+      pctx.drawImage(playTrack.bgCanvas, 0, 0);
       const drawTrail = (car, col) => {
         if (!car || car.trail.length < 2) return;
         pctx.strokeStyle = col; pctx.lineWidth = 4; pctx.beginPath();
@@ -906,7 +1058,11 @@
       };
       if (pAI && pAI.alive) {
         drawTrail(pAI, "rgba(250,204,21,0.55)");
-        if (document.getElementById("play-lidar").checked) drawLidarRays(pctx, pAI.x, pAI.y, pAI.ang, pAI.rays, PLAY_RAY_ANGLES, MAX_RAY_PLAY);
+        if (document.getElementById("play-lidar").checked) {
+          const rA = activePlayBrainType === "ga9" ? PLAY_RAY_ANGLES : STUDIO_RAY_ANGLES;
+          const mD = activePlayBrainType === "ga9" ? MAX_RAY_PLAY : MAX_RAY_STUDIO;
+          drawLidarRays(pctx, pAI.x, pAI.y, pAI.ang, pAI.rays, rA, mD);
+        }
         drawF1Car(pctx, pAI.x, pAI.y, pAI.ang, "#FACC15", 1.0, 14);
       }
       if (pHuman && pHuman.alive) {
@@ -1520,6 +1676,8 @@
         const [tRes, bRes] = await Promise.all([fetch("f1_track.json"), fetch("f1_champion_brain.json")]);
         const tData = await tRes.json();
         videoChampBrain = await bRes.json();
+        activePlayBrain = videoChampBrain;
+        activePlayBrainType = "ga9";
         videoTrack = {
           half_w: tData.half_w,
           centerline: tData.centerline,
@@ -1528,6 +1686,7 @@
           occ: buildOccupancyGrid(tData.centerline, tData.half_w),
           bgCanvas: renderTrackLayer(tData.centerline, tData.tangents, tData.normals, tData.half_w),
         };
+        playTrack = videoTrack;
         restartPlay();
       } catch (e) {
         document.getElementById("play-verdict").textContent = "Impossible de charger f1_track.json (ouvre via GitHub Pages ou serveur local).";
