@@ -43,6 +43,28 @@
       z-index: 20;
     }
     body.embedded .topbar { display: none; }
+    .game-select {
+      padding: 6px 28px 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-slider-wrap { display: inline-flex; align-items: center; gap: 10px; user-select: none; }
+    .mode-lbl { font-size: 0.84rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .mode-lbl.active { color: var(--ink); }
+    .mode-switch {
+      position: relative; width: 48px; height: 26px; background: #0f172a;
+      border-radius: 999px; cursor: pointer; border: none; padding: 0;
+    }
+    .mode-switch .knob {
+      position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #ffffff; transform: translateX(22px);
+    }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
     .pill-tag {
@@ -232,13 +254,22 @@
   <script>if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embedded");</script>
   <header class="topbar">
     <div class="brand">
-      <h1>AI Training Studio</h1>
-      <span class="pill-tag">LOCAL 60 FPS • MODULAR ENV</span>
+      <a href="../" style="font-size:1.02rem;font-weight:700;color:var(--ink);text-decoration:none;">Virgile • AI Lab</a>
+      <select class="game-select" aria-label="Choisir le jeu" onchange="location.href=this.value+'?mode=studio'">
+        <option value="index.html" selected>Flappy Bird</option>
+        <option value="f1.html">F1 Racing</option>
+      </select>
+    </div>
+    <div class="mode-slider-wrap">
+      <span class="mode-lbl" onclick="location.href='index.html'">Mode Jeu</span>
+      <button class="mode-switch" role="switch" aria-checked="true" aria-label="Revenir en Mode Jeu" onclick="location.href='index.html'">
+        <span class="knob"></span>
+      </button>
+      <span class="mode-lbl active">Mode Studio IA</span>
     </div>
     <div class="nav-links">
-      <a class="nav-btn" href="./index.html">Flappy Bird AI</a>
-      <a class="nav-btn" href="./f1.html">F1 Circuit AI</a>
-      <a class="nav-btn" href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-btn" href="../">← Portfolio</a>
+      <a class="nav-btn" href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
 
