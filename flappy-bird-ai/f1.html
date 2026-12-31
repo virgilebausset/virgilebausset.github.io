@@ -2,265 +2,780 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>F1 Circuit AI — Penses-tu mieux piloter qu'une IA ?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Racing AI — Mode Jeu &amp; Studio IA | Virgile Bausset</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b101b;
-      --card: #131b2b;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --border: #263248;
-      --gold: #facc15;
-      --cyan: #38bdf8;
-      --red: #ef4444;
-      --green: #22c55e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --purple: #7c3aed;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
-      min-height: 100vh;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
     }
-    .topbar {
+    /* Unified Sticky Topbar (identical to Flappy Bird index.html) */
+    .lab-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 20px;
-      background: rgba(19, 27, 43, 0.92);
+      padding: 10px 22px;
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
     }
-    .game-switcher {
-      display: flex;
-      gap: 6px;
-      background: #0b101b;
-      padding: 4px;
+    .lab-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lab-brand { font-size: 1.02rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .game-select {
+      padding: 6px 28px 6px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .sw-tab {
-      text-decoration: none;
-      font-size: 0.8rem;
+    .game-select:hover { border-color: #cbd5e1; background: #ffffff; }
+    .mode-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .mode-lbl {
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 7px;
-      transition: all 0.15s;
+      cursor: pointer;
+      transition: color 0.16s ease;
     }
-    .sw-tab:hover { color: var(--ink); background: #1e293b; }
-    .sw-tab.active { color: #0f172a; background: var(--gold); }
+    .mode-lbl.active { color: var(--ink); }
+    .mode-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background 0.18s ease;
+    }
+    .mode-switch .knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .mode-switch.is-studio { background: #0f172a; }
+    .mode-switch.is-studio .knob { transform: translateX(22px); }
+    .lab-right { display: flex; align-items: center; gap: 12px; font-size: 0.82rem; }
+    .lab-right a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .lab-right a:hover { color: var(--accent); }
 
     .layout {
-      max-width: 1120px;
-      margin: 16px auto;
-      padding: 0 14px 32px;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
       display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 16px;
+      gap: 18px;
       align-items: start;
     }
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    .layout-play { grid-template-columns: minmax(340px, 520px) minmax(300px, 1fr); max-width: 1080px; }
+    .layout-studio { grid-template-columns: 390px 360px minmax(340px, 1fr); }
+    @media (max-width: 1180px) { .layout-studio { grid-template-columns: 390px 1fr; } }
+    @media (max-width: 860px) { .layout-play, .layout-studio { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
-    .canvas-wrap {
-      position: relative;
+    .card-title {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
-    #f1-canvas {
+    canvas.sim-canvas {
+      display: block;
       width: 100%;
-      max-width: 560px;
       height: auto;
       border-radius: 12px;
-      border: 1px solid #334155;
-      background: #0b111b;
-      touch-action: none;
+      background: #0a0a0f;
+      border: 1px solid #1e293b;
     }
-    h1 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: -0.02em; }
-    .sub { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
-
-    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-    button {
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
       font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn.primary { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .btn.primary:hover { background: #1e293b; }
+    .btn.accent { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn.purple { background: var(--purple); color: #ffffff; border-color: var(--purple); }
+    .btn.green { background: #f0fdf4; color: var(--green); border-color: #bbf7d0; }
+    .btn.green:hover { background: #dcfce7; }
+    .btn.active-mode { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .btn.speed-active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi .k { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+    .verdict {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.8rem;
       font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .field label span.val { color: var(--accent); font-weight: 700; }
+    .field select, .field input[type="range"] { width: 100%; }
+    .field select {
       padding: 8px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: #1e293b;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
       color: var(--ink);
-      cursor: pointer;
-      transition: all 0.14s;
     }
-    button:hover { background: #334155; }
-    button.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
-    button.primary { background: var(--cyan); color: #0f172a; border-color: var(--cyan); width: 100%; padding: 10px; font-size: 0.88rem; }
-
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-    .kpi {
-      background: #0b101b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-    .kpi-l { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    .kpi-v { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
-
-    .verdict {
-      margin-top: 10px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: #0b101b;
-      border: 1px solid var(--border);
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 0.82rem;
-      line-height: 1.45;
+      font-weight: 500;
+      padding: 6px 0;
     }
-    .controls-hint {
-      margin-top: 12px;
-      font-size: 0.78rem;
+    .sub-head {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      background: #0b101b;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      margin: 14px 0 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
     .touch-pad {
-      display: none;
-      margin-top: 10px;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+      margin-top: 12px;
     }
-    @media (max-width: 880px) { .touch-pad { display: grid; } }
     .touch-btn {
-      padding: 16px 8px;
-      font-size: 1rem;
-      background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 12px;
-      color: #fff;
-      touch-action: manipulation;
+      padding: 13px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
-    .touch-btn:active { background: var(--gold); color: #0f172a; }
+    .touch-btn:active { background: #e2e8f0; }
+    .chart-canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.hist {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      margin-top: 8px;
+    }
+    table.hist th, table.hist td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.hist th { color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div style="font-weight:700; font-size:0.96rem;">Virgile • AI Lab</div>
-    <nav class="game-switcher">
-      <a class="sw-tab" href="./index.html">Flappy Bird AI</a>
-      <a class="sw-tab active" href="./f1.html">F1 Circuit AI</a>
-      <a class="sw-tab" href="./studio.html">AI Training Studio</a>
-    </nav>
+  <header class="lab-topbar">
+    <div class="lab-left">
+      <a class="lab-brand" href="../">Virgile • AI Lab</a>
+      <select class="game-select" aria-label="Choisir le jeu" onchange="switchGame(this.value)">
+        <option value="index.html">Flappy Bird</option>
+        <option value="f1.html" selected>F1 Racing</option>
+      </select>
+    </div>
+    <div class="mode-slider-wrap">
+      <span id="lbl-play" class="mode-lbl active" onclick="setF1View('play')">Mode Jeu</span>
+      <button id="mode-switch" class="mode-switch" role="switch" aria-checked="false" aria-label="Basculer entre Mode Jeu et Mode Studio IA" onclick="toggleF1View()">
+        <span class="knob"></span>
+      </button>
+      <span id="lbl-studio" class="mode-lbl" onclick="setF1View('studio')">Mode Studio IA</span>
+    </div>
+    <div class="lab-right">
+      <a href="../">← Portfolio</a>
+      <a href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </header>
 
-  <main class="layout">
+  <!-- ======================== MODE JEU (ÉPURÉ, CIRCUIT VIDÉO) ======================== -->
+  <main id="f1-play-view" class="layout layout-play">
     <section class="card">
-      <div class="canvas-wrap">
-        <canvas id="f1-canvas" width="920" height="1120"></canvas>
+      <div class="card-title">
+        <span>Circuit officiel de la vidéo</span>
+        <span style="color:var(--amber);">Record IA : 10.63 s</span>
       </div>
+      <canvas id="play-canvas" class="sim-canvas" width="920" height="1120"></canvas>
       <div class="touch-pad">
-        <button class="touch-btn" id="t-left">◀</button>
-        <button class="touch-btn" id="t-right">▶</button>
-        <button class="touch-btn" id="t-brake" style="background:#7f1d1d;">FREIN</button>
-        <button class="touch-btn" id="t-gas" style="background:#14532d;">GAZ</button>
+        <button class="touch-btn" id="t-left">◀ GAUCHE</button>
+        <button class="touch-btn" id="t-right">DROITE ▶</button>
+        <button class="touch-btn" id="t-down">FREIN</button>
+        <button class="touch-btn" id="t-up" style="background:#dcfce7;border-color:#86efac;color:#15803d;">GAZ ▲</button>
       </div>
     </section>
 
     <section class="card">
-      <h1>F1 Night Circuit vs IA</h1>
-      <p class="sub">
-        Penses-tu vraiment mieux piloter une F1 qu'une IA entraînée en 75 générations (194 paramètres, 7 rayons LiDAR) ? Bats son record de <strong>10.63 s</strong> sur le même circuit !
+      <div class="card-title">
+        <span>Toi vs l'IA F1 (Gen 75)</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
+        Affronte le champion entraîné par Algorithme Génétique sur le circuit exact de la vidéo. En cas de crash, la voiture se réinitialise automatiquement.
       </p>
-
-      <div class="mode-row">
-        <button id="m-versus" class="active" onclick="setMode('versus')">Toi vs IA</button>
-        <button id="m-ai" onclick="setMode('ai')">Voir l'IA</button>
-        <button id="m-solo" onclick="setMode('solo')">Solo</button>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button id="pm-versus" class="btn active-mode" onclick="setPlayMode('versus')">Toi vs IA</button>
+        <button id="pm-ai" class="btn" onclick="setPlayMode('ai')">IA seule</button>
+        <button id="pm-solo" class="btn" onclick="setPlayMode('solo')">Solo</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="restartPlay()">↺ Recommencer (R)</button>
       </div>
 
-      <button class="primary" onclick="restartRace()">↺ Nouvelle course (R)</button>
+      <div class="verdict" id="play-verdict">
+        Appuie sur <strong>↑ / W</strong> (ou <strong>GAZ</strong>) pour lancer la course !
+      </div>
 
       <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-l">Ton Chrono</div>
-          <div class="kpi-v" id="k-h-time" style="color:var(--cyan);">0.00 s</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-l">Chrono IA (Gen 75)</div>
-          <div class="kpi-v" id="k-a-time" style="color:var(--gold);">0.00 s</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-l">Ta Vitesse</div>
-          <div class="kpi-v" id="k-spd">0 km/h</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-l">Ton Record</div>
-          <div class="kpi-v" id="k-best" style="color:var(--green);">—</div>
-        </div>
+        <div class="kpi"><div class="k">Chrono en cours</div><div class="v" id="pk-time">0.00 s</div></div>
+        <div class="kpi"><div class="k">Ton meilleur tour</div><div class="v" id="pk-best" style="color:var(--green);">—</div></div>
+        <div class="kpi"><div class="k">Vitesse</div><div class="v" id="pk-spd">0 km/h</div></div>
+        <div class="kpi"><div class="k">Record IA (Gen 75)</div><div class="v" id="pk-ai" style="color:var(--amber);">10.63 s</div></div>
       </div>
 
-      <div class="verdict" id="verdict-box">
-        Appuie sur <strong>↑ / W</strong> (ou <strong>GAZ</strong> sur mobile) pour lancer le départ face au Champion IA (en or) !
-      </div>
-
-      <div class="controls-hint">
-        <strong>Contrôles clavier :</strong><br />
-        • <strong>↑ / W</strong> : Accélérer &nbsp;|&nbsp; <strong>↓ / S</strong> : Freiner<br />
-        • <strong>← / →</strong> ou <strong>A / D</strong> : Tourner &nbsp;|&nbsp; <strong>R</strong> : Recommencer<br />
-        • Voiture <strong style="color:var(--cyan);">Cyan</strong> = Toi &nbsp;|&nbsp; Voiture <strong style="color:var(--gold);">Or</strong> = Champion IA (10.63 s)
+      <div class="sub-head">Options d'affichage</div>
+      <label class="check-row">
+        <span>Afficher les rayons LiDAR de l'IA</span>
+        <input type="checkbox" id="play-lidar" checked />
+      </label>
+      <div class="hint">
+        Clavier : <strong>↑ / W</strong> accélérer · <strong>↓ / S</strong> freiner · <strong>← → / A D</strong> tourner · <strong>R</strong> relancer.
       </div>
     </section>
   </main>
 
+  <!-- ======================== MODE STUDIO IA (CIRCUITS ALÉATOIRES + GA & DOUBLE DQN) ======================== -->
+  <main id="f1-studio-view" class="layout layout-studio" style="display:none;">
+    <!-- COL 1: LIVE VIEWPORT & PLAYBACK -->
+    <section class="card">
+      <div class="card-title">
+        <span>Simulation en direct</span>
+        <span id="st-status" style="color:var(--muted);">EN PAUSE</span>
+      </div>
+      <canvas id="studio-canvas" class="sim-canvas" width="920" height="1120"></canvas>
+      <div class="btn-row" style="margin-top:12px;">
+        <button id="st-toggle" class="btn primary" onclick="toggleStudio()">▶ Démarrer l'entraînement</button>
+        <button class="btn" style="flex:0.45;" onclick="resetStudio()">↺ Reset</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn" onclick="rollNewStudioTrack()">🎲 Nouveau circuit aléatoire</button>
+      </div>
+
+      <div class="sub-head" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Vitesse de simulation</span>
+        <span id="st-speed-lbl" style="color:var(--accent);">1X (TEMPS RÉEL)</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn speed-active" id="sp-1" onclick="setStudioSpeed(1)">1x</button>
+        <button class="btn" id="sp-5" onclick="setStudioSpeed(5)">5x</button>
+        <button class="btn" id="sp-20" onclick="setStudioSpeed(20)">20x</button>
+        <button class="btn" id="sp-120" onclick="setStudioSpeed(120)">TURBO</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k" id="st-k1-lbl">Génération</div><div class="v" id="st-k1">1</div></div>
+        <div class="kpi"><div class="k" id="st-k2-lbl">Meilleure progression</div><div class="v" id="st-k2">0.0%</div></div>
+      </div>
+    </section>
+
+    <!-- COL 2: ENV, ALGO, WARM START & HYPERPARAMETERS -->
+    <section class="card">
+      <div class="card-title"><span>1. Environnement &amp; Algorithme</span></div>
+      <div class="field">
+        <label>Circuits d'entraînement</label>
+        <select id="st-env" onchange="onStudioEnvChange()">
+          <option value="random" selected>Circuits aléatoires (Généraliste — Vision pure 9 LiDAR × 2 frames)</option>
+          <option value="video">Circuit fixe de la vidéo (Spécialiste)</option>
+        </select>
+      </div>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button id="algo-ga" class="btn accent" onclick="setStudioAlgo('ga')">Algo Génétique (GA)</button>
+        <button id="algo-dqn" class="btn" onclick="setStudioAlgo('dqn')">Deep RL (Double DQN)</button>
+      </div>
+      <div class="hint" id="algo-desc">
+        GA : réseau <strong>18 → 24 → 2 (tanh)</strong> · 506 paramètres · vision pure (9 LiDAR × 2 frames, 0 vitesse cachée).
+      </div>
+
+      <div class="sub-head">2. Point de départ (Warm Start) &amp; Export</div>
+      <div class="btn-row">
+        <button class="btn" onclick="document.getElementById('st-import-file').click()">Importer un .json</button>
+        <button class="btn green" onclick="exportStudioChampion()">Exporter Champion .json</button>
+        <input type="file" id="st-import-file" accept=".json" style="display:none;" onchange="importStudioJSON(event)" />
+      </div>
+      <div class="hint" id="st-io-msg">Format compatible avec le notebook <code>03_f1_generalist_ga_dqn.ipynb</code>.</div>
+
+      <div class="sub-head">3. Hyperparamètres</div>
+      <!-- GA Hyperparams -->
+      <div id="hp-ga">
+        <div class="field">
+          <label>Taille population (nuée) <span class="val" id="v-pop">40</span></label>
+          <input type="range" id="r-pop" min="16" max="70" step="2" value="40" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Taux de mutation <span class="val" id="v-mrate">0.18</span></label>
+          <input type="range" id="r-mrate" min="0.04" max="0.45" step="0.02" value="0.18" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Amplitude mutation (σ) <span class="val" id="v-mstd">0.22</span></label>
+          <input type="range" id="r-mstd" min="0.04" max="0.50" step="0.02" value="0.22" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Circuits aléatoires / gén. <span class="val" id="v-ntracks">2</span></label>
+          <input type="range" id="r-ntracks" min="1" max="3" step="1" value="2" oninput="syncHP()" />
+        </div>
+      </div>
+
+      <!-- DQN Hyperparams -->
+      <div id="hp-dqn" style="display:none;">
+        <div class="field">
+          <label>Learning rate (Adam) <span class="val" id="v-lr">0.00080</span></label>
+          <input type="range" id="r-lr" min="0.0001" max="0.003" step="0.0001" value="0.0008" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Facteur futur (gamma) <span class="val" id="v-gamma">0.97</span></label>
+          <input type="range" id="r-gamma" min="0.88" max="0.99" step="0.01" value="0.97" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Exploration initiale (eps) <span class="val" id="v-eps">0.75</span></label>
+          <input type="range" id="r-eps" min="0.10" max="0.95" step="0.05" value="0.75" oninput="syncHP()" />
+        </div>
+        <div class="field">
+          <label>Polyak Soft Target (tau) <span class="val" id="v-tau">0.006</span></label>
+          <input type="range" id="r-tau" min="0.001" max="0.020" step="0.001" value="0.006" oninput="syncHP()" />
+        </div>
+      </div>
+
+      <div class="sub-head">4. Règles &amp; Visuel</div>
+      <div class="field">
+        <label>Largeur de piste (demi-largeur) <span class="val" id="v-hw">38 px</span></label>
+        <input type="range" id="r-hw" min="32" max="48" step="2" value="38" oninput="syncHP()" />
+      </div>
+      <label class="check-row">
+        <span>Afficher rayons LiDAR (vert → rouge)</span>
+        <input type="checkbox" id="st-lidar" checked />
+      </label>
+      <label class="check-row">
+        <span>Afficher fantômes de la nuée (GA)</span>
+        <input type="checkbox" id="st-ghosts" checked />
+      </label>
+    </section>
+
+    <!-- COL 3: LIVE CURVE, BENCHMARK 10 UNSEEN TRACKS & HISTORY -->
+    <section class="card">
+      <div class="card-title">
+        <span>Courbe d'apprentissage en direct</span>
+        <span id="st-curve-legend" style="font-size:0.7rem;color:var(--accent);">Record (%) · Moyenne</span>
+      </div>
+      <canvas id="st-chart" class="chart-canvas" width="520" height="240"></canvas>
+      <div class="verdict" id="st-bench-msg" style="margin-top:10px;">
+        Lance l'entraînement puis teste la généralisation sur 10 circuits jamais vus.
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn" onclick="runUnseenBenchmark()">🎲 Benchmark 10 circuits inconnus</button>
+        <button class="btn green" onclick="saveStudioHistory()">+ Sauvegarder</button>
+      </div>
+
+      <div class="sub-head" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Historique des sessions (local)</span>
+        <button class="btn" style="flex:0;padding:3px 10px;font-size:0.72rem;color:var(--red);" onclick="clearStudioHistory()">Vider</button>
+      </div>
+      <table class="hist">
+        <thead>
+          <tr><th>Date</th><th>Modèle</th><th>Itér.</th><th>Record</th><th>10 Inconnus</th></tr>
+        </thead>
+        <tbody id="st-hist-body">
+          <tr><td colspan="5" style="color:var(--muted);text-align:center;">Aucune session sauvegardée.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
   <script>
-    const canvas = document.getElementById("f1-canvas");
-    const ctx = canvas.getContext("2d");
+    // =========================================================================
+    // 0. VIEW SWITCHER (Mode Jeu <-> Mode Studio IA)
+    // =========================================================================
+    let activeView = "play";
+    function switchGame(target) {
+      location.href = target + (activeView === "studio" ? "?mode=studio" : "");
+    }
+    function toggleF1View() {
+      setF1View(activeView === "studio" ? "play" : "studio");
+    }
+    function setF1View(view) {
+      activeView = view;
+      const isStudio = (view === "studio");
+      document.getElementById("f1-play-view").style.display = isStudio ? "none" : "grid";
+      document.getElementById("f1-studio-view").style.display = isStudio ? "grid" : "none";
+      const sw = document.getElementById("mode-switch");
+      sw.classList.toggle("is-studio", isStudio);
+      sw.setAttribute("aria-checked", isStudio ? "true" : "false");
+      document.getElementById("lbl-play").classList.toggle("active", !isStudio);
+      document.getElementById("lbl-studio").classList.toggle("active", isStudio);
+      if (isStudio && !studioTrack) initStudio();
+      const url = new URL(location.href);
+      if (isStudio) url.searchParams.set("mode", "studio"); else url.searchParams.delete("mode");
+      history.replaceState(null, "", url);
+    }
 
-    const RAY_ANGLES = [-85, -55, -28, 0, 28, 55, 85].map(d => d * Math.PI / 180);
-    const MAX_RAY_DIST = 210;
-    const MAX_SPD = 11.5;
-    const MIN_SPD = 1.6;
+    // =========================================================================
+    // 1. SHARED CIRCUIT GEOMETRY, PROCEDURAL TRACK GENERATOR & RENDERING
+    // =========================================================================
+    const WORLD_W = 920, WORLD_H = 1120;
+    const MAX_SPD = 11.5, MIN_SPD = 1.6;
+    const PLAY_RAY_ANGLES = [-85, -55, -28, 0, 28, 55, 85].map(d => d * Math.PI / 180);
+    const STUDIO_RAY_ANGLES = [-85, -55, -28, -12, 0, 12, 28, 55, 85].map(d => d * Math.PI / 180);
+    const MAX_RAY_PLAY = 210.0, MAX_RAY_STUDIO = 220.0;
 
-    let track = null;
-    let champBrain = null;
-    let onTrackGrid = null;
-    let bgCanvas = null;
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
 
-    let mode = "versus";
-    let waitingStart = true;
-    let bestHumanLap = null;
-    let raceFrame = 0;
+    function buildOccupancyGrid(cl, halfW) {
+      const S = 2, Ws = WORLD_W >> 1, Hs = WORLD_H >> 1;
+      const grid = new Uint8Array(Ws * Hs);
+      const r2 = halfW * halfW;
+      const n = cl.length;
+      for (let y = 0; y < Hs; y++) {
+        const wy = y * S;
+        const row = y * Ws;
+        for (let x = 0; x < Ws; x++) {
+          const wx = x * S;
+          let md2 = 1e9;
+          for (let i = 0; i < n; i++) {
+            const dx = wx - cl[i][0], dy = wy - cl[i][1];
+            const d2 = dx * dx + dy * dy;
+            if (d2 < md2) md2 = d2;
+          }
+          if (md2 <= r2) grid[row + x] = 1;
+        }
+      }
+      return { grid, S, Ws, Hs };
+    }
 
-    let human = null;
-    let ai = null;
-    let particles = [];
+    function isOnGrid(occ, x, y) {
+      const gx = (x / occ.S) | 0, gy = (y / occ.S) | 0;
+      if (gx < 0 || gx >= occ.Ws || gy < 0 || gy >= occ.Hs) return false;
+      return occ.grid[gy * occ.Ws + gx] === 1;
+    }
 
+    function castRays(occ, x, y, ang, rayAngles, maxDist) {
+      const out = new Float32Array(rayAngles.length);
+      for (let i = 0; i < rayAngles.length; i++) {
+        const a = ang + rayAngles[i];
+        const ca = Math.cos(a), sa = Math.sin(a);
+        let d = maxDist;
+        for (let step = 4; step <= maxDist; step += 4) {
+          if (!isOnGrid(occ, x + ca * step, y + sa * step)) { d = step; break; }
+        }
+        out[i] = d / maxDist;
+      }
+      return out;
+    }
+
+    function generateProceduralTrack(seed, halfW = 38) {
+      const rng = mulberry32(seed);
+      const nCtrl = 16;
+      const radii = new Float64Array(nCtrl);
+      for (let i = 0; i < nCtrl; i++) radii[i] = 325.0;
+      const harm = [[2, 74], [3, 60], [4, 42], [5, 22]];
+      for (const [k, amp] of harm) {
+        const ak = (rng() * 2 - 1) * amp, bk = (rng() * 2 - 1) * amp;
+        for (let i = 0; i < nCtrl; i++) {
+          const th = (i / nCtrl) * Math.PI * 2;
+          radii[i] += ak * Math.cos(k * th) + bk * Math.sin(k * th);
+        }
+      }
+      const ctrl = [];
+      for (let i = 0; i < nCtrl; i++) {
+        const th = (i / nCtrl) * Math.PI * 2;
+        const r = Math.max(150, Math.min(410, radii[i]));
+        ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.92, WORLD_H * 0.5 + r * Math.sin(th) * 1.10]);
+      }
+      if (rng() < 0.5) ctrl.reverse();
+
+      // Catmull-Rom closed spline
+      const raw = [];
+      const spp = 16;
+      for (let i = 0; i < nCtrl; i++) {
+        const p0 = ctrl[(i - 1 + nCtrl) % nCtrl], p1 = ctrl[i], p2 = ctrl[(i + 1) % nCtrl], p3 = ctrl[(i + 2) % nCtrl];
+        for (let s = 0; s < spp; s++) {
+          const t = s / spp, t2 = t * t, t3 = t2 * t;
+          const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+          const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+          raw.push([x, y]);
+        }
+      }
+      // Uniform arc-length resampling (220 checkpoints)
+      const cum = [0];
+      for (let i = 0; i < raw.length; i++) {
+        const a = raw[i], b = raw[(i + 1) % raw.length];
+        cum.push(cum[i] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+      }
+      const totalLen = cum[cum.length - 1];
+      const numPts = 220;
+      const cl = [];
+      let j = 0;
+      for (let i = 0; i < numPts; i++) {
+        const tgt = (i / numPts) * totalLen;
+        while (j < raw.length - 1 && cum[j + 1] < tgt) j++;
+        const segL = Math.max(1e-6, cum[j + 1] - cum[j]);
+        const loc = (tgt - cum[j]) / segL;
+        const a = raw[j], b = raw[(j + 1) % raw.length];
+        cl.push([a[0] * (1 - loc) + b[0] * loc, a[1] * (1 - loc) + b[1] * loc]);
+      }
+      const tangents = [], normals = [];
+      for (let i = 0; i < numPts; i++) {
+        const prev = cl[(i - 1 + numPts) % numPts], next = cl[(i + 1) % numPts];
+        const tx = next[0] - prev[0], ty = next[1] - prev[1];
+        const L = Math.hypot(tx, ty) || 1;
+        tangents.push([tx / L, ty / L]);
+        normals.push([-ty / L, tx / L]);
+      }
+      return {
+        seed, half_w: halfW, centerline: cl, tangents, normals,
+        occ: buildOccupancyGrid(cl, halfW),
+        bgCanvas: renderTrackLayer(cl, tangents, normals, halfW),
+      };
+    }
+
+    function renderTrackLayer(cl, tangents, normals, halfW) {
+      const off = document.createElement("canvas");
+      off.width = WORLD_W; off.height = WORLD_H;
+      const c = off.getContext("2d");
+      c.fillStyle = "#0A0A0F";
+      c.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      const drawLoop = (offset, style, lw) => {
+        c.beginPath();
+        for (let i = 0; i <= cl.length; i++) {
+          const idx = i % cl.length;
+          const x = cl[idx][0] + normals[idx][0] * offset;
+          const y = cl[idx][1] + normals[idx][1] * offset;
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.strokeStyle = style; c.lineWidth = lw; c.lineJoin = "round"; c.stroke();
+      };
+
+      // Subtle neon outer halo
+      c.save(); c.shadowColor = "#00F0FF"; c.shadowBlur = 16;
+      drawLoop(0, "rgba(0,210,255,0.28)", halfW * 2 + 12);
+      c.restore();
+
+      // Asphalt
+      drawLoop(0, "#171A24", halfW * 2);
+
+      // Stylized red/white kerbs on corners
+      for (let i = 0; i < cl.length; i++) {
+        const j = (i + 1) % cl.length;
+        const tp = tangents[(i - 2 + cl.length) % cl.length], tn = tangents[(i + 2) % cl.length];
+        const curv = Math.abs(tp[0] * tn[1] - tp[1] * tn[0]);
+        if (curv > 0.08) {
+          c.strokeStyle = ((i >> 1) % 2 === 0) ? "#E10600" : "#F8FAFC";
+          c.lineWidth = 4.5;
+          for (const sgn of [-1, 1]) {
+            c.beginPath();
+            c.moveTo(cl[i][0] + normals[i][0] * sgn * (halfW + 1), cl[i][1] + normals[i][1] * sgn * (halfW + 1));
+            c.lineTo(cl[j][0] + normals[j][0] * sgn * (halfW + 1), cl[j][1] + normals[j][1] * sgn * (halfW + 1));
+            c.stroke();
+          }
+        }
+      }
+      // Thin neon borders
+      drawLoop(halfW + 3, "rgba(56,189,248,0.65)", 2);
+      drawLoop(-(halfW + 3), "rgba(56,189,248,0.65)", 2);
+      // Center dashed line
+      c.save(); c.setLineDash([8, 12]); drawLoop(0, "rgba(148,163,184,0.22)", 1.5); c.restore();
+
+      // Checkered Start/Finish line
+      const p0 = cl[0], t0 = tangents[0], n0 = normals[0];
+      const cols = 10, cv = (2 * halfW) / cols;
+      for (let r = 0; r < 2; r++) {
+        for (let k = 0; k < cols; k++) {
+          const u = (r - 1) * 5, v = -halfW + k * cv;
+          c.fillStyle = ((r + k) % 2 === 0) ? "#FFFFFF" : "#0F172A";
+          c.beginPath();
+          const pts = [[u, v], [u + 5, v], [u + 5, v + cv], [u, v + cv]];
+          pts.forEach(([uu, vv], pi) => {
+            const px = p0[0] + t0[0] * uu + n0[0] * vv, py = p0[1] + t0[1] * uu + n0[1] * vv;
+            if (pi === 0) c.moveTo(px, py); else c.lineTo(px, py);
+          });
+          c.closePath(); c.fill();
+        }
+      }
+      return off;
+    }
+
+    function drawF1Car(ctx, x, y, ang, color, alpha = 1.0, scale = 12.5) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      // 4 wheels
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(scale * 0.42, -scale * 0.62, scale * 0.42, scale * 0.25);
+      ctx.fillRect(scale * 0.42, scale * 0.37, scale * 0.42, scale * 0.25);
+      ctx.fillRect(-scale * 0.84, -scale * 0.65, scale * 0.46, scale * 0.27);
+      ctx.fillRect(-scale * 0.84, scale * 0.38, scale * 0.46, scale * 0.27);
+      // Wings
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(scale * 0.96, -scale * 0.58, scale * 0.26, scale * 1.16);
+      ctx.fillRect(-scale * 1.12, -scale * 0.52, scale * 0.24, scale * 1.04);
+      // Chassis
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(scale * 1.15, 0);
+      ctx.lineTo(scale * 0.35, scale * 0.26);
+      ctx.lineTo(scale * 0.15, scale * 0.44);
+      ctx.lineTo(-scale * 0.62, scale * 0.40);
+      ctx.lineTo(-scale * 0.96, scale * 0.14);
+      ctx.lineTo(-scale * 0.96, -scale * 0.14);
+      ctx.lineTo(-scale * 0.62, -scale * 0.40);
+      ctx.lineTo(scale * 0.15, -scale * 0.44);
+      ctx.lineTo(scale * 0.35, -scale * 0.26);
+      ctx.closePath();
+      ctx.fill();
+      // Cockpit + helmet
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(-scale * 0.32, -scale * 0.14, scale * 0.48, scale * 0.28);
+      ctx.fillStyle = "#FACC15";
+      ctx.beginPath(); ctx.arc(-scale * 0.06, 0, scale * 0.13, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLidarRays(ctx, x, y, ang, rays, rayAngles, maxDist) {
+      if (!rays) return;
+      for (let i = 0; i < rays.length; i++) {
+        const d = rays[i], len = d * maxDist;
+        const a = ang + rayAngles[i];
+        const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+        const col = d < 0.22 ? "rgba(239,68,68,0.85)" : (d < 0.48 ? "rgba(250,204,21,0.75)" : "rgba(34,197,94,0.65)");
+        ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 2. MODE JEU (EXACT VIDEO CIRCUIT + AUTO-RESET ON CRASH)
+    // =========================================================================
+    const playCanvas = document.getElementById("play-canvas");
+    const pctx = playCanvas.getContext("2d");
+    let videoTrack = null, videoChampBrain = null;
+    let playMode = "versus", playFrame = 0, playWaiting = true;
+    let pHuman = null, pAI = null, pParticles = [], bestHumanLap = null, crashTimer = null;
     const keys = { up: false, down: false, left: false, right: false };
 
     window.addEventListener("keydown", (e) => {
+      if (activeView !== "play") return;
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
-      if (e.code === "ArrowUp" || e.code === "KeyW") { keys.up = true; startIfWaiting(); }
+      if (e.code === "ArrowUp" || e.code === "KeyW") { keys.up = true; playWaiting = false; }
       if (e.code === "ArrowDown" || e.code === "KeyS") keys.down = true;
-      if (e.code === "ArrowLeft" || e.code === "KeyA") { keys.left = true; startIfWaiting(); }
-      if (e.code === "ArrowRight" || e.code === "KeyD") { keys.right = true; startIfWaiting(); }
-      if (e.code === "KeyR") restartRace();
+      if (e.code === "ArrowLeft" || e.code === "KeyA") { keys.left = true; playWaiting = false; }
+      if (e.code === "ArrowRight" || e.code === "KeyD") { keys.right = true; playWaiting = false; }
+      if (e.code === "KeyR") restartPlay();
     });
     window.addEventListener("keyup", (e) => {
       if (e.code === "ArrowUp" || e.code === "KeyW") keys.up = false;
@@ -268,415 +783,759 @@
       if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
       if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = false;
     });
-
     function bindTouch(id, prop) {
       const el = document.getElementById(id);
       if (!el) return;
-      const on = (e) => { e.preventDefault(); keys[prop] = true; startIfWaiting(); };
+      const on = (e) => { e.preventDefault(); keys[prop] = true; playWaiting = false; };
       const off = (e) => { e.preventDefault(); keys[prop] = false; };
-      el.addEventListener("touchstart", on, { passive: false });
-      el.addEventListener("touchend", off, { passive: false });
-      el.addEventListener("mousedown", on);
-      el.addEventListener("mouseup", off);
-      el.addEventListener("mouseleave", off);
+      el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off); el.addEventListener("pointerleave", off);
     }
-    bindTouch("t-left", "left");
-    bindTouch("t-right", "right");
-    bindTouch("t-brake", "down");
-    bindTouch("t-gas", "up");
+    bindTouch("t-left", "left"); bindTouch("t-right", "right"); bindTouch("t-up", "up"); bindTouch("t-down", "down");
 
-    function startIfWaiting() {
-      if (waitingStart) waitingStart = false;
+    function makePlayCar(isAI) {
+      const p0 = videoTrack.centerline[0], t0 = videoTrack.tangents[0];
+      const ang = Math.atan2(t0[1], t0[0]);
+      return { isAI, x: p0[0], y: p0[1], ang, spd: 3.2, vx: Math.cos(ang) * 3.2, vy: Math.sin(ang) * 3.2, av: 0, alive: true, finished: false, finT: null, cp: 0, rays: null, trail: [] };
     }
-
-    function buildTrackMaskAndBG() {
-      const W = track.world_w, H = track.world_h, halfW = track.half_w;
-      const cl = track.centerline;
-      const norms = track.normals;
-      const tangs = track.tangents;
-
-      // Build occupancy grid via offscreen canvas stroke (super fast in JS!)
-      const maskC = document.createElement("canvas");
-      maskC.width = W; maskC.height = H;
-      const mctx = maskC.getContext("2d");
-      mctx.fillStyle = "#000";
-      mctx.fillRect(0, 0, W, H);
-      mctx.strokeStyle = "#fff";
-      mctx.lineWidth = halfW * 2;
-      mctx.lineJoin = "round";
-      mctx.lineCap = "round";
-      mctx.beginPath();
-      cl.forEach((p, i) => i === 0 ? mctx.moveTo(p[0], p[1]) : mctx.lineTo(p[0], p[1]));
-      mctx.closePath();
-      mctx.stroke();
-      const imgData = mctx.getImageData(0, 0, W, H).data;
-      onTrackGrid = new Uint8Array(W * H);
-      for (let i = 0; i < W * H; i++) onTrackGrid[i] = imgData[i * 4] > 128 ? 1 : 0;
-
-      // Pre-bake 2.5D Night Street Circuit Background
-      bgCanvas = document.createElement("canvas");
-      bgCanvas.width = W; bgCanvas.height = H;
-      const g = bgCanvas.getContext("2d");
-      g.fillStyle = "#0b111b";
-      g.fillRect(0, 0, W, H);
-
-      // Subtle architectural grid
-      g.strokeStyle = "rgba(255,255,255,0.035)";
-      g.lineWidth = 1;
-      for (let x = 0; x < W; x += 46) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
-      for (let y = 0; y < H; y += 46) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-
-      const tracePath = () => {
-        g.beginPath();
-        cl.forEach((p, i) => i === 0 ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]));
-        g.closePath();
-      };
-
-      // Runoff + outer neon rim + asphalt
-      g.lineJoin = "round"; g.lineCap = "round";
-      tracePath(); g.strokeStyle = "#18202e"; g.lineWidth = (halfW + 16) * 2; g.stroke();
-      tracePath(); g.strokeStyle = "#3896d2"; g.lineWidth = (halfW + 4.5) * 2; g.stroke();
-      tracePath(); g.strokeStyle = "#212731"; g.lineWidth = halfW * 2; g.stroke();
-      tracePath(); g.strokeStyle = "#1b2029"; g.lineWidth = halfW * 0.85; g.stroke();
-
-      // Red & White FIA Kerbs
-      for (let i = 0; i < cl.length; i++) {
-        const j = (i + 1) % cl.length;
-        g.strokeStyle = (i % 2 === 0) ? "#e43038" : "#f2f6fc";
-        g.lineWidth = 4.5;
-        for (const sgn of [-1, 1]) {
-          const p1x = cl[i][0] + norms[i][0] * sgn * (halfW - 1.5);
-          const p1y = cl[i][1] + norms[i][1] * sgn * (halfW - 1.5);
-          const p2x = cl[j][0] + norms[j][0] * sgn * (halfW - 1.5);
-          const p2y = cl[j][1] + norms[j][1] * sgn * (halfW - 1.5);
-          g.beginPath(); g.moveTo(p1x, p1y); g.lineTo(p2x, p2y); g.stroke();
-        }
-      }
-
-      // Dashed centerline
-      g.save();
-      g.setLineDash([12, 12]);
-      tracePath(); g.strokeStyle = "rgba(255,255,255,0.12)"; g.lineWidth = 2; g.stroke();
-      g.restore();
-
-      // 2.5D Grandstands with shadow
-      for (const [x0, y0, w, h] of [[245, 1008, 250, 54], [410, 32, 225, 44]]) {
-        g.fillStyle = "rgba(3,5,10,0.65)"; g.fillRect(x0 + 8, y0 + 10, w, h);
-        g.fillStyle = "#1c2638"; g.fillRect(x0, y0, w, h);
-        g.strokeStyle = "#526a8e"; g.lineWidth = 2; g.strokeRect(x0, y0, w, h);
-        g.strokeStyle = "rgba(250,204,21,0.45)"; g.lineWidth = 2;
-        for (let ry = y0 + 10; ry < y0 + h - 6; ry += 10) {
-          g.beginPath(); g.moveTo(x0 + 10, ry); g.lineTo(x0 + w - 10, ry); g.stroke();
-        }
-      }
-
-      // Checkered Start/Finish Line
-      const p0 = cl[0], n0 = norms[0], t0 = tangs[0];
-      const sq = 7;
-      for (let k = -Math.floor(halfW / sq); k <= Math.floor(halfW / sq); k++) {
-        for (const rOff of [-1, 0]) {
-          const cx = p0[0] + n0[0] * k * sq + t0[0] * rOff * sq;
-          const cy = p0[1] + n0[1] * k * sq + t0[1] * rOff * sq;
-          g.fillStyle = ((k + rOff) % 2 === 0) ? "#f8fafc" : "#0f141c";
-          g.fillRect(cx - sq / 2, cy - sq / 2, sq, sq);
-        }
-      }
-
-      // Soft floodlight glow pools
-      for (const [lx, ly, lr, c] of [
-        [360, 940, 170, "rgba(255,225,165,0.14)"],
-        [785, 810, 150, "rgba(56,189,248,0.12)"],
-        [775, 250, 150, "rgba(56,189,248,0.12)"],
-        [260, 180, 150, "rgba(255,215,150,0.12)"],
-      ]) {
-        const rad = g.createRadialGradient(lx, ly, 10, lx, ly, lr);
-        rad.addColorStop(0, c); rad.addColorStop(1, "rgba(0,0,0,0)");
-        g.fillStyle = rad; g.beginPath(); g.arc(lx, ly, lr, 0, Math.PI * 2); g.fill();
-      }
+    function setPlayMode(m) {
+      playMode = m;
+      ["versus", "ai", "solo"].forEach(k => document.getElementById("pm-" + k).classList.toggle("active-mode", k === m));
+      restartPlay();
     }
-
-    function isOnTrack(x, y) {
-      const ix = Math.round(x), iy = Math.round(y);
-      if (ix < 0 || ix >= track.world_w || iy < 0 || iy >= track.world_h) return false;
-      return onTrackGrid[iy * track.world_w + ix] === 1;
+    function restartPlay() {
+      if (crashTimer) { clearTimeout(crashTimer); crashTimer = null; }
+      if (!videoTrack) return;
+      playFrame = 0; pParticles = [];
+      pHuman = (playMode === "versus" || playMode === "solo") ? makePlayCar(false) : null;
+      pAI = (playMode === "versus" || playMode === "ai") ? makePlayCar(true) : null;
+      playWaiting = (playMode !== "ai");
+      document.getElementById("play-verdict").innerHTML = playWaiting
+        ? "Appuie sur <strong>↑ / W</strong> (ou <strong>GAZ</strong>) pour partir !"
+        : "Le Champion IA (Gen 75) s'élance sur le circuit…";
     }
-
-    function castRays(car) {
-      const out = [];
-      for (const ra of RAY_ANGLES) {
-        const a = car.ang + ra;
-        const ca = Math.cos(a), sa = Math.sin(a);
-        let d = MAX_RAY_DIST;
-        for (let step = 4; step <= MAX_RAY_DIST; step += 4) {
-          if (!isOnTrack(car.x + ca * step, car.y + sa * step)) { d = step; break; }
-        }
-        out.push(d / MAX_RAY_DIST);
-      }
-      return out;
-    }
-
-    function aiForward(brain, obs) {
-      const h = new Array(16);
-      for (let j = 0; j < 16; j++) {
+    function forwardMLP(obs, brain) {
+      const hLen = brain.b1.length, oLen = brain.b2.length;
+      const h = new Float32Array(hLen);
+      for (let j = 0; j < hLen; j++) {
         let s = brain.b1[j];
-        for (let i = 0; i < 9; i++) s += obs[i] * brain.W1[i][j];
+        for (let i = 0; i < obs.length; i++) s += obs[i] * brain.W1[i][j];
         h[j] = Math.tanh(s);
       }
-      const out = [0, 0];
-      for (let k = 0; k < 2; k++) {
+      const out = new Float32Array(oLen);
+      for (let k = 0; k < oLen; k++) {
         let s = brain.b2[k];
-        for (let j = 0; j < 16; j++) s += h[j] * brain.W2[j][k];
+        for (let j = 0; j < hLen; j++) s += h[j] * brain.W2[j][k];
         out[k] = Math.tanh(s);
       }
       return out;
     }
-
-    function makeCar(isAI) {
-      const p0 = track.centerline[0], t0 = track.tangents[0];
-      const ang = Math.atan2(t0[1], t0[0]);
-      return {
-        isAI,
-        x: p0[0], y: p0[1], ang,
-        spd: 3.2,
-        vx: Math.cos(ang) * 3.2,
-        vy: Math.sin(ang) * 3.2,
-        angVel: 0,
-        thr: 0,
-        alive: true,
-        finished: false,
-        finishTime: null,
-        cpIdx: 0,
-        rays: null,
-        trail: [],
-      };
-    }
-
-    function setMode(m) {
-      mode = m;
-      ["versus", "ai", "solo"].forEach(k => document.getElementById("m-" + k).classList.toggle("active", k === m));
-      restartRace();
-    }
-
-    function restartRace() {
-      if (!track) return;
-      raceFrame = 0;
-      particles = [];
-      human = (mode === "versus" || mode === "solo") ? makeCar(false) : null;
-      ai = (mode === "versus" || mode === "ai") ? makeCar(true) : null;
-      waitingStart = (mode !== "ai");
-      document.getElementById("verdict-box").innerHTML = waitingStart
-        ? "Appuie sur <strong>↑ / W</strong> (ou <strong>GAZ</strong>) pour partir !"
-        : "Le Champion IA (Gen 75) s'élance sur le circuit…";
-    }
-
-    function stepCar(car, steer, throttle) {
+    function stepPlayCar(car, steer, thr) {
       if (!car.alive || car.finished) return;
-      car.thr = throttle;
-      const turnRate = 0.115 * (1.0 - 0.36 * (car.spd / MAX_SPD));
-      const dAng = steer * turnRate;
-      car.angVel = dAng;
-      car.ang += dAng;
-
-      const accel = throttle >= 0 ? throttle * 0.36 : throttle * 0.52;
+      const tr = 0.115 * (1.0 - 0.36 * (car.spd / MAX_SPD));
+      car.av = steer * tr; car.ang += car.av;
+      const acc = thr >= 0 ? thr * 0.36 : thr * 0.52;
       const drag = 0.014 * car.spd + 0.09 * Math.abs(steer) * (car.spd / MAX_SPD);
-      car.spd = Math.max(MIN_SPD, Math.min(MAX_SPD, car.spd + accel - drag));
-
+      car.spd = Math.max(MIN_SPD, Math.min(MAX_SPD, car.spd + acc - drag));
       const grip = Math.max(0.32, Math.min(0.70, 0.68 - 0.32 * (car.spd / MAX_SPD)));
       car.vx = (1 - grip) * car.vx + grip * Math.cos(car.ang) * car.spd;
       car.vy = (1 - grip) * car.vy + grip * Math.sin(car.ang) * car.spd;
-      car.x += car.vx;
-      car.y += car.vy;
-
+      car.x += car.vx; car.y += car.vy;
       car.trail.push([car.x, car.y]);
-      if (car.trail.length > 75) car.trail.shift();
+      if (car.trail.length > 45) car.trail.shift();
 
-      if (Math.abs(steer) > 0.55 && car.spd > 6.5 && raceFrame % 2 === 0) {
-        particles.push({ x: car.x - Math.cos(car.ang) * 11, y: car.y - Math.sin(car.ang) * 11, vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, life: 16, max: 16, col: "200,215,235", r: 4.5 });
-      }
-
-      if (!isOnTrack(car.x, car.y)) {
+      if (!isOnGrid(videoTrack.occ, car.x, car.y)) {
         car.alive = false;
-        for (let i = 0; i < 18; i++) {
-          const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
-          particles.push({ x: car.x, y: car.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 18, max: 18, col: i % 2 ? "255,190,60" : "239,68,68", r: 3.8 });
+        for (let i = 0; i < 16; i++) {
+          const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+          pParticles.push({ x: car.x, y: car.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 18 });
         }
-        updateVerdict();
+        if (!car.isAI) {
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--red);">Crash dans le mur !</strong> Réinitialisation automatique…`;
+          if (!crashTimer) crashTimer = setTimeout(() => { crashTimer = null; restartPlay(); }, 750);
+        }
         return;
       }
-
-      const cl = track.centerline;
-      const nCp = cl.length;
-      const thr2 = (track.half_w * 1.15) ** 2;
+      const cl = videoTrack.centerline, nCp = cl.length, thr2 = (videoTrack.half_w * 1.15) ** 2;
       for (let k = 1; k <= 6; k++) {
-        const cand = (car.cpIdx + k) % nCp;
+        const cand = (car.cp + k) % nCp;
         const dx = car.x - cl[cand][0], dy = car.y - cl[cand][1];
-        if (dx * dx + dy * dy <= thr2) {
-          car.cpIdx += k;
-          break;
-        }
+        if (dx * dx + dy * dy <= thr2) { car.cp += k; break; }
       }
-      if (car.cpIdx >= nCp) {
-        car.finished = true;
-        car.finishTime = raceFrame / 30.0;
-        if (!car.isAI && (bestHumanLap === null || car.finishTime < bestHumanLap)) {
-          bestHumanLap = car.finishTime;
-          document.getElementById("k-best").textContent = bestHumanLap.toFixed(2) + " s";
-        }
-        updateVerdict();
-      }
-    }
-
-    function updateVerdict() {
-      const box = document.getElementById("verdict-box");
-      if (mode === "versus" && human && ai) {
-        if (!human.alive) {
-          box.innerHTML = `<strong style="color:var(--red);">Crash dans le mur !</strong> L'IA continue sans trembler… Appuie sur <strong>R</strong> pour retenter.`;
-        } else if (human.finished && ai.finished) {
-          const diff = human.finishTime - ai.finishTime;
-          if (diff < 0) {
-            box.innerHTML = `<strong style="color:var(--green);">INCROYABLE ! Tu as battu l'IA de ${Math.abs(diff).toFixed(2)} s !</strong> (${human.finishTime.toFixed(2)} s vs ${ai.finishTime.toFixed(2)} s)`;
-          } else {
-            box.innerHTML = `<strong style="color:var(--gold);">L'IA te met +${diff.toFixed(2)} s !</strong> (${human.finishTime.toFixed(2)} s vs ${ai.finishTime.toFixed(2)} s). Retente (R) !`;
+      if (car.cp >= nCp) {
+        car.finished = true; car.finT = playFrame / 30.0;
+        if (!car.isAI) {
+          if (bestHumanLap === null || car.finT < bestHumanLap) {
+            bestHumanLap = car.finT;
+            document.getElementById("pk-best").textContent = bestHumanLap.toFixed(2) + " s";
           }
-        } else if (human.finished) {
-          box.innerHTML = `<strong style="color:var(--green);">Ligne franchie en ${human.finishTime.toFixed(2)} s !</strong> Tu as devancé l'IA !`;
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--green);">Tour bouclé en ${car.finT.toFixed(2)} s !</strong> (Record IA : 10.63 s)`;
+        } else if (playMode === "ai") {
+          document.getElementById("play-verdict").innerHTML = `<strong style="color:var(--amber);">Champion IA : ${car.finT.toFixed(2)} s !</strong> Passe en mode « Toi vs IA » pour le défier.`;
         }
-      } else if (mode === "solo" && human) {
-        if (!human.alive) box.innerHTML = `<strong style="color:var(--red);">Crash !</strong> Appuie sur <strong>R</strong> pour relancer.`;
-        else if (human.finished) box.innerHTML = `<strong style="color:var(--green);">Tour terminé en ${human.finishTime.toFixed(2)} s !</strong> (Record IA : 10.63 s)`;
-      } else if (mode === "ai" && ai && ai.finished) {
-        box.innerHTML = `<strong style="color:var(--gold);">Champion IA : ${ai.finishTime.toFixed(2)} s !</strong> Passe en mode « Toi vs IA » pour essayer de le battre.`;
       }
     }
 
-    function draw25DCar(car) {
-      if (!car.alive) return;
-      const isAI = car.isAI;
-      const ca = Math.cos(car.ang), sa = Math.sin(car.ang);
-      const nx = -sa, ny = ca;
-      const L = 15, Wc = 6.8;
-
-      // Trail
-      if (car.trail.length > 2) {
-        for (let i = 1; i < car.trail.length; i++) {
-          ctx.strokeStyle = isAI ? `rgba(250,204,21,${0.55 * i / car.trail.length})` : `rgba(56,189,248,${0.55 * i / car.trail.length})`;
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(car.trail[i - 1][0], car.trail[i - 1][1]);
-          ctx.lineTo(car.trail[i][0], car.trail[i][1]);
-          ctx.stroke();
-        }
-      }
-
-      // Subtle headlight cone
-      ctx.fillStyle = "rgba(255,248,215,0.12)";
-      ctx.beginPath();
-      ctx.moveTo(car.x + ca * 11 + nx * 3, car.y + sa * 11 + ny * 3);
-      ctx.lineTo(car.x + ca * 38 + nx * 11, car.y + sa * 38 + ny * 11);
-      ctx.lineTo(car.x + ca * 38 - nx * 11, car.y + sa * 38 - ny * 11);
-      ctx.lineTo(car.x + ca * 11 - nx * 3, car.y + sa * 11 - ny * 3);
-      ctx.closePath(); ctx.fill();
-
-      // LiDAR rays on AI
-      if (isAI && car.rays) {
-        car.rays.forEach((rn, idx) => {
-          const d = rn * MAX_RAY_DIST;
-          const a = car.ang + RAY_ANGLES[idx];
-          ctx.strokeStyle = rn < 0.28 ? "rgba(239,68,68,0.65)" : (rn < 0.55 ? "rgba(250,204,21,0.5)" : "rgba(56,189,248,0.4)");
-          ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(car.x + Math.cos(a) * d, car.y + Math.sin(a) * d); ctx.stroke();
-        });
-      }
-
-      ctx.save();
-      // 2.5D Shadow
-      ctx.translate(car.x + 4.5, car.y + 5.5);
-      ctx.rotate(car.ang);
-      ctx.fillStyle = "rgba(4,7,12,0.68)";
-      ctx.beginPath(); ctx.moveTo(L, 0); ctx.lineTo(4, Wc + 1); ctx.lineTo(-L, Wc + 1); ctx.lineTo(-L, -(Wc + 1)); ctx.lineTo(4, -(Wc + 1)); ctx.closePath(); ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      ctx.translate(car.x, car.y);
-      ctx.rotate(car.ang);
-      // 4 Tires
-      ctx.fillStyle = "#10141a";
-      for (const [tx, ty] of [[L * 0.48, Wc + 1.2], [L * 0.48, -(Wc + 1.2)], [-L * 0.58, Wc + 1.4], [-L * 0.58, -(Wc + 1.4)]]) {
-        ctx.beginPath(); ctx.arc(tx, ty, 3.2, 0, Math.PI * 2); ctx.fill();
-      }
-      // Front wing
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillRect(L * 0.78, -(Wc + 2.2), 3, (Wc + 2.2) * 2);
-      // Sculpted body
-      ctx.fillStyle = isAI ? "#facc15" : "#38bdf8";
-      ctx.strokeStyle = "#0a0e16"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(L, 0); ctx.lineTo(4, Wc); ctx.lineTo(-L, Wc); ctx.lineTo(-L, -Wc); ctx.lineTo(4, -Wc); ctx.closePath();
-      ctx.fill(); ctx.stroke();
-      // Metallic 3D highlight ridge
-      ctx.strokeStyle = isAI ? "rgba(255,245,180,0.9)" : "rgba(186,230,253,0.9)";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.moveTo(L * 0.75, 0); ctx.lineTo(-L * 0.75, 0); ctx.stroke();
-      // Cockpit + helmet
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-1.5, 0, 3.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(-1.0, 0, 2.0, 0, Math.PI * 2); ctx.fill();
-      // Rear wing + brake light
-      ctx.fillStyle = car.thr < 0.05 ? "#ef4444" : "#cbd5e1";
-      ctx.fillRect(-L - 2.2, -(Wc + 1.8), 3.5, (Wc + 1.8) * 2);
-      ctx.restore();
-    }
-
-    let lastTick = 0;
-    function loop(ts) {
-      requestAnimationFrame(loop);
-      if (!track || !bgCanvas) return;
-      if (ts - lastTick < 31) return; // lock physics to exact 30 FPS (matches training!)
-      lastTick = ts;
-
-      if (!waitingStart) {
-        raceFrame++;
-        if (human && human.alive && !human.finished) {
+    function tickPlay() {
+      if (!videoTrack) return;
+      if (!playWaiting) {
+        playFrame++;
+        if (pHuman && pHuman.alive && !pHuman.finished) {
           const st = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-          const th = keys.up ? 1.0 : (keys.down ? -1.0 : -0.15);
-          stepCar(human, st, th);
+          const th = keys.up ? 1 : (keys.down ? -1 : -0.1);
+          stepPlayCar(pHuman, st, th);
         }
-        if (ai && ai.alive && !ai.finished && champBrain) {
-          ai.rays = castRays(ai);
-          const obs = ai.rays.concat([ai.spd / MAX_SPD, Math.max(-1, Math.min(1, ai.angVel / 0.14))]);
-          const [st, th] = aiForward(champBrain, obs);
-          stepCar(ai, st, th);
+        if (pAI && pAI.alive && !pAI.finished && videoChampBrain) {
+          pAI.rays = castRays(videoTrack.occ, pAI.x, pAI.y, pAI.ang, PLAY_RAY_ANGLES, MAX_RAY_PLAY);
+          const obs = new Float32Array(9);
+          for (let i = 0; i < 7; i++) obs[i] = pAI.rays[i];
+          obs[7] = pAI.spd / MAX_SPD; obs[8] = Math.max(-1, Math.min(1, pAI.av / 0.14));
+          const act = forwardMLP(obs, videoChampBrain);
+          stepPlayCar(pAI, act[0], act[1]);
         }
       }
-
-      // Particles
-      particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= 0.92; p.vy *= 0.92; p.life--; });
-      particles = particles.filter(p => p.life > 0);
-
-      // Render
-      ctx.drawImage(bgCanvas, 0, 0);
-      for (const p of particles) {
-        ctx.fillStyle = `rgba(${p.col},${p.life / p.max})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (p.life / p.max), 0, Math.PI * 2); ctx.fill();
+      // Draw
+      pctx.drawImage(videoTrack.bgCanvas, 0, 0);
+      const drawTrail = (car, col) => {
+        if (!car || car.trail.length < 2) return;
+        pctx.strokeStyle = col; pctx.lineWidth = 4; pctx.beginPath();
+        car.trail.forEach((pt, idx) => idx === 0 ? pctx.moveTo(pt[0], pt[1]) : pctx.lineTo(pt[0], pt[1]));
+        pctx.stroke();
+      };
+      if (pAI && pAI.alive) {
+        drawTrail(pAI, "rgba(250,204,21,0.55)");
+        if (document.getElementById("play-lidar").checked) drawLidarRays(pctx, pAI.x, pAI.y, pAI.ang, pAI.rays, PLAY_RAY_ANGLES, MAX_RAY_PLAY);
+        drawF1Car(pctx, pAI.x, pAI.y, pAI.ang, "#FACC15", 1.0, 14);
       }
-      if (ai) draw25DCar(ai);
-      if (human) draw25DCar(human);
-
-      // Live KPIs
-      const curT = (raceFrame / 30.0).toFixed(2) + " s";
-      document.getElementById("k-h-time").textContent = human ? (human.finishTime ? human.finishTime.toFixed(2) + " s" : curT) : "—";
-      document.getElementById("k-a-time").textContent = ai ? (ai.finishTime ? ai.finishTime.toFixed(2) + " s" : curT) : "—";
-      const sp = human ? human.spd : (ai ? ai.spd : 0);
-      document.getElementById("k-spd").textContent = Math.round(sp * 27.5) + " km/h";
+      if (pHuman && pHuman.alive) {
+        drawTrail(pHuman, "rgba(0,240,255,0.65)");
+        drawF1Car(pctx, pHuman.x, pHuman.y, pHuman.ang, "#00F0FF", 1.0, 14);
+      }
+      for (let i = pParticles.length - 1; i >= 0; i--) {
+        const pt = pParticles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+        pctx.fillStyle = `rgba(255,160,40,${pt.life / 18})`;
+        pctx.beginPath(); pctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); pctx.fill();
+        if (pt.life <= 0) pParticles.splice(i, 1);
+      }
+      const refCar = pHuman || pAI;
+      document.getElementById("pk-time").textContent = (playFrame / 30.0).toFixed(2) + " s";
+      document.getElementById("pk-spd").textContent = refCar ? Math.round((refCar.spd / MAX_SPD) * 326) + " km/h" : "0 km/h";
     }
 
-    async function init() {
-      const [trRes, brRes] = await Promise.all([fetch("./f1_track.json"), fetch("./f1_champion_brain.json")]);
-      track = await trRes.json();
-      champBrain = await brRes.json();
-      buildTrackMaskAndBG();
-      restartRace();
-      requestAnimationFrame(loop);
+    // =========================================================================
+    // 3. MODE STUDIO IA — GA (10->24->2) & DOUBLE DQN (10->64->64->9) ON RANDOM TRACKS
+    // =========================================================================
+    const stCanvas = document.getElementById("studio-canvas");
+    const sctx = stCanvas.getContext("2d");
+    const chCanvas = document.getElementById("st-chart");
+    const cctx = chCanvas.getContext("2d");
+
+    const DQN_ACTIONS = [
+      [-1.0, 1.0], [-0.45, 1.0], [0.0, 1.0], [0.45, 1.0], [1.0, 1.0],
+      [-1.0, -0.8], [0.0, -0.8], [1.0, -0.8], [0.0, 0.0],
+    ];
+
+    let stRunning = false, stAlgo = "ga", stSpeed = 1, stEnv = "random";
+    let studioTrack = null, stTrackSeed = 1001;
+    let stHistoryCurve = []; // [{x, best, mean}]
+    let stBestOverallPct = 0, stLastBenchStr = "—";
+
+    // GA State
+    let gaGen = 1, gaPop = [], gaCars = [], gaBestBrain = null, gaStep = 0;
+
+    // DQN State
+    let dqnEp = 1, dqnNet = null, dqnTarget = null, dqnCar = null, dqnBuf = [], dqnEps = 0.75, dqnAdam = null;
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
     }
-    init();
+
+    function createGABrain() {
+      const W1 = Array.from({ length: 18 }, () => Array.from({ length: 24 }, () => randn() * 0.42));
+      const b1 = new Array(24).fill(0);
+      const W2 = Array.from({ length: 24 }, () => Array.from({ length: 2 }, () => randn() * 0.5));
+      const b2 = new Array(2).fill(0);
+      return { method: "ga_f1_generalist_vision", inputs: 18, W1, b1, W2, b2 };
+    }
+    function cloneGABrain(b) {
+      return { method: b.method, inputs: 18, W1: b.W1.map(r => r.slice()), b1: b.b1.slice(), W2: b.W2.map(r => r.slice()), b2: b.b2.slice() };
+    }
+    function mutateGABrain(b, rate, std) {
+      const mut = (arr) => { for (let i = 0; i < arr.length; i++) if (Math.random() < rate) arr[i] += randn() * std; };
+      b.W1.forEach(mut); mut(b.b1); b.W2.forEach(mut); mut(b.b2);
+      return b;
+    }
+    function crossoverGABrain(a, b) {
+      const c = cloneGABrain(a);
+      for (let i = 0; i < 18; i++) for (let j = 0; j < 24; j++) if (Math.random() < 0.5) c.W1[i][j] = b.W1[i][j];
+      for (let j = 0; j < 24; j++) if (Math.random() < 0.5) c.b1[j] = b.b1[j];
+      for (let j = 0; j < 24; j++) for (let k = 0; k < 2; k++) if (Math.random() < 0.5) c.W2[j][k] = b.W2[j][k];
+      for (let k = 0; k < 2; k++) if (Math.random() < 0.5) c.b2[k] = b.b2[k];
+      return c;
+    }
+
+    // Minimalist Fast JS Double DQN (18 -> 64 -> 64 -> 9) with Adam + Polyak Target
+    function createDQNNet() {
+      const mkL = (ni, no) => ({
+        ni, no,
+        W: Float32Array.from({ length: ni * no }, () => randn() * Math.sqrt(2.0 / ni)),
+        b: new Float32Array(no),
+      });
+      return { l1: mkL(18, 64), l2: mkL(64, 64), l3: mkL(64, 9) };
+    }
+    function cloneDQNNet(n) {
+      const cp = (l) => ({ ni: l.ni, no: l.no, W: new Float32Array(l.W), b: new Float32Array(l.b) });
+      return { l1: cp(n.l1), l2: cp(n.l2), l3: cp(n.l3) };
+    }
+    function createAdamState(n) {
+      const mk = (l) => ({ mW: new Float32Array(l.W.length), vW: new Float32Array(l.W.length), mb: new Float32Array(l.b.length), vb: new Float32Array(l.b.length) });
+      return { t: 0, l1: mk(n.l1), l2: mk(n.l2), l3: mk(n.l3) };
+    }
+    function dqnForward(net, obs) {
+      const h1 = new Float32Array(64), h2 = new Float32Array(64), q = new Float32Array(9);
+      for (let j = 0; j < 64; j++) {
+        let s = net.l1.b[j];
+        for (let i = 0; i < 18; i++) s += obs[i] * net.l1.W[i * 64 + j];
+        h1[j] = s > 0 ? s : 0;
+      }
+      for (let j = 0; j < 64; j++) {
+        let s = net.l2.b[j];
+        for (let i = 0; i < 64; i++) s += h1[i] * net.l2.W[i * 64 + j];
+        h2[j] = s > 0 ? s : 0;
+      }
+      for (let k = 0; k < 9; k++) {
+        let s = net.l3.b[k];
+        for (let j = 0; j < 64; j++) s += h2[j] * net.l3.W[j * 9 + k];
+        q[k] = s;
+      }
+      return { h1, h2, q };
+    }
+    function argmax(arr) {
+      let bi = 0, bv = arr[0];
+      for (let i = 1; i < arr.length; i++) if (arr[i] > bv) { bv = arr[i]; bi = i; }
+      return bi;
+    }
+    function dqnTrainStep() {
+      if (dqnBuf.length < 128) return;
+      const B = 32;
+      const lr = parseFloat(document.getElementById("r-lr").value);
+      const gamma = parseFloat(document.getElementById("r-gamma").value);
+      const tau = parseFloat(document.getElementById("r-tau").value);
+
+      const gW1 = new Float32Array(18 * 64), gb1 = new Float32Array(64);
+      const gW2 = new Float32Array(64 * 64), gb2 = new Float32Array(64);
+      const gW3 = new Float32Array(64 * 9), gb3 = new Float32Array(9);
+
+      for (let bi = 0; bi < B; bi++) {
+        const tr = dqnBuf[(Math.random() * dqnBuf.length) | 0];
+        const f = dqnForward(dqnNet, tr.s);
+        let y = tr.r;
+        if (!tr.done) {
+          const na = argmax(dqnForward(dqnNet, tr.ns).q);
+          y += gamma * dqnForward(dqnTarget, tr.ns).q[na];
+        }
+        const diff = f.q[tr.a] - y;
+        // Huber derivative
+        const dQ = Math.max(-1.0, Math.min(1.0, diff)) / B;
+
+        gb3[tr.a] += dQ;
+        const dh2 = new Float32Array(64);
+        for (let j = 0; j < 64; j++) {
+          gW3[j * 9 + tr.a] += dQ * f.h2[j];
+          if (f.h2[j] > 0) dh2[j] = dQ * dqnNet.l3.W[j * 9 + tr.a];
+        }
+        const dh1 = new Float32Array(64);
+        for (let j = 0; j < 64; j++) {
+          if (dh2[j] === 0) continue;
+          gb2[j] += dh2[j];
+          for (let i = 0; i < 64; i++) {
+            gW2[i * 64 + j] += dh2[j] * f.h1[i];
+            if (f.h1[i] > 0) dh1[i] += dh2[j] * dqnNet.l2.W[i * 64 + j];
+          }
+        }
+        for (let j = 0; j < 64; j++) {
+          if (dh1[j] === 0) continue;
+          gb1[j] += dh1[j];
+          for (let i = 0; i < 18; i++) gW1[i * 64 + j] += dh1[j] * tr.s[i];
+        }
+      }
+      dqnAdam.t++;
+      const bc1 = 1 - Math.pow(0.9, dqnAdam.t), bc2 = 1 - Math.pow(0.999, dqnAdam.t);
+      const upd = (l, st, gW, gb) => {
+        for (let i = 0; i < l.W.length; i++) {
+          const g = Math.max(-5, Math.min(5, gW[i]));
+          st.mW[i] = 0.9 * st.mW[i] + 0.1 * g;
+          st.vW[i] = 0.999 * st.vW[i] + 0.001 * g * g;
+          l.W[i] -= lr * (st.mW[i] / bc1) / (Math.sqrt(st.vW[i] / bc2) + 1e-8);
+        }
+        for (let i = 0; i < l.b.length; i++) {
+          const g = Math.max(-5, Math.min(5, gb[i]));
+          st.mb[i] = 0.9 * st.mb[i] + 0.1 * g;
+          st.vb[i] = 0.999 * st.vb[i] + 0.001 * g * g;
+          l.b[i] -= lr * (st.mb[i] / bc1) / (Math.sqrt(st.vb[i] / bc2) + 1e-8);
+        }
+      };
+      upd(dqnNet.l1, dqnAdam.l1, gW1, gb1);
+      upd(dqnNet.l2, dqnAdam.l2, gW2, gb2);
+      upd(dqnNet.l3, dqnAdam.l3, gW3, gb3);
+      // Polyak soft target update
+      const poly = (src, dst) => {
+        for (let i = 0; i < src.W.length; i++) dst.W[i] = (1 - tau) * dst.W[i] + tau * src.W[i];
+        for (let i = 0; i < src.b.length; i++) dst.b[i] = (1 - tau) * dst.b[i] + tau * src.b[i];
+      };
+      poly(dqnNet.l1, dqnTarget.l1); poly(dqnNet.l2, dqnTarget.l2); poly(dqnNet.l3, dqnTarget.l3);
+    }
+
+    function makeStudioCar(tr) {
+      const p0 = tr.centerline[0], t0 = tr.tangents[0];
+      const ang = Math.atan2(t0[1], t0[0]);
+      return { x: p0[0], y: p0[1], ang, spd: 3.2, vx: Math.cos(ang) * 3.2, vy: Math.sin(ang) * 3.2, alive: true, finished: false, finF: 9999, cp: 0, stall: 0, steps: 0, rays: null, prevRays: null, trail: [] };
+    }
+    function getStudioObs(car, tr, advancePrev = true) {
+      const curRays = castRays(tr.occ, car.x, car.y, car.ang, STUDIO_RAY_ANGLES, MAX_RAY_STUDIO);
+      const prev = car.prevRays || curRays;
+      const obs = new Float32Array(18);
+      for (let i = 0; i < 9; i++) {
+        obs[i] = curRays[i];
+        obs[9 + i] = prev[i];
+      }
+      if (advancePrev) car.prevRays = car.rays ? new Float32Array(car.rays) : new Float32Array(curRays);
+      car.rays = curRays;
+      return obs;
+    }
+    function stepStudioCar(car, tr, steer, thr) {
+      if (!car.alive || car.finished) return { reward: 0, done: true };
+      car.steps++;
+      car.ang += steer * 0.115 * (1.0 - 0.36 * (car.spd / MAX_SPD));
+      const acc = thr >= 0 ? thr * 0.36 : thr * 0.52;
+      const drag = 0.014 * car.spd + 0.09 * Math.abs(steer) * (car.spd / MAX_SPD);
+      car.spd = Math.max(MIN_SPD, Math.min(MAX_SPD, car.spd + acc - drag));
+      const grip = Math.max(0.32, Math.min(0.70, 0.68 - 0.32 * (car.spd / MAX_SPD)));
+      car.vx = (1 - grip) * car.vx + grip * Math.cos(car.ang) * car.spd;
+      car.vy = (1 - grip) * car.vy + grip * Math.sin(car.ang) * car.spd;
+      car.x += car.vx; car.y += car.vy;
+      if (car.trail.length < 35) car.trail.push([car.x, car.y]); else { car.trail.shift(); car.trail.push([car.x, car.y]); }
+
+      if (!isOnGrid(tr.occ, car.x, car.y)) {
+        car.alive = false; return { reward: -15.0, done: true };
+      }
+      const cl = tr.centerline, nCp = cl.length, thr2 = (tr.half_w * 1.18) ** 2;
+      const prevCp = car.cp;
+      for (let k = 1; k <= 7; k++) {
+        const cand = (car.cp + k) % nCp;
+        const dx = car.x - cl[cand][0], dy = car.y - cl[cand][1];
+        if (dx * dx + dy * dy <= thr2) { car.cp += k; break; }
+      }
+      car.stall = (car.cp > prevCp) ? 0 : car.stall + 1;
+      if (car.stall >= 65 || car.steps >= 700) {
+        car.alive = false; return { reward: -5.0, done: true };
+      }
+      if (car.cp >= nCp) {
+        car.finished = true; car.finF = car.steps; return { reward: 40.0, done: true };
+      }
+      return { reward: (car.cp - prevCp) * 1.2 + 0.08 * (car.spd / MAX_SPD), done: false };
+    }
+
+    function pickStudioTrack() {
+      const hw = parseInt(document.getElementById("r-hw").value, 10);
+      if (stEnv === "video" && videoTrack) return videoTrack;
+      stTrackSeed = (stTrackSeed + 137) % 999999;
+      return generateProceduralTrack(stTrackSeed, hw);
+    }
+    function rollNewStudioTrack() {
+      studioTrack = pickStudioTrack();
+      if (stAlgo === "ga") gaCars = gaPop.map(() => makeStudioCar(studioTrack));
+      else dqnCar = makeStudioCar(studioTrack);
+      drawStudio();
+    }
+    function initStudio() {
+      syncHP();
+      studioTrack = pickStudioTrack();
+      resetStudio();
+      renderStudioHistory();
+    }
+    function resetStudio() {
+      stRunning = false;
+      updateStudioStatusUI();
+      stHistoryCurve = []; stBestOverallPct = 0; stLastBenchStr = "—";
+      studioTrack = pickStudioTrack();
+      const popN = parseInt(document.getElementById("r-pop").value, 10);
+      gaGen = 1; gaStep = 0;
+      gaPop = Array.from({ length: popN }, () => createGABrain());
+      gaBestBrain = cloneGABrain(gaPop[0]);
+      gaCars = gaPop.map(() => makeStudioCar(studioTrack));
+
+      dqnEp = 1; dqnBuf = [];
+      dqnEps = parseFloat(document.getElementById("r-eps").value);
+      dqnNet = createDQNNet(); dqnTarget = cloneDQNNet(dqnNet); dqnAdam = createAdamState(dqnNet);
+      dqnCar = makeStudioCar(studioTrack);
+      updateStudioKPIs(); drawStudio(); drawStudioChart();
+    }
+    function toggleStudio() {
+      if (!studioTrack) initStudio();
+      stRunning = !stRunning;
+      updateStudioStatusUI();
+    }
+    function updateStudioStatusUI() {
+      const btn = document.getElementById("st-toggle");
+      btn.textContent = stRunning ? "⏸ Pause" : "▶ Démarrer l'entraînement";
+      const st = document.getElementById("st-status");
+      st.textContent = stRunning ? "EN COURS" : "EN PAUSE";
+      st.style.color = stRunning ? "var(--green)" : "var(--muted)";
+    }
+    function setStudioAlgo(algo) {
+      stAlgo = algo;
+      document.getElementById("algo-ga").className = "btn" + (algo === "ga" ? " accent" : "");
+      document.getElementById("algo-dqn").className = "btn" + (algo === "dqn" ? " purple" : "");
+      document.getElementById("hp-ga").style.display = algo === "ga" ? "block" : "none";
+      document.getElementById("hp-dqn").style.display = algo === "dqn" ? "block" : "none";
+      document.getElementById("algo-desc").innerHTML = algo === "ga"
+        ? "GA : réseau <strong>18 → 24 → 2 (tanh)</strong> · 506 paramètres · vision pure (9 LiDAR × 2 frames, 0 vitesse cachée)."
+        : "Double DQN : réseau <strong>18 → 64 → 64 → 9 (ReLU)</strong> · 5 961 paramètres · vision pure (9 LiDAR × 2 frames).";
+      document.getElementById("st-k1-lbl").textContent = algo === "ga" ? "Génération" : "Épisode DQN";
+      resetStudio();
+    }
+    function onStudioEnvChange() {
+      stEnv = document.getElementById("st-env").value;
+      rollNewStudioTrack();
+    }
+    function setStudioSpeed(sp) {
+      stSpeed = sp;
+      [1, 5, 20, 120].forEach(v => document.getElementById("sp-" + v).classList.toggle("speed-active", v === sp));
+      document.getElementById("st-speed-lbl").textContent = sp === 120 ? "TURBO" : `${sp}X`;
+    }
+    function syncHP() {
+      document.getElementById("v-pop").textContent = document.getElementById("r-pop").value;
+      document.getElementById("v-mrate").textContent = parseFloat(document.getElementById("r-mrate").value).toFixed(2);
+      document.getElementById("v-mstd").textContent = parseFloat(document.getElementById("r-mstd").value).toFixed(2);
+      document.getElementById("v-ntracks").textContent = document.getElementById("r-ntracks").value;
+      document.getElementById("v-lr").textContent = parseFloat(document.getElementById("r-lr").value).toFixed(5);
+      document.getElementById("v-gamma").textContent = parseFloat(document.getElementById("r-gamma").value).toFixed(2);
+      document.getElementById("v-eps").textContent = parseFloat(document.getElementById("r-eps").value).toFixed(2);
+      document.getElementById("v-tau").textContent = parseFloat(document.getElementById("r-tau").value).toFixed(3);
+      document.getElementById("v-hw").textContent = document.getElementById("r-hw").value + " px";
+    }
+
+    function evalBrainOnTrack(brain, tr, isDQN) {
+      const car = makeStudioCar(tr);
+      for (let f = 0; f < 700 && car.alive && !car.finished; f++) {
+        const obs = getStudioObs(car, tr);
+        let st, th;
+        if (isDQN) {
+          const a = argmax(dqnForward(brain, obs).q);
+          [st, th] = DQN_ACTIONS[a];
+        } else {
+          const o = forwardMLP(obs, brain);
+          st = o[0]; th = o[1];
+        }
+        stepStudioCar(car, tr, st, th);
+      }
+      const pct = Math.min(100, (car.cp / tr.centerline.length) * 100);
+      const fit = pct * 100 + (car.finished ? 25000 + (700 - car.finF) * 40 : 0);
+      return { pct, fit, finished: car.finished };
+    }
+
+    function finishGAGeneration() {
+      const nCp = studioTrack.centerline.length;
+      const nTracks = parseInt(document.getElementById("r-ntracks").value, 10);
+      const extraTracks = [];
+      if (stEnv === "random" && nTracks > 1) {
+        const hw = parseInt(document.getElementById("r-hw").value, 10);
+        for (let t = 1; t < nTracks; t++) {
+          stTrackSeed = (stTrackSeed + 97) % 999999;
+          extraTracks.push(generateProceduralTrack(stTrackSeed, hw));
+        }
+      }
+      const scored = gaPop.map((b, i) => {
+        const c = gaCars[i];
+        let pct = Math.min(100, (c.cp / nCp) * 100);
+        let fit = pct * 100 + (c.finished ? 25000 + (700 - c.finF) * 40 : 0);
+        for (const et of extraTracks) {
+          const r = evalBrainOnTrack(b, et, false);
+          pct += r.pct; fit += r.fit;
+        }
+        pct /= (1 + extraTracks.length); fit /= (1 + extraTracks.length);
+        return { i, pct, fit };
+      });
+      scored.sort((a, b) => b.fit - a.fit);
+      const bestPct = scored[0].pct;
+      const meanPct = scored.reduce((s, x) => s + x.pct, 0) / scored.length;
+      if (bestPct >= stBestOverallPct) {
+        stBestOverallPct = bestPct;
+        gaBestBrain = cloneGABrain(gaPop[scored[0].i]);
+      }
+      stHistoryCurve.push({ x: gaGen, best: bestPct, mean: meanPct });
+      if (stHistoryCurve.length > 200) stHistoryCurve.shift();
+
+      // Reproduce next generation
+      const popN = parseInt(document.getElementById("r-pop").value, 10);
+      const mRate = parseFloat(document.getElementById("r-mrate").value);
+      const mStd = parseFloat(document.getElementById("r-mstd").value);
+      const eliteN = Math.max(3, Math.floor(popN * 0.12));
+      const poolN = Math.max(6, Math.floor(popN * 0.30));
+      const nextPop = [];
+      for (let e = 0; e < eliteN; e++) nextPop.push(cloneGABrain(gaPop[scored[e].i]));
+      while (nextPop.length < popN) {
+        const p1 = gaPop[scored[(Math.random() * poolN) | 0].i];
+        const p2 = gaPop[scored[(Math.random() * poolN) | 0].i];
+        const child = (Math.random() < 0.55) ? cloneGABrain(p1) : crossoverGABrain(p1, p2);
+        nextPop.push(mutateGABrain(child, mRate, mStd));
+      }
+      gaPop = nextPop;
+      gaGen++;
+      if (stEnv === "random") studioTrack = pickStudioTrack();
+      gaCars = gaPop.map(() => makeStudioCar(studioTrack));
+      updateStudioKPIs();
+      drawStudioChart();
+    }
+
+    function tickStudio() {
+      if (!studioTrack) return;
+      if (stRunning) {
+        const steps = stSpeed;
+        for (let s = 0; s < steps; s++) {
+          if (stAlgo === "ga") {
+            let anyAlive = false;
+            for (let i = 0; i < gaCars.length; i++) {
+              const c = gaCars[i];
+              if (!c.alive || c.finished) continue;
+              anyAlive = true;
+              const obs = getStudioObs(c, studioTrack);
+              const out = forwardMLP(obs, gaPop[i]);
+              stepStudioCar(c, studioTrack, out[0], out[1]);
+            }
+            if (!anyAlive) finishGAGeneration();
+          } else {
+            const obs = getStudioObs(dqnCar, studioTrack);
+            const a = (Math.random() < dqnEps) ? ((Math.random() * 9) | 0) : argmax(dqnForward(dqnNet, obs).q);
+            const [st, th] = DQN_ACTIONS[a];
+            const res = stepStudioCar(dqnCar, studioTrack, st, th);
+            const nobs = getStudioObs(dqnCar, studioTrack, false);
+            dqnBuf.push({ s: obs, a, r: res.reward, ns: nobs, done: res.done });
+            if (dqnBuf.length > 25000) dqnBuf.shift();
+            if (dqnCar.steps % 2 === 0) dqnTrainStep();
+            if (res.done) {
+              const pct = Math.min(100, (dqnCar.cp / studioTrack.centerline.length) * 100);
+              if (pct > stBestOverallPct) stBestOverallPct = pct;
+              const lastMean = stHistoryCurve.length ? (stHistoryCurve[stHistoryCurve.length - 1].mean * 0.9 + pct * 0.1) : pct;
+              stHistoryCurve.push({ x: dqnEp, best: stBestOverallPct, mean: lastMean });
+              if (stHistoryCurve.length > 300) stHistoryCurve.shift();
+              dqnEp++;
+              dqnEps = Math.max(0.05, dqnEps * 0.992);
+              if (stEnv === "random") studioTrack = pickStudioTrack();
+              dqnCar = makeStudioCar(studioTrack);
+              updateStudioKPIs();
+              drawStudioChart();
+            }
+          }
+        }
+      }
+      drawStudio();
+    }
+
+    function updateStudioKPIs() {
+      document.getElementById("st-k1").textContent = stAlgo === "ga" ? gaGen : dqnEp;
+      document.getElementById("st-k2").textContent = stBestOverallPct.toFixed(1) + "%";
+    }
+
+    function drawStudio() {
+      if (!studioTrack) return;
+      sctx.drawImage(studioTrack.bgCanvas, 0, 0);
+      const showLidar = document.getElementById("st-lidar").checked;
+      const showGhosts = document.getElementById("st-ghosts").checked;
+
+      if (stAlgo === "ga") {
+        let leadIdx = 0, bestCp = -1;
+        for (let i = 0; i < gaCars.length; i++) {
+          if (gaCars[i].alive && gaCars[i].cp > bestCp) { bestCp = gaCars[i].cp; leadIdx = i; }
+        }
+        if (showGhosts) {
+          for (let i = 0; i < gaCars.length; i++) {
+            if (i === leadIdx || !gaCars[i].alive) continue;
+            drawF1Car(sctx, gaCars[i].x, gaCars[i].y, gaCars[i].ang, "#94A3B8", 0.28, 12.5);
+          }
+        }
+        const L = gaCars[leadIdx];
+        if (L && L.alive) {
+          if (L.trail.length > 1) {
+            sctx.strokeStyle = "rgba(0,240,255,0.65)"; sctx.lineWidth = 4; sctx.beginPath();
+            L.trail.forEach((pt, idx) => idx === 0 ? sctx.moveTo(pt[0], pt[1]) : sctx.lineTo(pt[0], pt[1]));
+            sctx.stroke();
+          }
+          if (showLidar) drawLidarRays(sctx, L.x, L.y, L.ang, L.rays, STUDIO_RAY_ANGLES, MAX_RAY_STUDIO);
+          drawF1Car(sctx, L.x, L.y, L.ang, "#00F0FF", 1.0, 14.5);
+        }
+      } else if (dqnCar) {
+        if (dqnCar.trail.length > 1) {
+          sctx.strokeStyle = "rgba(168,85,247,0.7)"; sctx.lineWidth = 4; sctx.beginPath();
+          dqnCar.trail.forEach((pt, idx) => idx === 0 ? sctx.moveTo(pt[0], pt[1]) : sctx.lineTo(pt[0], pt[1]));
+          sctx.stroke();
+        }
+        if (showLidar) drawLidarRays(sctx, dqnCar.x, dqnCar.y, dqnCar.ang, dqnCar.rays, STUDIO_RAY_ANGLES, MAX_RAY_STUDIO);
+        drawF1Car(sctx, dqnCar.x, dqnCar.y, dqnCar.ang, "#A855F7", 1.0, 14.5);
+      }
+      // Subtle top HUD overlay on canvas
+      sctx.fillStyle = "rgba(10,12,20,0.78)";
+      sctx.fillRect(16, 16, 360, 44);
+      sctx.fillStyle = "#F8FAFC";
+      sctx.font = "bold 20px Menlo, monospace";
+      const lbl = stAlgo === "ga" ? `GA GEN ${gaGen} · ${stEnv === "random" ? "ALÉATOIRE" : "FIXE"}` : `DQN EP ${dqnEp} · eps=${dqnEps.toFixed(2)}`;
+      sctx.fillText(lbl, 28, 45);
+    }
+
+    function drawStudioChart() {
+      const W = chCanvas.width, H = chCanvas.height;
+      cctx.clearRect(0, 0, W, H);
+      cctx.fillStyle = "#f8fafc"; cctx.fillRect(0, 0, W, H);
+      // Grid lines
+      cctx.strokeStyle = "#e2e8f0"; cctx.lineWidth = 1;
+      for (let p = 0; p <= 100; p += 25) {
+        const y = H - 24 - (p / 100) * (H - 42);
+        cctx.beginPath(); cctx.moveTo(38, y); cctx.lineTo(W - 12, y); cctx.stroke();
+        cctx.fillStyle = "#64748b"; cctx.font = "11px IBM Plex Sans";
+        cctx.fillText(p + "%", 6, y + 4);
+      }
+      if (stHistoryCurve.length < 2) return;
+      const plot = (key, col, lw) => {
+        cctx.strokeStyle = col; cctx.lineWidth = lw; cctx.beginPath();
+        stHistoryCurve.forEach((pt, i) => {
+          const x = 38 + (i / (stHistoryCurve.length - 1)) * (W - 52);
+          const y = H - 24 - (Math.min(100, pt[key]) / 100) * (H - 42);
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        });
+        cctx.stroke();
+      };
+      plot("mean", "#16a34a", 2);
+      plot("best", stAlgo === "ga" ? "#0284c7" : "#7c3aed", 2.8);
+    }
+
+    function runUnseenBenchmark() {
+      const hw = parseInt(document.getElementById("r-hw").value, 10);
+      const isDQN = (stAlgo === "dqn");
+      const brain = isDQN ? dqnNet : (gaBestBrain || gaPop[0]);
+      let sumPct = 0, fins = 0;
+      for (let i = 0; i < 10; i++) {
+        const tr = generateProceduralTrack(90000 + i * 31, hw);
+        const r = evalBrainOnTrack(brain, tr, isDQN);
+        sumPct += r.pct; if (r.finished) fins++;
+      }
+      const avg = (sumPct / 10).toFixed(1);
+      stLastBenchStr = `${avg}% (${fins}/10)`;
+      document.getElementById("st-bench-msg").innerHTML =
+        `<strong>Benchmark 10 circuits inconnus :</strong> moyenne <strong style="color:var(--accent);">${avg}%</strong> · <strong style="color:var(--green);">${fins} / 10 tours complets</strong>.`;
+    }
+
+    function exportStudioChampion() {
+      let obj, fname;
+      if (stAlgo === "ga") {
+        obj = cloneGABrain(gaBestBrain || gaPop[0]);
+        fname = `f1_studio_ga_gen${gaGen}_best${Math.round(stBestOverallPct)}.json`;
+      } else {
+        obj = {
+          method: "dqn_f1_generalist_vision", inputs: 18, actions: DQN_ACTIONS,
+          l1: { W: Array.from(dqnNet.l1.W), b: Array.from(dqnNet.l1.b) },
+          l2: { W: Array.from(dqnNet.l2.W), b: Array.from(dqnNet.l2.b) },
+          l3: { W: Array.from(dqnNet.l3.W), b: Array.from(dqnNet.l3.b) },
+        };
+        fname = `f1_studio_dqn_ep${dqnEp}_best${Math.round(stBestOverallPct)}.json`;
+      }
+      const blob = new Blob([JSON.stringify(obj)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.getElementById("st-io-msg").textContent = `Téléchargé : ${fname}`;
+    }
+
+    function importStudioJSON(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.W1 && data.W2 && data.W1.length === 18) {
+            setStudioAlgo("ga");
+            gaBestBrain = cloneGABrain(data);
+            gaPop[0] = cloneGABrain(data);
+            for (let i = 1; i < gaPop.length; i++) gaPop[i] = mutateGABrain(cloneGABrain(data), 0.15, 0.14);
+            gaCars = gaPop.map(() => makeStudioCar(studioTrack));
+            document.getElementById("st-io-msg").textContent = `Importé (GA 18→24→2) : ${file.name}`;
+          } else if (data.l1 && data.l2 && data.l3 && data.l1.W.length === 18 * 64) {
+            setStudioAlgo("dqn");
+            dqnNet.l1.W.set(data.l1.W); dqnNet.l1.b.set(data.l1.b);
+            dqnNet.l2.W.set(data.l2.W); dqnNet.l2.b.set(data.l2.b);
+            dqnNet.l3.W.set(data.l3.W); dqnNet.l3.b.set(data.l3.b);
+            dqnTarget = cloneDQNNet(dqnNet);
+            document.getElementById("st-io-msg").textContent = `Importé (Double DQN 18→64→64→9) : ${file.name}`;
+          } else {
+            document.getElementById("st-io-msg").textContent = "Format JSON non reconnu (attendu : 18 entrées vision pure GA ou DQN).";
+          }
+        } catch (err) {
+          document.getElementById("st-io-msg").textContent = "Erreur JSON : " + err.message;
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    const HIST_KEY = "virgile_f1_studio_history_v1";
+    function saveStudioHistory() {
+      const list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+      list.unshift({
+        date: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        model: (stAlgo === "ga" ? "GA" : "DQN") + (stEnv === "random" ? " Aléa" : " Fixe"),
+        iter: stAlgo === "ga" ? `${gaGen} gén` : `${dqnEp} ép`,
+        best: `${stBestOverallPct.toFixed(1)}%`,
+        bench: stLastBenchStr,
+      });
+      localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 12)));
+      renderStudioHistory();
+    }
+    function clearStudioHistory() {
+      localStorage.removeItem(HIST_KEY);
+      renderStudioHistory();
+    }
+    function renderStudioHistory() {
+      const body = document.getElementById("st-hist-body");
+      const list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aucune session sauvegardée.</td></tr>`;
+        return;
+      }
+      body.innerHTML = list.map(r => `<tr><td>${r.date}</td><td><strong>${r.model}</strong></td><td>${r.iter}</td><td>${r.best}</td><td>${r.bench}</td></tr>`).join("");
+    }
+
+    // =========================================================================
+    // 4. BOOTSTRAP & MAIN LOOP
+    // =========================================================================
+    async function boot() {
+      try {
+        const [tRes, bRes] = await Promise.all([fetch("f1_track.json"), fetch("f1_champion_brain.json")]);
+        const tData = await tRes.json();
+        videoChampBrain = await bRes.json();
+        videoTrack = {
+          half_w: tData.half_w,
+          centerline: tData.centerline,
+          tangents: tData.tangents,
+          normals: tData.normals,
+          occ: buildOccupancyGrid(tData.centerline, tData.half_w),
+          bgCanvas: renderTrackLayer(tData.centerline, tData.tangents, tData.normals, tData.half_w),
+        };
+        restartPlay();
+      } catch (e) {
+        document.getElementById("play-verdict").textContent = "Impossible de charger f1_track.json (ouvre via GitHub Pages ou serveur local).";
+      }
+      if (new URLSearchParams(location.search).get("mode") === "studio") setF1View("studio");
+      setInterval(() => {
+        if (activeView === "play") tickPlay();
+        else tickStudio();
+      }, 33);
+    }
+    boot();
   </script>
 </body>
 </html>

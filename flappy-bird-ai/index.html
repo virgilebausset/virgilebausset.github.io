@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f6f3;
+      --bg: #f8fafc;
       --panel: #ffffff;
-      --panel-2: #f4f5f7;
-      --border: #d8dce2;
-      --text: #14171c;
-      --muted: #5a6270;
-      --accent: #0f3d5e;
-      --gold: #b45309;
-      --green: #15803d;
-      --purple: #5b21b6;
-      --pink: #be185d;
+      --panel-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --gold: #d97706;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --pink: #db2777;
       --danger: #dc2626;
     }
     * { box-sizing: border-box; }
@@ -29,14 +29,96 @@
       background: var(--bg);
       color: var(--text);
       font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      padding: 20px;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
     }
+    .lab-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 22px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .lab-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lab-brand { font-size: 1.02rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .game-select {
+      padding: 6px 28px 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .game-select:hover { border-color: #cbd5e1; background: #ffffff; }
+    .mode-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .mode-lbl {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+    .mode-lbl.active { color: var(--text); }
+    .mode-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background 0.18s ease;
+    }
+    .mode-switch .knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .mode-switch.is-studio { background: #0f172a; }
+    .mode-switch.is-studio .knob { transform: translateX(22px); }
+    .lab-right { display: flex; align-items: center; gap: 12px; font-size: 0.82rem; }
+    .lab-right a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .lab-right a:hover { color: var(--accent); }
     .container {
       max-width: 1260px;
       margin: 0 auto;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+    #flappy-studio-view {
+      display: none;
+      width: 100%;
+      min-height: calc(100vh - 58px);
+    }
+    #studio-frame {
+      width: 100%;
+      height: calc(100vh - 58px);
+      border: none;
+      display: block;
+      background: var(--bg);
     }
     .top-grid {
       display: grid;
@@ -53,9 +135,9 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .game-col {
       display: flex;
@@ -514,16 +596,33 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="top-nav">
-      <a href="../">← Virgile Bausset</a>
-      <div class="nav-links">
-        <a href="https://virgile2860.github.io/flappy-bird-ai/rapport_flappy_bird_ai.pdf" target="_blank" rel="noopener">Report (PDF) ↗</a>
-        <a href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/01_flappy_bird_genetic_algorithm.ipynb" target="_blank" rel="noopener">Colab: GA ↗</a>
-        <a href="https://colab.research.google.com/github/Virgile2860/flappy-bird-ai/blob/main/02_flappy_bird_dqn.ipynb" target="_blank" rel="noopener">Colab: Deep RL ↗</a>
-      </div>
-    </nav>
+  <header class="lab-topbar">
+    <div class="lab-left">
+      <a class="lab-brand" href="../">Virgile • AI Lab</a>
+      <select class="game-select" aria-label="Choisir le jeu" onchange="switchGame(this.value)">
+        <option value="index.html" selected>Flappy Bird</option>
+        <option value="f1.html">F1 Racing</option>
+      </select>
+    </div>
+    <div class="mode-slider-wrap">
+      <span id="lbl-play" class="mode-lbl active" onclick="setLabView('play')">Mode Jeu</span>
+      <button id="mode-switch" class="mode-switch" role="switch" aria-checked="false" aria-label="Basculer entre Mode Jeu et Mode Studio IA" onclick="toggleLabView()">
+        <span class="knob"></span>
+      </button>
+      <span id="lbl-studio" class="mode-lbl" onclick="setLabView('studio')">Mode Studio IA</span>
+    </div>
+    <div class="lab-right">
+      <a href="../">← Portfolio</a>
+      <a href="https://virgile2860.github.io/flappy-bird-ai/rapport_flappy_bird_ai.pdf" target="_blank" rel="noopener">Rapport PDF ↗</a>
+      <a href="https://github.com/Virgile2860/flappy-bird-ai" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div id="flappy-studio-view">
+    <iframe id="studio-frame" title="Flappy Bird AI Training Studio"></iframe>
+  </div>
+
+  <div id="flappy-play-view" class="container">
     <!-- TOP ROW: GAME + AI CONTROLS + GAME PARAMS -->
     <div class="top-grid">
       <!-- COL 1: GAME CANVAS + LIVE AI ACTION ANIMATION -->
@@ -532,7 +631,7 @@
           <canvas id="game" width="400" height="600"></canvas>
         </div>
 
-        <div class="card ai-action-box">
+        <div class="card ai-action-box" style="display:none;">
           <div class="section-title" style="margin-bottom:2px;">
             <span>Live AI Telemetry</span>
             <span id="ai-state-pill" style="color:var(--accent);">Ready</span>
@@ -709,8 +808,8 @@
       </div>
     </div>
 
-    <!-- BOTTOM ROW: PORTFOLIO STATS & LEARNING CURVES DASHBOARD -->
-    <div class="card">
+    <!-- BOTTOM ROW: HIDDEN IN MODE JEU (ÉPURÉ) -->
+    <div class="card" style="display:none;">
       <div class="dashboard-header">
         <div>
           <h2 style="margin:0; font-size:1.1rem;">Training Results &amp; GA vs DQN Comparison</h2>
@@ -845,6 +944,37 @@
   </div>
 
   <script>
+    // Unified Mode Jeu / Mode Studio IA slider switcher
+    let studioLoaded = false;
+    let currentLabView = "play";
+    function switchGame(target) {
+      location.href = target + (currentLabView === "studio" ? "?mode=studio" : "");
+    }
+    function toggleLabView() {
+      setLabView(currentLabView === "studio" ? "play" : "studio");
+    }
+    function setLabView(view) {
+      currentLabView = view;
+      const isStudio = (view === "studio");
+      document.getElementById("flappy-play-view").style.display = isStudio ? "none" : "flex";
+      document.getElementById("flappy-studio-view").style.display = isStudio ? "block" : "none";
+      const sw = document.getElementById("mode-switch");
+      sw.classList.toggle("is-studio", isStudio);
+      sw.setAttribute("aria-checked", isStudio ? "true" : "false");
+      document.getElementById("lbl-play").classList.toggle("active", !isStudio);
+      document.getElementById("lbl-studio").classList.toggle("active", isStudio);
+      if (isStudio && !studioLoaded) {
+        document.getElementById("studio-frame").src = "studio.html?embed=1";
+        studioLoaded = true;
+      }
+      const url = new URL(location.href);
+      if (isStudio) url.searchParams.set("mode", "studio"); else url.searchParams.delete("mode");
+      history.replaceState(null, "", url);
+    }
+    if (new URLSearchParams(location.search).get("mode") === "studio") {
+      window.addEventListener("DOMContentLoaded", () => setLabView("studio"));
+    }
+
     // =========================================================================
     // CONSTANTES MONDE & PARAMÈTRES MODIFIABLES
     // =========================================================================

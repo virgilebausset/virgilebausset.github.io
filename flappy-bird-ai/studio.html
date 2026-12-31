@@ -42,6 +42,7 @@
       top: 0;
       z-index: 20;
     }
+    body.embedded .topbar { display: none; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
     .pill-tag {
@@ -228,6 +229,7 @@
   </style>
 </head>
 <body>
+  <script>if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embedded");</script>
   <header class="topbar">
     <div class="brand">
       <h1>AI Training Studio</h1>
@@ -314,8 +316,7 @@
       <div class="field">
         <label>Environnement &amp; Vision</label>
         <select id="env-select" onchange="resetSession()">
-          <option value="v4_14">Flappy Bird V4 — 2 tuyaux visibles (14 entrées)</option>
-          <option value="v3_8">Flappy Bird V3 — 1 tuyau visible (8 entrées • anciens cerveaux)</option>
+          <option value="v4_14" selected>Flappy Bird — 2 tuyaux visibles (14 entrées · vision humaine)</option>
         </select>
       </div>
 
