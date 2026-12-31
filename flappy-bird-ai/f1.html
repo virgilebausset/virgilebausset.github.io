@@ -705,56 +705,72 @@
       c.fillStyle = "#0A0A0F";
       c.fillRect(0, 0, WORLD_W, WORLD_H);
 
-      const drawLoop = (offset, style, lw) => {
+      const traceCenter = () => {
         c.beginPath();
         for (let i = 0; i <= cl.length; i++) {
           const idx = i % cl.length;
-          const x = cl[idx][0] + normals[idx][0] * offset;
-          const y = cl[idx][1] + normals[idx][1] * offset;
-          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+          if (i === 0) c.moveTo(cl[idx][0], cl[idx][1]);
+          else c.lineTo(cl[idx][0], cl[idx][1]);
         }
-        c.strokeStyle = style; c.lineWidth = lw; c.lineJoin = "round"; c.stroke();
+        c.closePath();
       };
 
-      // Subtle neon outer halo
-      c.save(); c.shadowColor = "#00F0FF"; c.shadowBlur = 16;
-      drawLoop(0, "rgba(0,210,255,0.28)", halfW * 2 + 12);
+      // Layered Painter's Algorithm on the centerline (100% bow-tie & self-intersection free on tight hairpins!)
+      // 1) Subtle neon outer halo
+      c.save();
+      c.shadowColor = "#00F0FF"; c.shadowBlur = 14;
+      traceCenter();
+      c.strokeStyle = "rgba(0,210,255,0.28)";
+      c.lineWidth = halfW * 2 + 10; c.lineJoin = "round"; c.lineCap = "round";
+      c.stroke();
       c.restore();
 
-      // Asphalt
-      drawLoop(0, "#171A24", halfW * 2);
+      // 2) Crisp outer neon border (clipped cleanly by asphalt on top -> never crosses inside hairpins!)
+      traceCenter();
+      c.strokeStyle = "rgba(56,189,248,0.80)";
+      c.lineWidth = halfW * 2 + 5; c.lineJoin = "round"; c.lineCap = "round";
+      c.stroke();
 
-      // Stylized red/white kerbs on corners
+      // 3) Stylized red/white kerbs drawn UNDER asphalt so tight hairpins stay 100% clean
+      c.lineCap = "butt"; c.lineJoin = "round";
       for (let i = 0; i < cl.length; i++) {
         const j = (i + 1) % cl.length;
         const tp = tangents[(i - 2 + cl.length) % cl.length], tn = tangents[(i + 2) % cl.length];
         const curv = Math.abs(tp[0] * tn[1] - tp[1] * tn[0]);
-        if (curv > 0.08) {
+        if (curv > 0.09) {
           c.strokeStyle = ((i >> 1) % 2 === 0) ? "#E10600" : "#F8FAFC";
-          c.lineWidth = 4.5;
-          for (const sgn of [-1, 1]) {
-            c.beginPath();
-            c.moveTo(cl[i][0] + normals[i][0] * sgn * (halfW + 1), cl[i][1] + normals[i][1] * sgn * (halfW + 1));
-            c.lineTo(cl[j][0] + normals[j][0] * sgn * (halfW + 1), cl[j][1] + normals[j][1] * sgn * (halfW + 1));
-            c.stroke();
-          }
+          c.lineWidth = halfW * 2 + 4;
+          c.beginPath();
+          c.moveTo(cl[i][0], cl[i][1]);
+          c.lineTo(cl[j][0], cl[j][1]);
+          c.stroke();
         }
       }
-      // Thin neon borders
-      drawLoop(halfW + 3, "rgba(56,189,248,0.65)", 2);
-      drawLoop(-(halfW + 3), "rgba(56,189,248,0.65)", 2);
-      // Center dashed line
-      c.save(); c.setLineDash([8, 12]); drawLoop(0, "rgba(148,163,184,0.22)", 1.5); c.restore();
 
-      // Checkered Start/Finish line
+      // 4) Asphalt interior cleanly masks inner overlaps -> leaves only the true clean outer rim!
+      traceCenter();
+      c.strokeStyle = "#171A24";
+      c.lineWidth = halfW * 2 - 1; c.lineJoin = "round"; c.lineCap = "round";
+      c.stroke();
+
+      // 5) Subtle center dashed racing groove
+      c.save();
+      c.setLineDash([7, 11]);
+      traceCenter();
+      c.strokeStyle = "rgba(148,163,184,0.20)";
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.restore();
+
+      // 6) Checkered Start/Finish line
       const p0 = cl[0], t0 = tangents[0], n0 = normals[0];
-      const cols = 10, cv = (2 * halfW) / cols;
+      const cols = 8, cv = (2 * halfW) / cols;
       for (let r = 0; r < 2; r++) {
         for (let k = 0; k < cols; k++) {
-          const u = (r - 1) * 5, v = -halfW + k * cv;
+          const u = (r - 1) * 4.5, v = -halfW + k * cv;
           c.fillStyle = ((r + k) % 2 === 0) ? "#FFFFFF" : "#0F172A";
           c.beginPath();
-          const pts = [[u, v], [u + 5, v], [u + 5, v + cv], [u, v + cv]];
+          const pts = [[u, v], [u + 4.5, v], [u + 4.5, v + cv], [u, v + cv]];
           pts.forEach(([uu, vv], pi) => {
             const px = p0[0] + t0[0] * uu + n0[0] * vv, py = p0[1] + t0[1] * uu + n0[1] * vv;
             if (pi === 0) c.moveTo(px, py); else c.lineTo(px, py);
