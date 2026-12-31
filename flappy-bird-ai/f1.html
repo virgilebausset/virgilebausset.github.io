@@ -319,6 +319,7 @@
           <option value="monza">🇮🇹 GP d'Italie — Monza</option>
           <option value="silverstone">🇬🇧 GP de Grande-Bretagne — Silverstone</option>
           <option value="interlagos">🇧🇷 GP du Brésil — Interlagos</option>
+          <option value="redbullring">🇦🇹 GP d'Autriche — Red Bull Ring</option>
         </select>
       </div>
       <div class="btn-row" style="margin-bottom:8px;">
@@ -633,91 +634,65 @@
       };
     }
 
-    // Real-world Iconic F1 Grand Prix Circuits (faithful non-crossing layouts fitted to 920x1120)
-    const REAL_GP_DEFS = {
-      monaco: {
-        name: "🇲🇨 GP de Monaco — Monte-Carlo",
-        halfW: 32,
-        pts: [
-          [210, 960], [210, 720], [235, 520], [260, 310], // Main straight -> Sainte-Dévote -> Beau Rivage
-          [420, 175], [630, 145], [760, 210], [720, 330], // Massenet -> Casino -> Mirabeau Haute
-          [560, 330], [670, 435], [785, 505], [795, 675], // Grand Hotel Hairpin -> Portier -> Tunnel
-          [660, 790], [565, 735], [490, 825], [385, 795], // Nouvelle Chicane -> Tabac -> Piscine S
-          [355, 920], [295, 1005],                        // La Rascasse -> Anthony Noghes
-        ],
-      },
-      spa: {
-        name: "🇧🇪 GP de Belgique — Spa-Francorchamps",
-        halfW: 35,
-        pts: [
-          [220, 935], [140, 820], [240, 690], [320, 585], // La Source Hairpin -> Eau Rouge / Raidillon
-          [430, 355], [560, 165], [730, 185], [685, 310], // Kemmel Straight -> Les Combes -> Malmedy
-          [790, 435], [680, 550], [520, 525], [610, 675], // Rivage -> Pouhon -> Fagnes
-          [765, 760], [715, 920], [530, 985], [380, 925], // Stavelot -> Blanchimont -> Bus Stop Chicane
-          [320, 990],
-        ],
-      },
-      monza: {
-        name: "🇮🇹 GP d'Italie — Monza",
-        halfW: 36,
-        pts: [
-          [210, 965], [560, 965], [745, 955], [780, 870], // Main straight -> Prima Variante Chicane
-          [725, 810], [785, 645], [765, 440], [670, 365], // Curva Grande -> Variante della Roggia
-          [745, 240], [640, 145], [475, 195], [420, 345], // Lesmo 1 & 2 -> Serraglio straight
-          [265, 445], [315, 560], [200, 660], [185, 835], // Variante Ascari -> Back straight
-          [145, 945],                                     // Curva Parabolica (Alboreto)
-        ],
-      },
-      silverstone: {
-        name: "🇬🇧 GP de Grande-Bretagne — Silverstone",
-        halfW: 36,
-        pts: [
-          [250, 960], [450, 950], [620, 880], [520, 770], // Hamilton Straight -> Abbey -> Village -> Loop
-          [690, 680], [785, 510], [650, 420], [745, 280], // Wellington -> Brooklands -> Luffield -> Copse
-          [610, 165], [490, 265], [390, 175], [275, 295], // Maggotts -> Becketts -> Chapel
-          [175, 535], [160, 765], [260, 845], [175, 935], // Hangar Straight -> Stowe -> Vale -> Club
-        ],
-      },
-      interlagos: {
-        name: "🇧🇷 GP du Brésil — Interlagos",
-        halfW: 35,
-        pts: [
-          [220, 955], [510, 980], [755, 910], [780, 740], // Main straight -> Senna S -> Curva do Sol
-          [770, 460], [730, 210], [520, 155], [380, 275], // Reta Oposta -> Descida do Lago -> Ferradura
-          [530, 395], [420, 520], [585, 615], [470, 720], // Laranjinha -> Pinheirinho -> Bico de Pato -> Mergulho
-          [290, 650], [210, 765], [150, 895],             // Junção -> Subida dos Boxes
-        ],
-      },
-    };
+    let realGPData = {};
 
-    function generateProceduralTrack(seed, halfW = 33) {
-      const rng = mulberry32(seed);
-      const nCtrl = 20;
-      const radii = new Float64Array(nCtrl);
-      for (let i = 0; i < nCtrl; i++) radii[i] = 315.0;
-      // Richer F1 harmonics (k=2..7) -> real technical curves, chicanes & fast sweeps!
-      const harm = [[2, 82], [3, 68], [4, 52], [5, 36], [6, 26], [7, 18]];
-      for (const [k, amp] of harm) {
-        const ak = (rng() * 2 - 1) * amp, bk = (rng() * 2 - 1) * amp;
-        for (let i = 0; i < nCtrl; i++) {
-          const th = (i / nCtrl) * Math.PI * 2;
-          radii[i] += ak * Math.cos(k * th) + bk * Math.sin(k * th);
+    function hasValidClearance(cl, halfW) {
+      const n = cl.length;
+      const minSep2 = (halfW * 2 + 24) ** 2;
+      const skip = 16;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + skip; j < n; j++) {
+          if (n - (j - i) < skip) continue;
+          const dx = cl[i][0] - cl[j][0], dy = cl[i][1] - cl[j][1];
+          if (dx * dx + dy * dy < minSep2) return false;
         }
       }
-      // Inject 2 sharp F1 hairpins / chicanes (deep radial indents)
-      for (let h = 0; h < 2; h++) {
-        const idx = Math.floor(rng() * nCtrl);
-        radii[idx] -= 115 + rng() * 45;
-        radii[(idx + 1) % nCtrl] -= 45;
-        radii[(idx - 1 + nCtrl) % nCtrl] -= 45;
+      return true;
+    }
+
+    function generateProceduralTrack(seed, halfW = 33) {
+      for (let attempt = 0; attempt < 45; attempt++) {
+        const curSeed = seed + attempt * 13;
+        const rng = mulberry32(curSeed);
+        const nCtrl = 18;
+        const radii = new Float64Array(nCtrl);
+        for (let i = 0; i < nCtrl; i++) radii[i] = 320.0;
+        const harm = [[2, 76], [3, 62], [4, 46], [5, 30], [6, 20]];
+        for (const [k, amp] of harm) {
+          const ak = (rng() * 2 - 1) * amp, bk = (rng() * 2 - 1) * amp;
+          for (let i = 0; i < nCtrl; i++) {
+            const th = (i / nCtrl) * Math.PI * 2;
+            radii[i] += ak * Math.cos(k * th) + bk * Math.sin(k * th);
+          }
+        }
+        // Inject 1-2 controlled F1 hairpins without crossing
+        const nHair = attempt < 20 ? 2 : 1;
+        for (let h = 0; h < nHair; h++) {
+          const idx = Math.floor(rng() * nCtrl);
+          radii[idx] -= 90 + rng() * 35;
+          radii[(idx + 1) % nCtrl] -= 32;
+          radii[(idx - 1 + nCtrl) % nCtrl] -= 32;
+        }
+        const ctrl = [];
+        for (let i = 0; i < nCtrl; i++) {
+          const th = (i / nCtrl) * Math.PI * 2;
+          const r = Math.max(145, Math.min(410, radii[i]));
+          ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.94, WORLD_H * 0.5 + r * Math.sin(th) * 1.12]);
+        }
+        if (rng() < 0.5) ctrl.reverse();
+        const tr = buildTrackFromControlPoints(ctrl, halfW, 240, `Aléatoire #${curSeed}`);
+        if (hasValidClearance(tr.centerline, halfW)) {
+          tr.seed = curSeed;
+          return tr;
+        }
       }
+      // Fallback guaranteed clean technical loop
       const ctrl = [];
-      for (let i = 0; i < nCtrl; i++) {
-        const th = (i / nCtrl) * Math.PI * 2;
-        const r = Math.max(125, Math.min(415, radii[i]));
-        ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.94, WORLD_H * 0.5 + r * Math.sin(th) * 1.12]);
+      for (let i = 0; i < 16; i++) {
+        const th = (i / 16) * Math.PI * 2;
+        const r = 300 + 65 * Math.cos(2 * th) + 45 * Math.sin(3 * th);
+        ctrl.push([WORLD_W * 0.5 + r * Math.cos(th) * 0.92, WORLD_H * 0.5 + r * Math.sin(th) * 1.10]);
       }
-      if (rng() < 0.5) ctrl.reverse();
       const tr = buildTrackFromControlPoints(ctrl, halfW, 240, `Aléatoire #${seed}`);
       tr.seed = seed;
       return tr;
@@ -877,11 +852,22 @@
         rollPlayRandomTrack();
         return;
       } else {
-        const def = REAL_GP_DEFS[key];
-        if (!gpTrackCache[key]) gpTrackCache[key] = buildTrackFromControlPoints(def.pts, def.halfW, 240, def.name);
+        const g = realGPData[key];
+        if (!g) return;
+        if (!gpTrackCache[key]) {
+          gpTrackCache[key] = {
+            label: g.name,
+            half_w: g.half_w,
+            centerline: g.centerline,
+            tangents: g.tangents,
+            normals: g.normals,
+            occ: buildOccupancyGrid(g.centerline, g.half_w),
+            bgCanvas: renderTrackLayer(g.centerline, g.tangents, g.normals, g.half_w),
+          };
+        }
         playTrack = gpTrackCache[key];
-        document.getElementById("play-track-title").textContent = def.name;
-        document.getElementById("play-track-badge").textContent = "Circuit F1 réel";
+        document.getElementById("play-track-title").textContent = g.name;
+        document.getElementById("play-track-badge").textContent = `Tracé GPS réel (${g.half_w} px)`;
         document.getElementById("pk-ai").textContent = activePlayBrainType === "ga9" ? "IA Gen 75" : "Ton IA";
       }
       const b = bestHumanByTrack[key];
@@ -1074,6 +1060,7 @@
         car.trail.forEach((pt, idx) => idx === 0 ? pctx.moveTo(pt[0], pt[1]) : pctx.lineTo(pt[0], pt[1]));
         pctx.stroke();
       };
+      const carScale = Math.min(14, Math.max(8, playTrack.half_w * 0.44));
       if (pAI && pAI.alive) {
         drawTrail(pAI, "rgba(250,204,21,0.55)");
         if (document.getElementById("play-lidar").checked) {
@@ -1081,11 +1068,11 @@
           const mD = activePlayBrainType === "ga9" ? MAX_RAY_PLAY : MAX_RAY_STUDIO;
           drawLidarRays(pctx, pAI.x, pAI.y, pAI.ang, pAI.rays, rA, mD);
         }
-        drawF1Car(pctx, pAI.x, pAI.y, pAI.ang, "#FACC15", 1.0, 14);
+        drawF1Car(pctx, pAI.x, pAI.y, pAI.ang, "#FACC15", 1.0, carScale);
       }
       if (pHuman && pHuman.alive) {
         drawTrail(pHuman, "rgba(0,240,255,0.65)");
-        drawF1Car(pctx, pHuman.x, pHuman.y, pHuman.ang, "#00F0FF", 1.0, 14);
+        drawF1Car(pctx, pHuman.x, pHuman.y, pHuman.ang, "#00F0FF", 1.0, carScale);
       }
       for (let i = pParticles.length - 1; i >= 0; i--) {
         const pt = pParticles[i];
@@ -1691,9 +1678,10 @@
     // =========================================================================
     async function boot() {
       try {
-        const [tRes, bRes] = await Promise.all([fetch("f1_track.json"), fetch("f1_champion_brain.json")]);
+        const [tRes, bRes, gRes] = await Promise.all([fetch("f1_track.json"), fetch("f1_champion_brain.json"), fetch("f1_real_gps.json")]);
         const tData = await tRes.json();
         videoChampBrain = await bRes.json();
+        realGPData = await gRes.json();
         activePlayBrain = videoChampBrain;
         activePlayBrainType = "ga9";
         videoTrack = {
