@@ -313,6 +313,7 @@
         <label>Grand Prix / Circuit</label>
         <select id="play-track-select" onchange="selectPlayTrack(this.value)">
           <option value="video" selected>🏁 Circuit de la vidéo (Officiel)</option>
+          <option value="random">🎲 Circuit aléatoire (Technique F1)</option>
           <option value="monaco">🇲🇨 GP de Monaco — Monte-Carlo</option>
           <option value="spa">🇧🇪 GP de Belgique — Spa-Francorchamps</option>
           <option value="monza">🇮🇹 GP d'Italie — Monza</option>
@@ -327,6 +328,7 @@
       </div>
       <div class="btn-row">
         <button class="btn primary" onclick="restartPlay()">↺ Recommencer (R)</button>
+        <button id="btn-play-reroll" class="btn" style="display:none;" onclick="rollPlayRandomTrack()">🎲 Nouveau circuit</button>
         <button class="btn" onclick="document.getElementById('play-brain-file').click()">Importer mon IA (.json)</button>
         <input type="file" id="play-brain-file" accept=".json" style="display:none;" onchange="importPlayBrain(event)" />
       </div>
@@ -851,13 +853,29 @@
     let pHuman = null, pAI = null, pParticles = [], bestHumanByTrack = {}, crashTimer = null;
     const keys = { up: false, down: false, left: false, right: false };
 
+    let playRandSeed = Math.floor(Math.random() * 90000) + 1000;
+    function rollPlayRandomTrack() {
+      playRandSeed = (playRandSeed + 137 + Math.floor(Math.random() * 500)) % 999999;
+      playTrack = generateProceduralTrack(playRandSeed, 33);
+      bestHumanByTrack["random"] = null;
+      document.getElementById("play-track-title").textContent = `🎲 Circuit aléatoire #${playRandSeed}`;
+      document.getElementById("play-track-badge").textContent = "Technique F1 (33 px)";
+      document.getElementById("pk-best").textContent = "—";
+      restartPlay();
+    }
+
     function selectPlayTrack(key) {
       playTrackKey = key;
+      document.getElementById("btn-play-reroll").style.display = (key === "random") ? "inline-block" : "none";
       if (key === "video") {
         playTrack = videoTrack;
         document.getElementById("play-track-title").textContent = "Circuit officiel de la vidéo";
         document.getElementById("play-track-badge").textContent = "Record IA : 10.63 s";
         document.getElementById("pk-ai").textContent = "10.63 s";
+      } else if (key === "random") {
+        document.getElementById("pk-ai").textContent = activePlayBrainType === "ga9" ? "IA Gen 75" : "Ton IA";
+        rollPlayRandomTrack();
+        return;
       } else {
         const def = REAL_GP_DEFS[key];
         if (!gpTrackCache[key]) gpTrackCache[key] = buildTrackFromControlPoints(def.pts, def.halfW, 240, def.name);
