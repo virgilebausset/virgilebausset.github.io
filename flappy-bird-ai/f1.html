@@ -104,42 +104,45 @@
     .layout {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 20px 32px;
+      padding: 12px 18px 14px;
       display: grid;
-      gap: 18px;
+      gap: 14px;
       align-items: start;
     }
-    .layout-play { grid-template-columns: minmax(340px, 520px) minmax(300px, 1fr); max-width: 1080px; }
-    .layout-studio { grid-template-columns: 390px 360px minmax(340px, 1fr); }
-    @media (max-width: 1180px) { .layout-studio { grid-template-columns: 390px 1fr; } }
+    .layout-play { grid-template-columns: minmax(340px, 500px) minmax(300px, 1fr); max-width: 1040px; }
+    .layout-studio { grid-template-columns: 360px 350px minmax(340px, 1fr); }
+    @media (max-width: 1180px) { .layout-studio { grid-template-columns: 360px 1fr; } }
     @media (max-width: 860px) { .layout-play, .layout-studio { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 12px 14px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .card-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     canvas.sim-canvas {
       display: block;
-      width: 100%;
-      height: auto;
+      max-height: calc(100vh - 200px);
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
       border-radius: 12px;
       background: #0a0a0f;
       border: 1px solid #1e293b;
     }
+    #studio-canvas { max-height: 390px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
       flex: 1;
@@ -184,7 +187,7 @@
       font-size: 0.86rem;
       color: var(--ink);
     }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 7px; }
     .field label {
       display: flex;
       justify-content: space-between;
@@ -213,13 +216,13 @@
       padding: 6px 0;
     }
     .sub-head {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin: 14px 0 8px;
-      padding-top: 10px;
+      margin: 10px 0 6px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }
     .touch-pad {
